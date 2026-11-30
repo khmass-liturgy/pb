@@ -1,6 +1,112 @@
 {
- "updated": "2026-11-23 11:07 KST",
+ "updated": "2026-11-30 12:04 KST",
  "weeks": [
+  {
+   "week": "2026-11-30",
+   "items": [
+    {
+     "id": "pmid:43093900",
+     "title": "재조합 ND 벡터 백신, H5N1(2.3.4.4b) 공격접종서 육계 방어",
+     "species": "육계",
+     "topic": "백신·면역",
+     "cls": "paper",
+     "evidence": "백신 실험 감염 시험",
+     "new": [
+      "역유전학으로 rNDV(rLS1 균주)에 H5N8 clade 2.3.4.4b HA를 발현시킨 rLS1-HAOpti 백신을 제작함",
+      "접종 육계에서 유의한 혈청 체액면역 반응이 유도됨",
+      "HPAI H5N1(clade 2.3.4.4b) 공격접종 후 폐사·임상증상을 완전히 방어했고 대부분 개체에서 바이러스 배출을 억제함"
+     ],
+     "why": [
+      "현재 국내외에서 문제되는 H5N1 clade 2.3.4.4b 계통에 항원을 맞춘 벡터 백신 후보의 실험적 방어효과가 확인됨",
+      "ND 벡터 플랫폼이므로 이론상 ND·AI 동시 면역 유도 가능성을 시사함"
+     ],
+     "caution": [
+      "국내 허가·유통 여부는 초록만으로는 확인할 수 없어 현장 적용 불가",
+      "'대부분' 개체에서 배출 억제라는 표현이므로 완전 차단은 아님에 유의",
+      "항원 매칭의 중요성이 강조된 연구이므로 국내 유행 clade와 항원 일치 여부를 별도 확인해야 함"
+     ],
+     "limits": [
+      "실험실 공격접종 시험으로 현장 사양조건과 다를 수 있음",
+      "페루 유행주 기반 연구로 표본수·공격접종량·관찰기간이 초록에 명시되지 않음",
+      "초록만으로는 백신 안전성, 접종경로, 산란계 적용 가능성은 확인할 수 없음"
+     ],
+     "origTitle": "Efficacy of a Recombinant Newcastle Disease Virus Expressing H5N8 HA Against H5N1 Avian Influenza Virus (Clade 2.3.4.4b) in Broiler Chickens.",
+     "publisher": "Viruses",
+     "date": "2026-11-18",
+     "url": "https://doi.org/10.3390/v18111285",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43093900/"
+    },
+    {
+     "id": "pmid:43093871",
+     "title": "이집트 IBDV 항원 변이 확산, 백신 종류별 현장 검출률 차이",
+     "species": "육계",
+     "topic": "변이·역학",
+     "cls": "paper",
+     "evidence": "현장 바이러스 분리·분자역학 관찰연구",
+     "new": [
+      "이집트 5개 주 육계농장 50건 부르사 샘플 중 RT-PCR 양성 34건에서 대표 5주를 유전형 분석함",
+      "신규 변이주(A2dB1b) 3종, 매우 강독주(A3B2) 1종, 고전 강독주(A1B1a) 1종이 공존하며, VP2 중화항원결정부위에 221번 등 다수 아미노산 치환이 확인됨",
+      "백신전략별 현장 검출률이 HVT-VP2재조합+생백신 병용 28.5%, 면역복합체백신 40%인 반면 중간형 생백신 단독은 93-100%로 나타남"
+     ],
+     "why": [
+      "상용 백신 균주와 유전적 거리가 커서 현장 백신매칭 실패 가능성을 시사함",
+      "백신 전략에 따른 검출률 차이가 커서 농장 백신 프로그램 재검토 필요성을 제기함"
+     ],
+     "caution": [
+      "이집트 현지 유행주 기준이므로 국내 유행 IBDV 유전형과 동일하다고 단정할 수 없음",
+      "검출률 차이는 관찰적 비교로 사양환경·방역수준 등 혼란변수 통제 여부가 불명확함",
+      "23일령 이하 샘플 위주로 특정 연령대에 치우친 결과일 수 있음"
+     ],
+     "limits": [
+      "전체 50건 중 34건 양성, 서열분석은 5주로 표본수가 제한적임",
+      "단일 국가(이집트) 자료로 지역성이 강함",
+      "백신군별 사육조건·방역수준 등 교란변수 통제 여부는 초록만으로는 확인할 수 없음"
+     ],
+     "origTitle": "Antigenic Drift and Immune Escape of Infectious Bursal Disease Viruses in Egypt: Molecular, Phylogenetic and Field Insights.",
+     "publisher": "Viruses",
+     "date": "2026-11-11",
+     "url": "https://doi.org/10.3390/v18111255",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43093871/"
+    },
+    {
+     "id": "pmid:43098487",
+     "title": "MS 항체 검출용 니트로셀룰로스 콜로이드골드 디스크 예비평가",
+     "species": "공통",
+     "topic": "진단",
+     "cls": "paper",
+     "evidence": "초록만으로는 확인할 수 없음(진단법 개발 예비연구로 추정)",
+     "new": [
+      "콜로이드골드 접합 항원을 이용한 니트로셀룰로스 디스크 기반 면역분석법을 신규 개발함",
+      "양성혈청에서 항체가 디스크에 결합해 골드-항원 프로브를 포획하고, 제거 후 OD530 감소로 판정함",
+      "닭, 면역토끼, 비면역토끼 혈청 및 여러 희석액 조건에서 예비 평가를 수행함"
+     ],
+     "why": [
+      "기존 ELISA의 한계를 보완할 간편한 예비 스크리닝 수단 가능성을 제시함",
+      "M. synoviae 혈청검사의 현장 활용성 개선 가능성이 있음"
+     ],
+     "caution": [
+      "'예비 증거(preliminary evidence)' 단계로 상용화·현장검증 전이므로 기존 ELISA 대체로 판단해서는 안 됨",
+      "민감도·특이도·cut-off 등 정량적 성능지표가 초록에 없어 진단 신뢰도는 초록만으로는 확인할 수 없음",
+      "현장 대량 샘플 검증 전까지 확진용이 아닌 선별용으로만 고려해야 함"
+     ],
+     "limits": [
+      "샘플 수, 민감도/특이도 등 핵심 성능지표가 초록만으로는 확인할 수 없음",
+      "면역토끼 혈청 등 실험실 조건 위주로 평가되어 현장 닭 혈청 검증이 충분한지 불명확함",
+      "단일 연구실 예비연구로 다기관·현장 비교자료는 없음"
+     ],
+     "origTitle": "A simplified nitrocellulose disc-based colloidal gold immunoassay for preliminary detection of Mycoplasma synoviae antibodies.",
+     "publisher": "Journal of microbiological methods",
+     "date": "2026-11-26",
+     "url": "https://doi.org/10.1016/j.mimet.2026.107796",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43098487/"
+    }
+   ],
+   "checkpoints": [
+    "H5N1 clade 2.3.4.4b 대응 ND벡터 백신 후보는 실험감염 조건에서 완전방어를 보였으나, 국내 도입·허가 여부와 유행 clade 일치성을 별도 확인해야 함",
+    "IBDV 백신 선택 시 이집트 관찰자료에서 중간형 생백신 단독 사용군의 검출률이 높았던 점을 참고해 현 농장의 백신조합과 국내 유행주 매칭 여부를 점검해야 함",
+    "MS 항체 신속진단법은 아직 예비연구 단계이므로 기존 ELISA 기반 진단체계를 유지하며 대체 판단은 보류해야 함"
+   ]
+  },
   {
    "week": "2026-11-23",
    "items": [
