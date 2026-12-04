@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 05:59 KST",
+ "updated": "2026-12-04 19:38 KST",
  "groups": [
   "오늘 날씨",
   "폭염·한파",
@@ -10,262 +10,389 @@
  ],
  "items": [
   {
-   "title": "[날씨] 오늘 출근길 ’반짝 추위’…주말 최대 120mm↑ 겨울비",
-   "source": "연합뉴스TV",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1RY2h6aHgtNndEbUdTT3A1cHF6UXY4YWdzMWR6N3BrWTZKRzQ4OU53eGJHTElIRDRvdC16aFg1OE5hZmJVbk5lNGFqdEhycHZ2cFRFWUtLUWJPQmlOUGZIUDlqVFhZbWs?oc=5",
-   "ts": "2026-12-04 05:43",
-   "tags": [
-    "폭염·한파",
-    "오늘 날씨"
-   ],
-   "url": "https://www.yonhapnewstv.co.kr/news/MYH20261204054314iYu",
-   "summary": "오늘 아침 서울 2.7도, 파주 영하 3도 등 어제보다 5~10도 낮은 반짝 추위가 나타나지만 낮부터 기온이 빠르게 올라 포근해지겠습니다. 오전까지 내륙에 짙은 안개가 끼고 초미세먼지가 계속 유입되겠습니다. 주말부터 비가 잦아져 중부 곳곳에 최대 120mm 이상의 많은 비가 예상됩니다.",
-   "summary_ai": true
-  },
-  {
-   "title": "[사찰 날씨] 12월 4일(음 10.26) 아침 춥고 낮 맑아… 내일부터 전국 강하고 많은 비",
-   "source": "불교닷컴",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1yakVsSE15NDVSYVN6UjNvZ29GVmpwUnRqSVJJYzM2b05SSm1sTUJ3STZqRGJyUzd0SXl6LV9jXzlqMXBmUFpaWEVPWDR1akJaSGJoeFhSN1NUWHhhODdtTTA0TDlYQllwTnc?oc=5",
-   "ts": "2026-12-04 05:32",
-   "tags": [
-    "오늘 날씨"
-   ],
-   "url": "https://www.bulkyo21.com/news/articleView.html?idxno=65712"
-  },
-  {
-   "title": "[오늘의 날씨] 충북·세종(4일, 금)…일교차 최대 19도",
-   "source": "뉴스1",
-   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBqOFpPM0haYlVTRkwwRlhielBoS3FHNmF6a3d3LXgtREFjRkJ2VGtYRUx6OWdCb3RDQXhRRTI0X2dzRmg1RnhReWQ1NFhOTG5lNXl2MzhUeGhGclZoYk13?oc=5",
-   "ts": "2026-12-04 05:00",
-   "tags": [
-    "오늘 날씨"
-   ],
-   "url": "https://www.news1.kr/local/sejong-chungbuk/6375533"
-  },
-  {
-   "title": "아침 기온 '뚝'…강원 산지엔 눈[오늘날씨]",
-   "source": "이데일리",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNaTdRbkZpMFJDX0VLZXBVM2Q5RjdvRnRRMERQXzY0dXdHMjhTOUl2b2otSml1bEk4bGZUTjRwQnBaMlJQajhvdkxkU2lLQnA5THZxZFhaaUhRWDBMZGI0MkljbWRzcnRKU1QteXRUVmM4d1E5R3NzM0pCZzNjLVpNQQ?oc=5",
-   "ts": "2026-12-04 05:00",
-   "tags": [
-    "오늘 날씨"
-   ],
-   "url": "https://www.edaily.co.kr/News/Read?newsId=01223446645675240&mediaCodeNo=257",
-   "summary": "4일 아침 기온이 전국 대부분 지역에서 5~10도 떨어져 영하 3~8도를 기록하겠고, 낮에는 10~19도로 올라 일교차가 10~15도로 매우 크겠다. 강원 높은 산지에는 비 또는 눈이 내리고, 강원 동해안에 5㎜ 안팎의 강수가 예상된다.",
-   "summary_ai": true
-  },
-  {
-   "title": "[오늘의 날씨] 내일부터 전국 20~120mm 강한 비…순간풍속 70km/h 이상 강풍·풍랑 동반",
-   "source": "톱스타뉴스",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9LdjlYeWJNU3ZELUZxd2JmQ21QZEdsTGdmYWt2ZmROdkdBOWMtdnY3UG5WX3Q1Y1hQaG82cjA1NUt4RU9Rd25rbFBxOXBBV2dNMDZ4LU41WHNHanpQbWZlY2xCTkZaTHVtRWZfeTRKaDVnUQ?oc=5",
-   "ts": "2026-12-04 04:44",
+   "title": "[전국 지역별 오늘의 날씨 및 주말날씨]내일부터 전국 돌풍.천둥.번개 동반 강하고 많은 비, 강풍/풍랑 유의!",
+   "source": "이코노미톡뉴스",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBvNU1WRnV2VE1BNXVGai1TUmRhVEY1UmViMW1zWXQ4bERNYmd2UDJPdkdPSmNKSkNFcGVCUndNNjlpT0VLaXBpSS1aQlhOandwRHlRQkE3blBhMGdLTGRpWE5WQWRMamRUQkRwenJn?oc=5",
+   "ts": "2026-12-04 18:30",
    "tags": [
     "눈·바람·먼지",
     "오늘 날씨"
    ],
-   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16292810",
-   "summary": "중국 산둥반도 부근의 저기압 영향으로 내일부터 모레까지 전국에 20~120mm의 강한 비가 예보됐다. 같은 기간 순간풍속 70km/h 이상의 강풍과 풍랑이 동반되며, 돌풍·천둥·번개도 함께 나타날 것으로 예상된다. 비 피해와 교통, 해상 안전에 각별한 주의가 필요하다.",
+   "url": "https://www.economytalk.kr/news/articleView.html?idxno=425723",
+   "summary": "내일(5일)부터 전국에 돌풍과 천둥·번계를 동반한 강하고 많은 비가 내리겠습니다. 수도권 30~80mm(경기남부 100mm 이상), 전북 50~100mm(많은 곳 120mm 이상), 강원도 30~100mm(많은 곳 120mm 이상) 등 지역별로 예상됩니다. 내일과 모레 전국 대부분 지역에 순간풍속 55km/h 안팎의 강풍이 불겠고, 서해안·남해안·제주도는 70km/h 이상의 매우 강한 바람이 불겠으니 강풍과 풍랑에 유의하시기 바랍니다.",
    "summary_ai": true
   },
   {
-   "title": "[오늘 날씨 12/04] \"아침만 좀 쌀쌀하고 대체로 포근합니다\"…낮 10~19도",
-   "source": "월요신문",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5UWGlEaEQ4UGZLTkhyNG5rdDl0UXNrb0RRVU5HYlFoS2RQR3ZMcjAycGlSaWdleUhpN25wVDdCUWpHaGF2RGlycGVlX3hULU5IcUlxem9IVjJ2dTZGS2VxUk9pdzQxcHdfZFE?oc=5",
-   "ts": "2026-12-04 04:30",
+   "title": "여수해경, 연안안전사고 위험예보 “주의보” 발령",
+   "source": "전남투데이",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1VQktzaUZJX3djTXNqdWdWM2pyMEVYZkJVdldJcHNpZk1IeEZZYWY0NzhnVUcxN3gyY25oUERYR25yU0RXSHJKMnpPRkE3aC05VmtHTjNkQWpxV1d5Z051dng1OA?oc=5",
+   "ts": "2026-12-04 18:10",
+   "tags": [
+    "눈·바람·먼지",
+    "오늘 날씨"
+   ],
+   "url": "https://www.jntoday.co.kr/news/article.html?no=325801",
+   "summary": "여수해양경찰서는 남해서부전해상의 풍랑예비특보 발표에 따라 연안 안전사고 위험예보 '주의보'를 발령했다. 5일 오후부터 최대 14m/s의 강풍과 3m에 이르는 파도가 예상되며, 해경은 해양 관광지와 갯바위·방파제 등 위험구역을 중심으로 집중 순찰을 펼친다.",
+   "summary_ai": true
+  },
+  {
+   "title": "주말 부울경에 ‘강한 바람과 많은 비’ 예보",
+   "source": "부산일보",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0yYkVTRVpsVEh4TGpBTW5pVnVqVVNTcHNhRzJheHRZclRXeGk1cUV2d3JfZnhKNkNXSXo0WnBvSGVqam5fdk5UbGtWNnpWRndSSjlEYTZUOXdPOTQ3b2M0aExhTjB6Z3J0ZEVFZXpySjd2YjNuTHFhcg?oc=5",
+   "ts": "2026-12-04 18:01",
+   "tags": [
+    "눈·바람·먼지",
+    "오늘 날씨"
+   ],
+   "url": "https://mobile.busan.com/view/busan/view.php?code=2026120417520307936",
+   "summary": "부산·울산·경남에 5~6일 강풍을 동반한 강하고 많은 비가 내릴 예정이다. 이틀간 예상 강수량은 30~80mm이며 많은 곳에서 100mm 이상 내릴 수 있고, 5일 밤부터 순간풍속 시속 55km의 바람이 불어 강풍특보 발령 가능성도 있다. 시설물 관리와 보행자 안전사고, 낙뢰 사고에 각별한 주의가 필요하다.",
+   "summary_ai": true
+  },
+  {
+   "title": "[내일날씨] 전국에 강한 비…주말 최대 120㎜ 이상",
+   "source": "아주경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5QU3RyRmJYdF8wandCVURGeWk0ZVZNVkMtLXpFNnhucFZ4UG9jd1NzbVotV05TR1ZkMVM1QmdiSGdyRTl1RFF2RkV1em4ydDYxeGtBSE9rcmVzUdIBWEFVX3lxTFBBUjJ0M0w2UktMaUU0RGRiMU1PMXNCZGc3X1RVc25VdnhPRGxqU1l0eF9MWTRST09qeHhOZXpNcjFtdGRHLWYzX0g1RzdSNjZKUzUxM1ozSnM?oc=5",
+   "ts": "2026-12-04 18:00",
    "tags": [
     "오늘 날씨"
    ],
-   "url": "https://www.wolyo.co.kr/news/articleView.html?idxno=321503",
-   "summary": "4일은 전국이 대체로 맑겠으나 아침에는 쌀쌀하고, 충청권과 전북을 중심으로 짙은 안개가 끼겠다. 낮 최고기온은 10~19도로 평년보다 높겠으며, 이른 새벽까지 강원 동해안·산지와 경북 동해안에 비나 눈이 내리겠다. 미세먼지 농도는 전 권역 '보통'이다.",
+   "url": "https://www.ajunews.com/view/20261204173835316",
+   "summary": "5~6일 전국에 강한 비가 내린다. 강원 동해안과 산지, 충남 북부, 제주 산지 등에는 120㎜ 이상의 강수량이 예상되며, 돌풍과 천둥·번개를 동반한다. 아침 최저기온 1~9도, 낮 최고기온 10~18도로 예상된다.",
    "summary_ai": true
   },
   {
-   "title": "[오늘 날씨]전국, 대체로 맑음…큰 일교차 주의",
-   "source": "www.sidae.com",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA2WDZXV2MtSDMzZ2JPUXRzNlRhYngtNUdpQTUxaVRFRUdqZGFWTjZOdjEyM2M3cWRtNDgwQUYwbDhXOXRMTjVXcEJGZ3RyXzNRZmt3MU1SVHZCcHdGakE?oc=5",
-   "ts": "2026-12-04 04:19",
+   "title": "[날씨] 주말부터 전국 비바람…시간당 20㎜ 세찬 비",
+   "source": "연합뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBRYzdzSFpfTV9fbWZnZXM5NldZOVViOGRsME9DVWp3QmZPMV94Y2JMUXd5OUhRV0ZXR25TVmxKUURNTEk5XzdzU0p0ejh1c3FrUmVYOTdDRHdNZVIycTVkcdIBYEFVX3lxTFBRYzdzSFpfTV9fbWZnZXM5NldZOVViOGRsME9DVWp3QmZPMV94Y2JMUXd5OUhRV0ZXR25TVmxKUURNTEk5XzdzU0p0ejh1c3FrUmVYOTdDRHdNZVIycTVkcQ?oc=5",
+   "ts": "2026-12-04 17:51",
    "tags": [
     "오늘 날씨"
    ],
-   "url": "https://www.sidae.com/article/2026120313333189586",
-   "summary": "4일 전국이 대체로 맑다가 밤부터 서쪽 지역을 중심으로 흐려질 예정이다. 최저기온 영하 3도~영상 8도, 최고기온 10~19도로 일교차가 크니 주의가 필요하다. 경기남부는 미세먼지가 '나쁨'이고, 서울·인천·경기북부·대전·세종·충남은 오전까지 '나쁨'으로 예상된다.",
+   "url": "https://www.yna.co.kr/amp/view/MYH20261204018600038",
+   "summary": "주말인 5일부터 전국에 비가 내리며, 시간당 20mm 안팎의 강한 비가 쏟아지는 곳도 있겠습니다. 강원 동해안과 제주 산지, 전북에 최대 120mm 이상, 그 외 지역에도 80~100mm 이상의 많은 비가 내릴 예정이며, 해안가 중심으로 순간 초속 20m 이상의 돌풍이 불겠습니다. 기온은 예년보다 포근하게 유지되겠습니다.",
    "summary_ai": true
   },
   {
-   "title": "반짝 추위 속 큰 일교차…대구·경북 낮 최고 12~19도",
-   "source": "뉴시스",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44V1hET2N4QUd6bmcxaVA1YWtOTjYyRnRId1NkRHlKMkhseDZybHVPN056UUxwcGdEN19aUEVHWGpIUTZnUk5JeHBRUnY1d3dCbS1lLWFJTE4zZ2tfSXFLWdIBeEFVX3lxTE5HWHRwUXJ0a3oyNC1ZdjJaQm02cldOQVlHT1hZS01rSnlscEdHWDBVekl1Nmp0OTltRTJWcXMwZWY0bUVJVWM5WXk3TlVlY3VtbWhWel95QllYdGJLazA3NFllWEY0Z3haRHlpem41cFozVDRscTNYSw?oc=5",
-   "ts": "2026-12-04 04:01",
+   "title": "고기압 이불 두겹 덮은 한반도…푄 현상 덮친 경북엔 폭염중대경보",
+   "source": "동아일보",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVVhzdnd1UERkSzlQVURnNDdXYlR3aXRrdnRsMkJJSWl6ZVlsVDdYdnlPa3FUMlRsQ0U2b1JYWDd3WFR0VDdaV1JYOUZNUUdiSkRoS3JGSERhRElMUmRzQ3o0eHFtZ1V0TVNwU2pzc0o1cXJkR1FaUXprSm1JQUVCaDhXZS1QelNldHZ2d20tLWcwUmFja1Z2OXBYeDAyQTdtWC0xYTktVkLSAWZBVV95cUxNeGhrVG03Mm1SVmxfZ1o0N01OSXZidW1MWG1uZzd6c1JDNHA1R3V0eEhSTEVWc1BhUnlxRjJEa3E2WE5BNERDbkJGc25aZTNSUnhtRFpJVkY5aFVrd2xudVJOeFRDOXc?oc=5",
+   "ts": "2026-12-04 17:40",
    "tags": [
-    "폭염·한파",
-    "기상 전망",
+    "폭염·한파"
+   ],
+   "url": "https://www.donga.com/news/Society/article/all/20260712/134280677/1?gid=134280970&srev=1&regdate=20260712",
+   "summary": "올해 신설된 폭염특보 최상위 단계인 '폭염중대경보'가 12일 경북 경산과 포항에 처음 발표됐다. 전국적인 폭염은 13일까지 절정을 이루며 최고기온 30~37도, 최고체감온도는 33~35도 안팎으로 예상된다. 경북 남부는 푄 현상으로 전국에서 가장 강한 폭염이 이어지고 있으며, 14일부터 비가 확대될 예정이다.",
+   "summary_ai": true
+  },
+  {
+   "title": "[내일 날씨] 전국 돌풍·천둥번개 동반한 비…수도권 30~80mm·강한 바람과 높은 물결",
+   "source": "더쎈뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE11ZVZMX0EtVEM1X0o3SS1DZ0RpdFJpU0Q2eVBUT3NkMDVlNXplLTVGLU1QYTZ5SHlNcXdjaFgzeElIRzJLT1hJLUk4OWZ0MFVFelZ2NTZWRmc4WWVmV2ZseEgzT2lCUmxH?oc=5",
+   "ts": "2026-12-04 17:30",
+   "tags": [
+    "눈·바람·먼지",
     "오늘 날씨"
    ],
-   "url": "https://www.newsis.com/view/NISX20261203_0003894996",
-   "summary": "4일 대구와 경북은 북서쪽 찬 공기 남하로 아침 기온이 전날보다 5~10도 낮아지고, 일교차가 10~15도로 매우 크겠다. 아침 최저기temperature는 -1~6도, 낮 최고기온은 12~19도로 예상되며, 내륙 일부 지역에 가시거리 1km 미만의 안개가 끼겠다.",
+   "url": "https://www.mhns.co.kr/news/articleView.html?idxno=771694",
+   "summary": "5일 오전 전남·제주 시작으로 전국에 돌풍과 천둥번개를 동반한 강한 비가 내린다. 수도권·강원·충청 30~100mm, 전북 50~100mm의 강수량이 예상되며, 순간풍속 70km/h 강풍과 해상 풍랑특보가 우려된다. 저지대 침수, 하천 범람, 산사태 등 안전사고에 주의가 필요하다.",
    "summary_ai": true
   },
   {
-   "title": "[오늘의 날씨] 아침 기온 최대 10도 '뚝'…최저 영하 3도",
-   "source": "한국면세뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5LWE9uOTUxZHlWbGN3UFZ3eU5UNUpFczhxaFNkMHBFS3UyRnpWRUs1aEtnQlBCQlM3Z2xMNzk2RjJkQ2E1MmduRlUwZEl4ZEFNVlRVSnhIQzF5QVh5YmxIOXBDOEF5RmVxM2c?oc=5",
-   "ts": "2026-12-04 00:05",
+   "title": "[내일날씨] 전국 강하고 많은 비...일요일까지 최대 120㎜",
+   "source": "뉴스핌",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5PYWJVc3licjU2UU5RSGQxX3ZvbUFwVFNMTWJvTnVlaXBpQ0ZMenJHcll2UUNtY3NjUzhtWWxxRDUtUW5ONzBKMmNSTkRycVhwX3JVam05VEI1X0Jt?oc=5",
+   "ts": "2026-12-04 17:30",
    "tags": [
-    "폭염·한파",
     "오늘 날씨"
    ],
-   "url": "https://www.kdfnews.com/news/articleView.html?idxno=191801",
-   "summary": "4일 전국은 대체로 맑으나 북서쪽 찬 공기 남하로 아침 기온이 전날보다 5~10도 떨어져 최저 영하 3도, 최고 10~19도를 기록하겠다. 강원 동해안·산지와 경북 북부 동해안에는 이른 새벽까지 비가 내리고, 강원 높은 산지에는 비 또는 눈이 예상된다.",
+   "url": "https://www.newspim.com/news/view/20261204000599",
+   "summary": "5일 전국에 강하고 많은 비가 내리겠다. 6일까지 예상 강수량은 경기남부·강원동해안·산지·전북·제주도 산지 최대 120㎜ 이상이고, 돌풍·천둥·번개·강풍·풍랑에 유의해야 한다. 아침 최저기온 1~9도, 낮 최고기온 10~18도로 예측된다.",
    "summary_ai": true
   },
   {
-   "title": "동해안에 반가운 단비⋯건조특보 14일 만에 해제, 산불 걱정 덜어",
-   "source": "강원일보",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5OMlpQMm9EZGpOamZZc0VqdUo2SXdrY29SNkJWUUFKdnRaT1l2bmFZVXlVT1l0VEFBdTdzMDNpdG5jYW5HeGg4R09VN0llM2d6VjUxejFtamNQZTg?oc=5",
-   "ts": "2026-12-04 00:05",
+   "title": "서산 성연파출소, 폭설 취약지역 13곳 점검…“눈길 사고 미리 막는다”",
+   "source": "아시아뉴스통신",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1BZU9qM0ZGNksxcmFyMTJHY0tjQnFRM3RDTi0xejRkdlJlWVNubFJBX2ViNFA2U21KWkd0ZVlRbkliM2dYQm9NV0tLdXFTU283S0JsMTBRX0N2RWJZ?oc=5",
+   "ts": "2026-12-04 17:24",
    "tags": [
     "눈·바람·먼지"
    ],
-   "url": "https://www.kwnews.co.kr/article/20261203501358",
-   "summary": "동해안에 내린 단비로 건조특보가 14일 만에 모두 해제됐다. 양양·영덕 13.5㎜, 고성·진부령 13.1㎜ 등 동해안 6개 시·군에 고르게 비가 내렸으며, 당분간 추가 강수가 예보돼 산불 위험이 크게 낮아질 것으로 기대된다. 강릉시는 지난 1일 발생한 산불 대응 과정을 점검하고 산불 재발 방지 태세를 강화하고 있다.",
+   "url": "https://www.anewsa.com/detail.php?number=3225178",
+   "summary": "서산경찰서 성연파출소는 겨울철 대설 사고 예방을 위해 관내 폭설 취약지역 13곳을 점검했다. 적설 취약 구조물 12곳의 붕괴 위험과 성연면 고남저수지 인근 도로의 결빙에 따른 미끄러짐 위험을 확인했으며, 위험요인 발견 시 관계기관에 즉시 알려 안전조치를 강화할 계획이다.",
    "summary_ai": true
   },
   {
-   "title": "[오늘 날씨] 쌀쌀한 금요일 출근길…일교차 15도 안팎·내륙 짙은 안개",
-   "source": "경기일보",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE00cnJrUmNBS083V040XzZrTHh3QnRoeDVzcnNqSi0zR0Jaa3BoWVVzRGwxbTNuZWxDSzFfSGhCNlk0SF9xLU1ZNThLQXpNVHRsU2cxUGFxdXZydWc?oc=5",
-   "ts": "2026-12-04 00:00",
+   "title": "[내일 날씨] 돌풍·천둥 동반 많은 '비'…경기 남부 최대 100mm 이상",
+   "source": "서울뉴스통신",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE81VHNhSVk0M3J2YzdtTWxwYWdWUkV2Nk9tTjE4MWhrRWFBcGF6dEluTUxFdVdKTmEzTE5OMzJELXlLTEF2Y3ZkOGFqbUhucldTaVk0dU52YmJmdGlCb0dVdDFPSU8wckpQbUhR?oc=5",
+   "ts": "2026-12-04 17:16",
    "tags": [
+    "오늘 날씨"
+   ],
+   "url": "http://www.snakorea.com/news/articleView.html?idxno=1069671",
+   "summary": "내일 전국이 흐린 가운데 돌풍과 천둥·번개를 동반한 강한 비가 내린다. 모레까지 경기 남부와 강원도, 전북, 제주도 등 많은 곳에 100mm 이상의 강수량이 예상되며, 최저기온은 1~9도, 최고기온은 10~18도가 되겠다.",
+   "summary_ai": true
+  },
+  {
+   "title": "[날씨] 목요일까지 비…장마 같은 날씨 지속",
+   "source": "SBS 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5pRnFQQkRaOE5nbWdxVTZUWTVUTGcyU0p4ekNfNHhQY1ZFZ0N0SGl6ZnUwVWVGU3NEaXI0X1ZneFZlLU5Xd2NWdFZEWWQzZzFRR1ZpeGNjcWpjOFR6WGxuMERFejJ3QdIBZkFVX3lxTE5pRnFQQkRaOE5nbWdxVTZUWTVUTGcyU0p4ekNfNHhQY1ZFZ0N0SGl6ZnUwVWVGU3NEaXI0X1ZneFZlLU5Xd2NWdFZEWWQzZzFRR1ZpeGNjcWpjOFR6WGxuMERFejJ3QQ?oc=5",
+   "ts": "2026-12-04 17:12",
+   "tags": [
+    "호우·태풍",
+    "오늘 날씨"
+   ],
+   "url": "https://news.sbs.co.kr/amp/news.amp?news_id=N1008878137",
+   "summary": "내일부터 목요일까지 장마 같은 비가 계속 이어진다. 내일 오전부터 전국으로 확대되며 오후부터는 중부지방 중심으로 시간당 20mm의 강한 비가 예상되고, 내일과 모레 많은 지역에 100mm 이상의 강수량이 예보되어 있다. 천둥번개와 돌풍을 동반할 수 있어 주의가 필요하다.",
+   "summary_ai": true
+  },
+  {
+   "title": "올여름 폭염·가뭄이 앗아간 유럽 경제 가치 ‘1,120억 유로’",
+   "source": "ESG비즈니스리뷰",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9DQWE3alRmMFIyMnVDN1ViLWJaMGdoSkdTQjF6aG90X2lSTTBiaHd4LWZQcExJRDBnazVxemFtRHZCM1RveHY3ZzRkUld5Yi1RYWd4bkVqcXlYTU9ZR3dJQXN5d25kbVpuRGNNVDZTZ2FicG8?oc=5",
+   "ts": "2026-12-04 17:11",
+   "tags": [
+    "폭염·한파",
+    "기상 전망"
+   ],
+   "url": "https://www.esgbusinessreview.kr/news/articleView.html?idxno=7300",
+   "summary": "올해 여름 유럽을 강타한 폭염과 가뭄, 홍수로 경제 생산이 1,120억 유로 감소했다는 연구 결과가 나왔다. 내륙 해운 차질, 농작물 수확량 감소, 에너지 생산 감소 등이 주요 원인이며, 2030년에는 연간 경제 손실이 최대 3,040억 유로에 달할 수 있다. 11월 전 지구 월평균 기온은 산업화 이전 대비 2.05℃ 상승해 사상 처음 2℃ 선을 넘었다.",
+   "summary_ai": true
+  },
+  {
+   "title": "[내일의 날씨] 전국 최고 120mm 폭우에 돌풍·벼락 동반…순간풍속 70km/h 강풍·풍랑 주의",
+   "source": "톱스타뉴스",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5DN1pLdHBhaVNnS2hDRTdQREFfQnJnTnZhb0NySkdlMFc1V2dXNW5wMUhmUUpGNVhETk5Hd0ZQVV9IMG9BRTQxQll6ZUExRUo2ajVadWJjdExFaUVIZUJ6ZkxFeUx0N0h4UHZHY0x0cnBQZw?oc=5",
+   "ts": "2026-12-04 16:45",
+   "tags": [
+    "호우·태풍",
     "눈·바람·먼지",
     "오늘 날씨"
    ],
-   "url": "https://www.kyeonggi.com/article/20261203580490",
-   "summary": "4일 금요일 전국 대부분 지역에서 일교차가 10~15도 안팎으로 크겠으며, 아침 최저기온은 -4~8도, 낮 최고기온은 10~19도로 예보됐다. 충청권과 전북, 강원 산지에는 오전 중 가시거리 200m 미만의 짙은 안개가 끼는 곳이 있으며, 새벽까지 강원·경북 동해안에 비가 내리겠다.",
+   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16293386",
+   "summary": "5~6일 중국 산둥반도 부근 저기압의 영향으로 전국에 최대 120mm의 폭우가 내리며 돌풍과 천둥·번개를 동반한다. 순간풍속 70km/h 이상의 강풍과 1.5~4.0m의 높은 물결이 예상되어 강풍·풍랑 특보 발표 가능성이 있다. 기온은 평년보다 높아 최저 1~17도, 최고 10~20도 범위로 예상된다.",
    "summary_ai": true
   },
   {
-   "title": "아침엔 코끝 시리고 한낮엔 풀리는 금요일[오늘날씨]",
-   "source": "한국대학신문",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE95UU5xQ1A1UUZidldIanpjWHRCbVhWQU9xcVN4bEoxSktIWjllaW9tSDh4OU5EQW1xU3REX0JlSEx5SEFOb21qWlVDVWoweURhQ2NoalktUW42OWpmVXY5VlV5ako4UQ?oc=5",
-   "ts": "2026-12-04 00:00",
-   "tags": [
-    "오늘 날씨"
-   ],
-   "url": "https://news.unn.net/news/articleView.html?idxno=601993",
-   "summary": "오늘(4일)은 아침 최저기온이 영하 4도~영상 8도로 전날보다 5~10도 떨어지지만, 낮 최고기온은 10~19도로 올라 일교차가 10~15도로 크겠다. 오전까지 경기내륙과 강원내륙에 안개와 살얼음이 생길 수 있으니 주의가 필요하다. 내일(5일)은 수도권에 돌풍과 천둥·번개를 동반한 강한 비(시간당 20㎜ 안팎)가 내리겠다.",
-   "summary_ai": true
-  },
-  {
-   "title": "[오늘의 날씨]출근길 기온 급강하…아침 최저 -4도",
-   "source": "더팩트",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5qTVB3dzJBTmZvRVphSGhwbXd0Mm1adkQtVlMtcUVRUThVemp4eDY4bnhmWnNzTmwtRm5nQko5a3NodVdMZ0VhRlF1R0RaRHZFYk1UN1JMNDVCNUZldC1kTElB0gFcQVVfeXFMUF92Yi1QTDlwdjdYazRMekR2VUZTN1QyN3owcFRFb09IbTdqaGJJNWlXUENWOU9SbGRQQjFDOS1pekRtY0E2T1BMQ21VMmxVRkNRRE9kMV9mXzdRNm4?oc=5",
-   "ts": "2026-12-04 00:00",
-   "tags": [
-    "오늘 날씨"
-   ],
-   "url": "https://news.tf.co.kr/read/livingculture/2396779.htm",
-   "summary": "4일은 전날보다 아침 기온이 5~10도 급강하하여 최저 -4~8도, 낮 최고 10~19도의 큰 일교차를 보이겠다. 동해안 중심으로 시간당 30~60㎞의 강풍이 불고, 강원과 충청권, 전북에는 짙은 안개가 끼는 곳이 있겠다.",
-   "summary_ai": true
-  },
-  {
-   "title": "전국 맑다가 밤부터 흐려져… 아침 영하권 추위 [오늘날씨]",
-   "source": "bnt뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9hRlhGOXVTV2tiWThnSDFtUXl4SkdtckZTV0htMlVTZDZaVTJ6VERSd1JJNmFSRU82MEROeHRwVVliY3VYMUlMNTlvdWVFZ1R0cUd6SlUxcEpwYmtGckFHbUJXcE0?oc=5",
-   "ts": "2026-12-04 00:00",
+   "title": "폭염·가뭄·홍수에 유럽경제 ‘휘청’…올 160조원 손실 전망",
+   "source": "뉴스;트리",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9lSDF3UWpRMFNOMjRPWnRESG11LTV6eDVKQ1VlUnV0NlBLVkxBZkMwaHVFRFdVZ3docTdENU9zMlVidXBVUUg4N002TUh0Yk5jVTFIRjBBcllua1hGVEJyRWpn?oc=5",
+   "ts": "2026-12-04 16:00",
    "tags": [
     "폭염·한파",
-    "오늘 날씨"
+    "기상 전망"
    ],
-   "url": "https://www.bntnews.co.kr/article/view/bnt202612030290"
+   "url": "https://www.newstree.kr/article/view/ntr202612040014"
   },
   {
-   "title": "[강원 오늘(4일) 날씨] 새벽까지 동해안 비·높은 산지 눈…아침 영하권 추위속 낮 최고 17도",
-   "source": "더페어",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1oZzI0WG5sWnB5d1ZrdUYtcFdIOVpuakFIbm5JM0MyZE9wenJCS2p3d3pjM2YzVEJ4d1FWNWFuV1ZCdkIwbXdHWFQxWUVhUllleGtBVGtGS1NHUC1DbzZERUhreE8zRTNCZmp6UTRZSXbSAXRBVV95cUxNOFdDYlJIWXdCUURuenAtMGtISWhSLWdab2RoNlNtRFI5VVc5LVpfVkdsMV9tY0xUbWNlN3J5d0d6S1RPWERTVkZzSDFvSE9XVHJwZXZPTU82RkQ5WnJ2Z1dIMTFrdjY1YkhkY2ItbUpHN05iaw?oc=5",
-   "ts": "2026-12-04 00:00",
+   "title": "“폭염·폭우+탄소가격 상승 땐 내년 GDP 2.1% 감소…물가상승률 확대”",
+   "source": "경향신문",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XcFMzNU5ZZ0ZTVE5NN2dfS19XXzV6Nnk0cmRGanQtWnVRRjRMTV9ERmJqbzBNQ2hUQkR0R0QwUkVXVVY4MUgxTjdDRnpJZXAwNlpYTXdCOVFpd9IBX0FVX3lxTE81RndWd1RyVWd6N3JCUDY2NUFOQnRkWk1mMjUwVnZtRlFxQktHVG53bnkwaWdUY0JSTW5HbG14VjJCdnNhNDhBVnkzVnJjR210NVpydEktWW0zQkNYSVk0?oc=5",
+   "ts": "2026-12-04 15:32",
    "tags": [
     "폭염·한파",
-    "오늘 날씨"
+    "호우·태풍"
    ],
-   "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=96430",
-   "summary": "강원 지역은 4일 새벽까지 동해안과 높은 산지에 비나 눈이 내리고, 아침 최저기온은 -4~6도로 영하권 추위가 나타난다. 낮부터 맑은 날씨로 변하며 최고기온은 8~17도까지 올라 낮과 밤의 기온 차가 10~15도 벌어질 전망이다.",
+   "url": "https://www.khan.co.kr/article/202612041532001",
+   "summary": "내년 전국 평균 기온이 39.6도에 달하는 폭염과 폭우가 동시에 발생하고 탄소가격이 올해 37달러에서 2030년 183달러로 상승하면 GDP는 2.1% 감소하고 물가상승률은 0.67%포인트 오를 것으로 한은이 분석했다. 전기·가스 공급업 주가는 78% 하락하고, 은행과 보험사는 2030년까지 누적 62조원의 손실을 입을 것으로 예상됐다.",
    "summary_ai": true
   },
   {
-   "title": "[오늘날씨] '반짝 추위' 아침 최저 -4도...밤부터 차차 흐림",
-   "source": "게임톡",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9jdkQtaVd0VlplREFkWDRZRFBPbjhFWmR5Sm9JcnRibWxjc1lpelUyR2YtUGVORC1iZ3RqRmxHOEtTckRJMU0zb1NfLUFiMWdrUi1tRnlKZ3VBRlZIQnlYRkhudlJuNWxJR25hMw?oc=5",
-   "ts": "2026-12-04 00:00",
+   "title": "[내일 날씨]전국 대체로 흐려…수도권, 최대 80㎜ 비 내려",
+   "source": "www.sidae.com",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5UNy1PZEZwNFFDeW5adFNibEExOFdRVVk5aG5yRm9vcnZITzlFRkhoMDhneWZ4Z3FsTkljdGttSUhlbUdZQ3pjVTU4RE1JWHdxZDF0X1ZoN3c2WDZNUWc?oc=5",
+   "ts": "2026-12-04 15:23",
    "tags": [
-    "폭염·한파",
     "오늘 날씨"
    ],
-   "url": "https://www.gametoc.co.kr/news/articleView.html?idxno=113679",
-   "summary": "오늘(4일) 전국은 대체로 맑다가 밤부터 흐려지며, 아침 최저기온 -4~8℃, 낮 최고기온 10~19℃로 예상된다. 강원 동해안·산지와 경북 동해안에는 새벽까지 비(높은 산지는 눈)가 내리고, 강원산지에는 짙은 안개가 끼는 곳이 있겠다. 내일부터 흐려지며 비가 확산되고, 동해상과 남해상을 중심으로 바람이 매우 강하게 불겠다.",
+   "url": "https://www.sidae.com/article/2026120413273385214",
+   "summary": "5일 전국은 대체로 흐리며 아침부터 비가 내릴 예정이다. 수도권은 30~80㎜(경기남부 100㎜ 이상), 강원도는 30~100㎜(강원동해안·산지 120㎜ 이상), 전북은 50~100㎜(많은 곳 120㎜ 이상) 등 지역별로 강수량이 다양할 것으로 예상된다. 아침 최저기온은 3~13도, 낮 최고기온은 10~23도로 예보된다.",
    "summary_ai": true
   },
   {
-   "title": "11월 지구기온 상승폭, 온난화 저지선 2℃ 넘겼다",
+   "title": "대전원예농협, 이상기후 대응 유기농업자재 공급…농가 경영 지원",
+   "source": "농민신문",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBnUFJ0RGZycG8tQ1VzdTVBOHhtS2ljTXJnLUhSTGtPSnZpT042S2kxSlQzV0VFYWtlWTE3enhaZXNTYl83OXZ6LTVxN3pueU82TnRfVFV3VUF2QQ?oc=5",
+   "ts": "2026-12-04 14:52",
+   "tags": [
+    "농업·축산 기상",
+    "기상 전망"
+   ],
+   "url": "https://www.nongmin.com/article/20261204500235",
+   "summary": "대전원예농협이 이상기후에 대응하기 위해 3일 지역 300여 농가에 아미노산제제와 칼슘제를 공급했다. 이는 반복되는 폭염, 가뭄, 집중호우로부터 안정적인 작물 생육환경을 조성하기 위한 지역농업특화사업의 일환이다. 농협은 자재 공급에 이어 일손 부족을 겪는 농민들을 위한 농촌 일손돕기도 펼쳤다.",
+   "summary_ai": true
+  },
+  {
+   "title": "'따뜻한 겨울'의 함정...역대급 엘니뇨에도 기습 한파 대비해야",
+   "source": "포커스타임즈",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE04LXh6V2ptWmtQTGszQUhScWZSR3oyYm9BeWJYanZjb0ZObXdQa1Y4VlpzZkxlYzZDWTdRdkQ1TEp5Y0thNGgwTDR5RXVVNklFSUNmd2xhZXg?oc=5",
+   "ts": "2026-12-04 13:52",
+   "tags": [
+    "폭염·한파",
+    "기상 전망"
+   ],
+   "url": "https://focustimes.co.kr/View.aspx?No=4343856",
+   "summary": "올겨울은 1950년 이후 가장 강한 엘니뇨로 인해 평년보다 따뜻할 것으로 전망되지만, 북극의 찬 공기 유입으로 기습 한파가 발생할 수 있다. 따뜻한 공기와 찬 공기가 만나면서 급격한 기온 변화, 대설, 살얼음 등이 나타날 가능성이 있어 주의가 필요하다.",
+   "summary_ai": true
+  },
+  {
+   "title": "[내일 날씨] 아침 기온 10도 '뚝' 출근길 추위…곳곳 미세먼지 '나쁨'",
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBJZU9Fdkx4U19ySlJMTWdsTkJBT09DenNHc25LYThGdDlnRU1VU2d3dXR0WEc5cnZiYWlPNVdmQTVtLXNpWXRxbmp2S3dpMVNncjQ1V2c5LVZMRVhURnU0azJVR3U2bzhSTnE40gFwQVVfeXFMTjZ6a3FoOTQxdjJxS2xWT0tQMExfdVE4U0gyeTRFZEdlRWdRajBLU3haSUdNYXJSaHc2QWxPRUVPYmlsYTRVQVJrcXBSd2Q5Z0RXbWItMnVMY0xWWV9qQzhPMFhIdm5BdE9ZRTgtQWNGNA?oc=5",
+   "ts": "2026-12-04 13:20",
+   "tags": [
+    "폭염·한파",
+    "눈·바람·먼지",
+    "오늘 날씨"
+   ],
+   "url": "https://www.mt.co.kr/society/2026/12/03/2026120317034041531",
+   "summary": "내일(4일) 전국은 맑겠으나 아침 기온이 전날보다 5~10도 낮아져 영하 4~영상 8도로 춥겠다. 낮 최고기온은 10~19도이며 낮과 밤의 기온차는 15도 안팎으로 크겠다. 경기 남부는 미세먼지가 '나쁨'이고, 서울·경기 북부와 인천·대전도 오전까지 '나쁨' 수준을 보이겠다.",
+   "summary_ai": true
+  },
+  {
+   "title": "[날씨] 낮 동안 맑고 포근...내일부터 전국 '겨울 호우'",
    "source": "YTN",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBNelhUbXpWQVh4Wl9rcEZ5b1NtWnlXRzBpSDVwVUswTEZhVThSMW15Qjg0dndOeXc3MXVGb0lvdXQzVWxDQnhpc3kxRWk2STFyOUxpTUVIWkJCeFBDLWxiTHBPa1pqTldzd2RDaGZtcGVYa2pSd1E?oc=5",
-   "ts": "2026-12-03 23:14",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBXYmY1UDNzelN2S2lHMVFldWVpSXNyVkxmbW56ZkdVRXN0SlI4c2tmd0swVU1TVUd5NnMyc3RwRnJycS1CRUNDN2ExcjZtOGxET014bWlUTmN6NDVmWG5FaGpBQWwwQmlDLW8yak0xMVp2Ujg2U0E?oc=5",
+   "ts": "2026-12-04 13:04",
+   "tags": [
+    "호우·태풍",
+    "오늘 날씨"
+   ],
+   "url": "https://m.ytn.co.kr/news_view.amp.php?param=0108_202612041304352099",
+   "summary": "오늘은 낮 동안 맑고 포근한 날씨로 서울 11도, 대구 17도, 부산 19도까지 오르겠습니다. 내일부터는 전국에 겨울 호우가 예고되어 강원 영동과 전북에 120mm 이상, 경기 남부와 충청, 영남에 100mm 이상의 큰비가 내릴 예정입니다. 특히 내일 밤사이 시간당 20mm 안팎의 집중호우와 강한 바람이 동반될 것으로 보입니다.",
+   "summary_ai": true
+  },
+  {
+   "title": "올겨울 '포근하다 춥다' 기온 변동 폭 크다…'롤러코스터' 날씨 전망",
+   "source": "뉴시스",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBaekY5ZnREYnJ5X0FudE51R01jS1FJRXRoejZkQUhzWFlTYWFsb3hHTTI1TlNhbzZEaGRXNWRzSXdVeGhMYTBUSW5nZS1EZWV4TkZWNExRNlJVbEpRRDcwbtIBeEFVX3lxTE1uOVR0cG83ckVEalVrcFBXNlJncDRkYndWMGJXOTdNT2ZpQ1ZZb0hXOVNXazNkWFN4d2pwd1N6Q0htT0RsVTZXcmZlSXVyVU93YVd5dUV5UEJkM2VOYm82d0l4ZlZSNUFFbDNIY1ZHSWtsbXpYSGpreg?oc=5",
+   "ts": "2026-12-04 12:33",
    "tags": [
     "기상 전망",
     "오늘 날씨"
    ],
-   "url": "https://m.ytn.co.kr/news_view.amp.php?param=0104_202612032314056802",
-   "summary": "지난달 지구 평균기온이 산업화 이전보다 2.05도 이상 높아져 관측 사상 처음으로 월평균 기온 상승 폭이 2도를 넘어섰다. 이는 기후모델이 예상한 2034년보다 7~8년 앞당겨진 것으로, 전문가들은 기후변화가 임계점에 달했다고 경고하고 있다.",
+   "url": "https://www.newsis.com/view/NISX20261204_0003895970",
+   "summary": "올겨울은 엘니뇨의 영향으로 12월에 평년보다 따뜻하고 강수가 많을 것으로 전망된다. 다만 1~2월에는 북극발 한파 등의 변수로 기온이 떨어져 포근함과 추위가 반복되며 기온 변화 폭이 클 것으로 예상된다. 기온 변동이 클 경우 체감 추위가 강해지고 눈이나 살얼음이 자주 나타날 수 있다.",
    "summary_ai": true
   },
   {
-   "title": "날씨, 금요일 서울2도 추워져 \"주말부터 비바람\"",
-   "source": "뉴스앤북",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91VS1wWU1SdERsQU52bEZ4dlk1NFdBQnN3R2ZVSVotTEUwYzNnN0lZTlEyUUxtZ2RXaDRGeW04SDlTd08tbFdlZjk0S0hhLV9mQmlTM3Z2YWhxR1pfbHhfUFRzRk5jLVBGeEln0gFvQVVfeXFMTzRtUlE2UkVMbUVNZnBaNXk3dk4xUjRMcmpFRkRkR0tSWE1ORC1zZWtsSDhxWmhSeUh4VUFjNEQ3U3RwT2lIUlpqbGxrcDhueFp3VFpmNkZFZDlMREE3d0FCU2tiakFIdm1oenVvQlNJ?oc=5",
-   "ts": "2026-12-03 22:41",
+   "title": "Show GN: 얌얌 - 날씨를 보고 오늘 먹을 음식과 근처 맛집을 추천해요",
+   "source": "GeekNews",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA5aG5DNFFCTUY1SEI2SUgyc29wWHU0RU5VVUk2YTEtQWxHR1hySU1xY0tUQWhVMjNjVmxKQ3I2NGNGUnFNN0ZwOXk5dw?oc=5",
+   "ts": "2026-12-04 12:18",
    "tags": [
-    "눈·바람·먼지",
     "오늘 날씨"
    ],
-   "url": "https://www.newsnbook.com/news/articleView.html?idxno=24315",
-   "summary": "4일 서울 등 전국에 아침 기온이 5~10℃ 내려가 쌀쌀하겠으며, 일교차는 10~15℃ 이상 벌어질 전망이다. 5일 토요일부터 전국에 돌풍과 천둥·번개를 동반한 강한 비가 내릴 예정이며, 오후부터 밤사이 시간당 10~20mm의 강한 비가 집중되겠다. 5일 전국 대부분 지역에 순간풍속 시속 55km 안팎의 강한 바람이 불겠고, 특히 서해안·남해안·제주도는 시속 70km 이상의 매우 강한 바람이 예상된다.",
-   "summary_ai": true
+   "url": "https://news.hada.io/topic?id=38348"
   },
   {
-   "title": "오늘 밤과 내일 12월 4일 날씨 예보",
-   "source": "Laodong.vn",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNc3hacG1laGlJUjNxdmlnRkdBRHVxbHkxd2xFSHR1cDdkeS10bFZVYV9HWGd5blRfTFljS2lrOGw2MExmclBHbGJRSnEyS1FmLXl3ZVoweUkwZHNNaUFpYVlidS1YMjRoUzZuZWFpamtNYnB4MjRWbHJtRDIwaUE4UllmTXBBTkxaQXVfeDhKX2tUVXhOZ1lLcG10aw?oc=5",
-   "ts": "2026-12-03 21:30",
+   "title": "[오늘의 날씨] 2026년 12월 4일",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQMndlRDZzSllEOFZGeWVFLUxSMmdqUTNMdmxid3J3cUtqeklXZTVINWNFTHl0eUE4SVB3NmUzZGlfQm9kWkt3aUNocVo4U19HcWxGYWVKUjFWRTdkU3dtSmUyMVZuaTNKWmJOWVVTU3AzUkhFMEN6ZVhEdzE3YTU0ZXYxVzBWZmVtX051OTVlSFI?oc=5",
+   "ts": "2026-12-04 12:08",
    "tags": [
     "오늘 날씨"
    ],
-   "url": "https://ko.laodong.vn/video-xa-hoi/ban-tin-du-bao-thoi-tiet-dem-nay-va-ngay-mai-412-1810971.ldo",
+   "url": "https://www.chosun.com/national/national_general/2026/12/04/L7RNL5TT7REGJCJFAFZUNPSWNI/",
    "summary": "",
    "summary_ai": false
+  },
+  {
+   "title": "주말 전국 120㎜ ‘겨울비 폭탄’ 쏟아진다…기상청 “침수 대비”",
+   "source": "중앙일보",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA3c3JVbjZaQ2JTOXFmUnZOSnY0R0p3ai1TUDR2QzZFVkJKeFpSTHZwMGNTRElDYUxkcXZsUW9ReGQwLTRFOXRLV0NWalZRMjZHM1JPWUhn?oc=5",
+   "ts": "2026-12-04 11:44",
+   "tags": [
+    "호우·태풍",
+    "기상 전망"
+   ],
+   "url": "https://www.joongang.co.kr/article/25484636",
+   "summary": "5일부터 7일까지 전국에 장마철 수준의 겨울비가 내릴 것으로 예상된다. 강원 동해안·산지와 제주 산지에는 120㎜ 이상, 수도권은 30~80㎜의 강수량이 예상되며, 시간당 10~20㎜의 강한 비와 시속 55㎞의 강풍이 동반될 예정이다. 기상청은 낙엽으로 인한 저지대 침수에 대비하고 안전사고에 유의할 것을 당부했다.",
+   "summary_ai": true
+  },
+  {
+   "title": "‘추운 날엔 잠시 쉬어 가세요’… 은평구, 어르신 한파쉼터 운영",
+   "source": "내외통신",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5sU0dzV1ZrTTVucVlQb183NHlCYWctY0tpeXdRN1JLLXVNTjlMQVdTUVF1MDZWOEFJMjBRMHJxWm5QZDdrdjMwdm9xSVRlWktfQlR5b2RXRktIbWE5MFgxNzd0NE92OWpfS1dz?oc=5",
+   "ts": "2026-12-04 11:15",
+   "tags": [
+    "폭염·한파"
+   ],
+   "url": "http://www.nwtnews.co.kr/news/articleView.html?idxno=139129",
+   "summary": "서울 은평구는 겨울철 한파 대비로 노인복지관 7곳과 구립경로당 31곳, 은평춘당 등 총 39곳의 '어르신 한파쉼터'를 내년 3월 15일까지 운영한다. 평일에는 오전 9시부터 오후 6시, 은평춘당은 주말에도 오전 10시부터 오후 6시까지 문을 열어 추위에 취약한 주민들이 이용할 수 있도록 했다. 구는 한파특보 발효 시 쉼터 이용 안내와 안전 확인을 강화할 계획이다.",
+   "summary_ai": true
+  },
+  {
+   "title": "지구 평균 기온, 사상 처음으로 2도 온난화 임계값 돌파",
+   "source": "IDNFinancials",
+   "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOeFJreFZkQ21WUW5la0haS3VuM2MyVVRQSWx1NUoyNDlkYVJrcHU0Ym5YRjAxRjVjWU9Qc3VtRlFHM3BqYnE0UnBjSzBGclBqWnJJUzVkQkl0bkJ2ZUJLSHBreW5OZXRmaF8tTXJUcHB4UXh1dE9uNDdZOGJCY0RoWlJoM0Q0OUdCM240UllHMHFHdkhGTWxXQ0ZnbkVWTFFDcWtWSTBtZHRMRU0tdnJvQmhVWXdMQjdGc0ItSUEwemRpc21QWUsyd0hXSW1yZVV5TW5LODNDajZLOE4tREgxS2VoQjMxdjZrRk5ZX25xQmQ3OHgyb3FxNWlsTWVTS3c4SUlJSjI0dHdEaWx5VnJUUTRFRkZESXQybGlXRE9ILWpySWVHajN1UjU0QXJhMi05allGTFBjeVBCN2F0R1ZKZjFzU1BqckJUdGNlbFV3dTc3M1QyTDBzTk82RkxQNzg?oc=5",
+   "ts": "2026-12-04 11:00",
+   "tags": [
+    "기상 전망",
+    "오늘 날씨"
+   ],
+   "url": "https://www.idnfinancials.com/kr/news/72698/%EC%A7%80%EA%B5%AC-%ED%8F%89%EA%B7%A0-%EA%B8%B0%EC%98%A8-%EC%82%AC%EC%83%81-%EC%B2%98%EC%9D%8C%EC%9C%BC%EB%A1%9C-2%EB%8F%84-%EC%98%A8%EB%82%9C%ED%99%94-%EC%9E%84%EA%B3%84%EA%B0%92-%EB%8F%8C%ED%8C%8C",
+   "summary": "11월 전 지구 평균 기온이 산업화 이전보다 섭씨 2.05도 높아져 월간 기온이 2도 온난화 임계값을 넘어선 것은 기록상 처음이다. 화석연료 연소로 인한 기후 변화와 강력한 엘니뇨 현상이 결합된 결과로, 2026년이 관측 사상 가장 더운 해 중 하나가 될 가능성이 높다. 다만 파리협정의 목표 달성 여부는 수십 년 평균 기온을 기준으로 판단된다.",
+   "summary_ai": true
+  },
+  {
+   "title": "'미친 가창력의 댄버스 부인' 신영숙이 전하는 오늘 날씨?",
+   "source": "미디어펜",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1wZmRiQTFSWGloUXNpOXMtdDZwUWdBU2JaZ3RiQUU5X1BEdG15bVFEVERIa25qcm93OXJlelhpWDcxSEhOLURYeU9LVWUwYjJZVHUya0p4TFbSAVhBVV95cUxNcGZkYkExUlhpaFFzaTlzLXQ2cFFnQVNiWmd0YkFFOV9QRHRteW1RRFRESGtuanJvdzlyZXpYaVg3MUhITi1EWHlPS1VlMGIyWVR1MmtKeExW?oc=5",
+   "ts": "2026-12-04 10:29",
+   "tags": [
+    "오늘 날씨"
+   ],
+   "url": "https://www.mediapen.com/newsamp/view/1142371",
+   "summary": "뮤지컬 배우 신영숙이 7일 오전 JTBC 뉴스 '아침&'의 일일 기상캐스터로 출연해 뮤지컬 '레베카'의 댄버스 부인 의상을 입고 색다른 날씨 예보를 선보인다. 신영숙은 2013년 국내 초연부터 현재까지 같은 역을 맡아오며 '미친 가창력의 댄버스 부인'으로 불리고 있다.",
+   "summary_ai": true
+  },
+  {
+   "title": "농업기상재해 조기경보서비스, 제주도로 확대",
+   "source": "농업인신문",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9WMVZpaXhEalZrcENHbHh1QUllMTNSVHM1Tk1FX1NEWGs0bG5YWTcxX3VnbGN3N1AyQ1RkdVVlYnpYTzNpVE1jcW9rZ216VWhMQVh1VWI2Rm03ckM4bVpBZkNGczBZcExtMTVHTEpB?oc=5",
+   "ts": "2026-12-04 10:25",
+   "tags": [
+    "농업·축산 기상"
+   ],
+   "url": "https://www.nongupin.co.kr/news/articleView.html?idxno=209111",
+   "summary": "농촌진흥청 국립농업과학원은 제주특별자치도 농업기술원과 협력해 지난 1일부터 제주 지역 농업인에게 '농업기상재해 조기경보서비스'를 시작했다. 제주DA 앱을 통해 감귤·당근·양배추·마늘 등 44개 품목의 기상정보 11종, 동해·저온해·고온해 등 기상재해 위험 정보 15종을 제공하며, 재해 위험 예측 시 푸시 알림으로 사전 대응을 돕는다.",
+   "summary_ai": true
+  },
+  {
+   "title": "11월 지구기온 상승폭 2.05도…전문가들 “내년 가장 더운 해 전망”",
+   "source": "강원도민일보",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE40UkF5dmdjMDcxa2RFd2dpTDJxY3M0VFRIRjJDOElFZWZUdjJfY0JOZUVzSlJxQXA3VmRPWEZKSDVoUV9PNDNvQmU2czJqUzByTndNZ3R4WlA2WkxDVFhhVU1reVRCTlE?oc=5",
+   "ts": "2026-12-04 09:17",
+   "tags": [
+    "기상 전망",
+    "오늘 날씨"
+   ],
+   "url": "https://www.kado.net/news/articleView.html?idxno=2089224",
+   "summary": "올해 11월 지구 평균기온이 산업화 이전보다 2.05도 이상 상승해 처음으로 온난화 마지노선 2도를 돌파했다. 기존 기후모델 예측보다 7~8년 빠른 속도이며, 슈퍼 엘니뇨 현상의 영향으로 분석된다. 전문가들은 엘니뇨가 정점에 달하는 내년에 지구 연평균기온이 역대 최고치를 경신할 것으로 전망하고 있다.",
+   "summary_ai": true
+  },
+  {
+   "title": "안동 과수농가, ‘만나팜’으로 기상부터 관수까지 관리",
+   "source": "미디어이슈",
+   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9odVNUMFFOWEw2dHdUU3JVMDY1TGZpT0ZLZnVRZURhNTFoazhwS2wwWEpWQmg2ZVVfRE5xclpTT0FQRmlvaExzZw?oc=5",
+   "ts": "2026-12-04 07:54",
+   "tags": [
+    "농업·축산 기상"
+   ],
+   "url": "http://www.mediaissue.net/3647445"
   },
   {
    "title": "‘수출 1조 달러’ 기록, 사이버도박 집중단속 성과, 올겨울 기온 전망··· 숫자로 읽는 대한민국 : 네이버 블로그",
    "source": "Naver Blog",
    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPOTNQYk5sUFRvZmNkcWNaTGI3MWRrOWstYXRDUkI4YnZDWDQ4cGtKOFBveVYyS0ZlMTFLa1QxSHdLMmJHV1pEdnBZaUxXLU1QUEZIa1VxcmJ5LW5CX29yb1FONTFPbWNMQXVQM184T1RHc1N6NW5KcEdqaDFFeDVjX2MzcXR4OHh3dkU5dk9R?oc=5",
-   "ts": "2026-12-03 21:28",
+   "ts": "2026-12-04 03:28",
    "tags": [
     "기상 전망",
     "오늘 날씨"
    ],
    "url": "https://blog.naver.com/PostView.naver?blogId=mcst_pr&logNo=224502740098&redirect=Dlog",
    "summary": "한국이 올해 연간 수출 1조 15억 달러를 달성해 역사적 기록을 세웠다. 올겨울은 평년보다 기온이 높을 확률이 12월과 2월 90%, 1월 80%로 전망되며, 강수량은 대체로 많을 것으로 예상된다. 현재 인플루엔자가 어린이와 청소년을 중심으로 확산 중이며 11월 22일 기준 1176만 명이 예방접종을 받았다.",
-   "summary_ai": true
-  },
-  {
-   "title": "합천군, 겨울철 대설·한파 대비 점검회의 개최",
-   "source": "국제i저널",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5OMXRzeExTcFdsWkFiUzhoSWNLU1k5d0kxSzRDdmFSZFR5MmJvWGx0c3RQbkVpbzFRU3JkNTF5ckFBSnZkYXlmUzRxd0lLMjlRdThSamFmSC1oNXYyQWVtN3IzN0pmRG8?oc=5",
-   "ts": "2026-12-03 21:10",
-   "tags": [
-    "폭염·한파",
-    "눈·바람·먼지"
-   ],
-   "url": "https://www.iij.co.kr/news/articleView.html?idxno=397940",
-   "summary": "합천군은 12월 2일 겨울철 자연재난 대비 점검회의를 열어 비상근무체계, 도로 제설, 한파 대응 준비 상황을 확인했다. 기상특보 단계별로 비상근무에 들어가며, 결빙 우려 구간을 점검하고 제설장비를 배치한다. 한파쉼터 개방과 취약계층 보호도 준비 중이다.",
    "summary_ai": true
   },
   {
@@ -282,16 +409,15 @@
    "summary_ai": true
   },
   {
-   "title": "[주말 전남광주 날씨]세찬 겨울비…한낮엔 포근",
-   "source": "남도일보",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1qeF9xYnlyckl5NXY1clV1dzgtMUtQdG80dUtuYThsSUVBMHlkVXNJM0R0UVh6NDM5UU05TXFzcnhxa084RmU4a2h3b2F1V1pnX3dtSm1Zc3hKQnEzd1MxWEFFeF8yT0NnVnBSRjNYRlDSAXBBVV95cUxNanhfcWJ5cnJJeTV2NXJVdXc4LTFLUHRvNHVLbmE4bElFQTB5ZFVzSTNEdFFYejQzOVFNOU1xc3J4cWtPOEZlOGtod29hdVdaZ193bUptWXN4SkJxM3dTMVhBRXhfMk9DZ1ZwUkYzWEZQ?oc=5",
-   "ts": "2026-12-03 18:58",
+   "title": "진안군, 이상기상 대응 딸기 스마트 농업 현장 점검 나서",
+   "source": "전북엔비전",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5wcFlpclFpUUhJbjRKTTJad3J2eVBrcW8yQXZHRHJtU3A0SGtzVHZNOGpJVl9HeGVVcUotSzVub3JoWllRclV1VG9KemRMUV9DaXE3V1lVUlNuM2pPdmgzZGNONC1GQQ?oc=5",
+   "ts": "2026-12-03 20:10",
    "tags": [
-    "눈·바람·먼지",
-    "오늘 날씨"
+    "농업·축산 기상"
    ],
-   "url": "https://www.namdonews.com/news/articleViewAmp.html?idxno=931328",
-   "summary": "이번 주말 전남광주는 변덕스러운 날씨를 보이겠다. 4일 아침 최저기온은 영하 1~5도, 낮 최고기온은 14~18도이고, 5일에는 아침부터 5~30㎜의 비가 내리며 순간풍속 시속 55㎞ 안팎의 강한 바람이 불 예정이다. 6일에는 최고기온 18~20도로 포근해질 전망이다.",
+   "url": "https://www.jnv.co.kr/news/articleView.html?idxno=17376",
+   "summary": "진안군은 3일 마령면 딸기 시범사업장에서 이상기상으로 인한 일조량 부족을 해결하기 위한 '일사량 감응 딸기 스마트 LED시스템 구축 사업' 현장평가회를 실시했다. 조도 센서 기반 자동제어시스템으로 LED 조명의 밝기를 자동 조절해 작물의 광량 부족을 보충하고 곰팡이병을 줄이면서 농가 호응이 높다. 과학기술정보통신부 공모사업으로 총 3억4,000만원을 투입해 1.8ha 재배면적에 LED 보광등과 환경 센서 등을 지원하는 사업이다.",
    "summary_ai": true
   },
   {
@@ -308,32 +434,6 @@
    "summary_ai": true
   },
   {
-   "title": "주말 울산 최대 30㎜ 비…기온 다시 떨어진다 - 울산매일 - 울산최초, 최고의 조간신문",
-   "source": "울산매일 - 울산최초, 최고의 조간신문",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBMN1hBNmFNVC1wMkZJaTMtMzZOZmJkRy1uTjR2d3FXM3RPS3ZIdTFLb3pWQWhIZlMtemJDRncxQXVmTHlxeUFWWUcyekU2OHRTRWtDaWRaSHFxeXFRMFNqLXVzMTZSdU0wRVcyZV9R0gFuQVVfeXFMUEw3WEE2YU1ULXAyRklpMy0zNk5mYmRHLW5ONHZ3cVczdE9Ldkh1MUtvelZBaEhmUy16YkNGdzFBdWZMeXF5QVZZRzJ6RTY4dFNFa0NpZFpIcXF5cVEwU2otdXMxNlJ1TTBFVzJlX1E?oc=5",
-   "ts": "2026-12-03 18:07",
-   "tags": [
-    "기상 전망",
-    "오늘 날씨"
-   ],
-   "url": "https://www.iusm.co.kr/news/articleViewAmp.html?idxno=1071359",
-   "summary": "울산은 당분간 평년보다 높은 기온을 보이다가 주말부터 기온이 떨어질 전망이다. 토요일 낮부터 비가 내리며 예상 강수량은 5~30㎜이고, 오후부터 강풍이 불어 시설물 관리와 안전에 유의해야 한다. 북서쪽 찬 공기 남하로 토요일 아침 기온은 전날보다 5~9℃ 하락할 것으로 예상된다.",
-   "summary_ai": true
-  },
-  {
-   "title": "올 겨울, 기온 큰 폭으로 떨어질 수 있어 가스난방기 수요 기대",
-   "source": "가스신문",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBMdFJCVWptaEFKaVJBbTlXX2M1T09YRlRDTTlPM0k4Q21qbmxrYUhGbEUzQjg4eld0M2s2R3hEVGpIUzNtTF9FeGtSRHhhbmtZS2RwdVVLTzI1T3RHenN0eUVQU0RXTE5kOHBhR3FR0gFuQVVfeXFMUEx0UkJVam1oQUppUkFtOVdfYzVPT1hGVENNOU8zSThDbWpubGthSEZsRTNCODh6V3QzazZHeERUakhTM21MX0V4a1JEeGFua1lLZHB1VUtPMjVPdEd6c3R5RVBTRFdMTmQ4cGFHcVE?oc=5",
-   "ts": "2026-12-03 17:06",
-   "tags": [
-    "기상 전망",
-    "오늘 날씨"
-   ],
-   "url": "https://www.gasnews.com/news/articleViewAmp.html?idxno=128023",
-   "summary": "올 겨울(2026년 12월~2027년 2월)은 평년보다 기온이 높을 것으로 예상되지만, 2월에 북극 해빙 감소로 찬 공기가 유입되면 기온이 큰 폭으로 떨어질 수 있다. 강수량은 평년보다 대체로 많을 것으로 전망되며, 엘니뇨의 영향으로 온난 습윤한 공기가 유입될 예정이다.",
-   "summary_ai": true
-  },
-  {
    "title": "한 해 농사 망친 폭염에 농민들 시름… 천안시, 배 피해 농가에 11억5780만원 지원",
    "source": "충청시사신문",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBYZE5tMmpSYzVSUWFTcHgxbmcycFA2dXhKczhQOW9mbGoxWlF1ZnZlSXkyS3E5aVdHOHFRakx6MEJYV1UwaW5uNHdYSktMd0VESFZtSTRocC0yVU9lUlZCYlNDZ1dSMXFnMEhv?oc=5",
@@ -344,105 +444,6 @@
    ],
    "url": "https://www.csnnews.co.kr/news/articleView.html?idxno=34785",
    "summary": "충남 천안시가 7월부터 9월까지 지속된 폭염으로 배 열과 피해를 입은 298농가에 총 11억5780만 원의 재난지원금을 이달 중 지급한다. 피해 면적은 330㏊이며, 이번 지원은 농가의 경제적 부담 완화와 내년 농사 준비를 돕기 위한 것이다.",
-   "summary_ai": true
-  },
-  {
-   "title": "원주시농업기술센터, '병해충·기상재해 대응 경진' 최우수상 수상",
-   "source": "일간투데이",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB3OEtNbi1Ed01SRTZPZ1pyVm5fYjkyMDlEZ3AzX1c2d2E1SmJPZ05SblMzcWlTbW9sSzhJVzBqS3VsS0cxMjJHS1RXTUphbmt2RERyaFF5NUpDU2J3RlE4SDNfVXZBWUNGQk04?oc=5",
-   "ts": "2026-12-03 13:51",
-   "tags": [
-    "농업·축산 기상"
-   ],
-   "url": "https://www.dtoday.co.kr/news/articleView.html?idxno=808247",
-   "summary": "원주시농업기술센터가 농촌진흥청 주관 '병해충·기상재해 대응 우수사례 경진'에서 최우수상을 수상했다. 센터는 스마트 정밀 예찰, 선제적 공동방제, 과수화상병 예측 시스템 등을 통해 기후변화에 따른 병해충과 농업기상재해에 대응하며 농업 피해를 예방했다.",
-   "summary_ai": true
-  },
-  {
-   "title": "‘우랄 블로킹’에 ‘태풍’까지…올가을 요동쳤다",
-   "source": "KBS 뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5fejNER3dtdnhvUjVDQngyOHRjZFBORmhVV0hVVEFWR21waDhoTDRCS0Z2QWVfdmQ2SlBpUjhRSVI5NGpWMUZJSWhNMkxQbnpVN1ptMHptRXd6OEU?oc=5",
-   "ts": "2026-12-03 12:07",
-   "tags": [
-    "호우·태풍"
-   ],
-   "url": "https://news.kbs.co.kr/news/view.do?ncd=8729292",
-   "summary": "올가을 전국 평균기온이 15.1도로 역대 다섯 번째로 높았으며, 2020년대 들어 6년 연속 평년보다 따뜻했다. 우랄 블로킹과 태풍 등의 영향으로 전반은 따뜻하고 후반은 기온 변동이 컸으며, 10월 중순부터 2~3일에 한 번씩 비가 내렸고 올가을 강수량의 86%가 이 시기에 집중됐다.",
-   "summary_ai": true
-  },
-  {
-   "title": "대전원예농협, 이상기후 속 농가 영농 지원",
-   "source": "투데이플러스",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBFYUFuZEhBdEJjQ1hhMm5HbVJJNnBWaDdUTjBtZEFmRnFSbnB4UWZ3dGVJYjZqRkFHSGF4YVMyTFBJOFFrLWtKNWFCR0s1MUlIbTJFOEdlYXRrX3BoTVhzNXRIclhiSHo0?oc=5",
-   "ts": "2026-12-03 12:03",
-   "tags": [
-    "농업·축산 기상",
-    "기상 전망"
-   ],
-   "url": "https://www.newsfun.kr/news/articleView.html?idxno=225607",
-   "summary": "대전원예농협이 폭염·가뭄·집중호우 등 이상기후에 대응하기 위해 지역 약 300여 농가에 아미노산제제와 칼슘제 등 영농자재를 공급했다. 농협중앙회 대전본부와 협력한 이번 사업은 농작물의 안정적인 생육환경 조성과 친환경·고품질 농산물 생산을 지원하기 위한 것이다.",
-   "summary_ai": true
-  },
-  {
-   "title": "[진안군] 이상기상 대응 딸기 스마트농업 현장 점검",
-   "source": "투데이안",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JMkNURXlFaXE1NWp4LTN4SFJEeFFjNV80TG5FTGZrUWpGTUlqYXQ1QkhJZUxDTW9icGkybGJBZDY4czlXLWN4WVdvTmJPUDIwQmx2Yk5fU1Y5WVFORDBMOU1Uamp1cTctMFE?oc=5",
-   "ts": "2026-12-03 11:33",
-   "tags": [
-    "농업·축산 기상"
-   ],
-   "url": "https://www.todayan.com/news/articleView.html?idxno=639324",
-   "summary": "진안군이 이상기상으로 인한 일조량 부족에 대응하기 위해 마령면 딸기 시범사업장에서 스마트농업 현장점검을 실시했다. 조도 센서 기반 자동제어시스템으로 LED 조명 밝기를 조절해 작물의 최적 생육환경을 조성하며, 곰팡이병 감소와 출수 기간 단축 효과를 보이고 있다. 과학기술정보통신부 공모사업으로 추진 중인 이 사업은 1.8ha 규모에 LED 보광등과 환경 센서 등을 지원하고 있다.",
-   "summary_ai": true
-  },
-  {
-   "title": "농업기상재해 조기경보서비스, 제주 지역 확대",
-   "source": "환경일보",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAteTF2cHJ5eVJqOXRVVjRXY1NOdE96WGVPdU50Y3pPWGlGRmhXeGpLblRZc3c1UFJVbnRmT1dQQmlEQVNsMWlQYWZ3aGwxVU56U3VlSVZPZE8tZXY4OVh5VFFtZnhxRk0z?oc=5",
-   "ts": "2026-12-02 17:31",
-   "tags": [
-    "농업·축산 기상"
-   ],
-   "url": "https://www.hkbs.co.kr/news/articleView.html?idxno=840195",
-   "summary": "농촌진흥청 국립농업과학원이 1일부터 제주 지역 농업인을 대상으로 '농업기상재해 조기경보서비스'를 제공한다. 제주특별자치도 농업기술원과 협력해 감귤·당근·양배추 등 44개 품목의 기상재해 정보를 '제주DA' 앱에서 제공하며, 기온·강수량·습도 등 11종 기상정보와 동해·저온해·고온해 등 15종 재해 위험 정보를 담은다.",
-   "summary_ai": true
-  },
-  {
-   "title": "제주DA, 44개 작물 기상재해 위험 앱 알림",
-   "source": "비건뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5qUS1yZEdJZG01VlVpSmNKX29Ma0dvY3FtMTd2QnVRRTRDZi11SmU4eFB0am9FQ09JU2JDM2hIOHFrM0dUaTdSRDZPeHZNRElkMXZja1VIVHpTaUxyOUZzNHdqNHlIQQ?oc=5",
-   "ts": "2026-12-02 14:53",
-   "tags": [
-    "농업·축산 기상"
-   ],
-   "url": "https://www.vegannews.co.kr/news/article.html?no=415077",
-   "summary": "제주특별자치도 농업기술원이 지난 1일부터 제주DA 앱에서 44개 작물의 기상재해 위험 알림 서비스를 시작했다. 기온·강수량·습도 등 11종 기상정보와 동해·저온해·고온해·가뭄해 등 15종 기상재해 위험정보를 제공하며, 재해 위험 시 앱으로 알림을 보내고 작물별 대응 요령을 전달한다. 농경지별 주소와 재배작물 정보를 자동으로 연계해 신청할 수 있다.",
-   "summary_ai": true
-  },
-  {
-   "title": "겨울철 한파·대설 대비 총력 농업시설 재해 예방체계 강화",
-   "source": "한국농기계신문",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5QNTFTTHgxWU9BenkyZDU0VUpndUx1bWVRNGhiSHlPTWpWRENHZ0VKT0dYUURIaWdsb2F6U2gxbTVGd2dmRUw3bkhOeWs2NW9fcGVURF9KTzQ0OUxrdmM4NGp4ZE1PakRyTEE?oc=5",
-   "ts": "2026-12-02 13:32",
-   "tags": [
-    "농업·축산 기상",
-    "폭염·한파",
-    "눈·바람·먼지"
-   ],
-   "url": "https://www.kamnews.co.kr/news/articleView.html?idxno=8630",
-   "summary": "정부가 겨울철 한파와 대설로 인한 농작물·농업시설 피해를 줄이기 위해 재해 예방체계를 강화한다. 농진청은 내년 3월15일까지 기상 예측정보 분석, 필지별 위험정보 제공, 집중관리지역 934곳 시설온실 점검 등을 추진하며, 기상재해 발생 시 상황실을 확대 운영해 현장 기술지원을 실시할 계획이다.",
-   "summary_ai": true
-  },
-  {
-   "title": "[기고] 김도형 국가기상위성센터장, 세계로 전하는 K-기상위성의 따뜻한 나눔",
-   "source": "충남일보",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5YbnprZjN4TkxJZTgxeC1Hc3NXd2h3ZDB6RzU2Q2RHTjFHeGo3U2JJejFCb1UySmZaUXl1MGRVdi1ONVRCc2VJa3Y2ek9EcU5Bd2xNU1pVR1VOYzA3U2FPNkFfSERXVnRUWUhDdnh2SnZ6LXM?oc=5",
-   "ts": "2026-12-02 09:22",
-   "tags": [
-    "호우·태풍"
-   ],
-   "url": "https://www.chungnamilbo.co.kr/news/articleView.html?idxno=924324",
-   "summary": "국가기상위성센터는 천리안위성 2A호의 관측자료를 활용하는 소프트웨어 패키지를 개발해 아시아와 남서태평양 지역 국가들에 무상으로 보급하고 있다. 이 패키지는 예보관들이 개인 컴퓨터에서 직접 위성 영상을 수집·분석할 수 있도록 지원하며, 단계별 사용자 매뉴얼을 함께 제공해 기상 인프라가 부족한 국가의 현장 활용도를 높이고 있다.",
    "summary_ai": true
   }
  ]
