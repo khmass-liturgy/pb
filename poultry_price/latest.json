@@ -1,13 +1,17 @@
 {
-  "updated": "2026-12-04 08:03 KST",
+  "updated": "2026-12-04 21:18 KST",
   "stale": {},
   "egg": {
     "label": "계란 산지가격",
     "region": "전국",
     "grade": "특란 (XL)",
     "unit": "원/10개",
-    "latest": 1653,
+    "latest": 1652,
     "rows": [
+      {
+        "date": "2026-12-04",
+        "value": 1652
+      },
       {
         "date": "2026-12-03",
         "value": 1653
@@ -103,8 +107,12 @@
     "region": "수도권",
     "grade": "특란 (XL)",
     "unit": "원/10개",
-    "latest": 1621,
+    "latest": 1611,
     "rows": [
+      {
+        "date": "2026-12-04",
+        "value": 1611
+      },
       {
         "date": "2026-12-03",
         "value": 1621
@@ -200,6 +208,10 @@
     "unit": "원/kg",
     "latest": 1400,
     "rows": [
+      {
+        "date": "2026-12-04",
+        "value": 1400
+      },
       {
         "date": "2026-12-03",
         "value": 1400
@@ -297,7 +309,7 @@
         "label": "대",
         "spec": "1.6kg 이상",
         "value": 1400,
-        "date": "2026-12-03"
+        "date": "2026-12-04"
       },
       "medium": {
         "label": "중",
@@ -313,6 +325,12 @@
       }
     },
     "rows": [
+      {
+        "date": "2026-12-04",
+        "large": 1400,
+        "medium": null,
+        "small": null
+      },
       {
         "date": "2026-12-03",
         "large": 1400,
@@ -484,6 +502,12 @@
       }
     },
     "rows": [
+      {
+        "date": "2026-12-04",
+        "female_calf": null,
+        "male_calf": null,
+        "farm_receipt_600kg": null
+      },
       {
         "date": "2026-12-03",
         "female_calf": null,
