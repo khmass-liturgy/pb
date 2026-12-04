@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-13 09:12 KST",
+ "updated": "2026-12-04 12:17 KST",
  "source": "KREI 농업관측센터 「축산관측 육계」 월보 2025년 3월호~2026년 10월호",
  "source_url": "https://aglook.krei.re.kr/main/uObserveMonth/OVR0000000014",
- "latest_report": "2026-11",
+ "latest_report": "2026-12",
  "units": {
   "total": "천 마리",
   "adult": "천 마리",
@@ -254,8 +254,8 @@
     "chick_mid",
     "kreI_est"
    ],
-   "total": 8431,
-   "adult": 4820,
+   "total": 8412,
+   "adult": 4801,
    "placed": 593,
    "culled": 377,
    "grower": 3611
@@ -264,12 +264,25 @@
    "ym": "2026-10",
    "chick": 6855,
    "flags": [
+    "chick_mid",
+    "kreI_est"
+   ],
+   "total": 8650,
+   "adult": 5047,
+   "placed": 751,
+   "culled": 588,
+   "grower": 3603
+  },
+  {
+   "ym": "2026-11",
+   "chick": 7569,
+   "flags": [
     "chick_mid"
    ]
   },
   {
-   "ym": "2026-11",
-   "chick": 7500,
+   "ym": "2026-12",
+   "chick": 6934,
    "flags": [
     "chick_mid"
    ]
@@ -360,55 +373,54 @@
   ]
  },
  "outlook": {
-  "issue": "2026-11",
+  "issue": "2026-12",
   "headlines": [
-   "9월 말 기준 종계 성계 사육 마릿수 전년 대비 증가 추정",
-   "10월 육계 도축 마릿수 전년 대비 증가",
-   "11월 육계 도축 마릿수 전년 대비 증가"
+   "12월 육계 도축 마릿수 전년 대비 증가 전망",
+   "12월 육계 생계유통가격 전년 대비 하락 전망"
   ],
   "chick": [
    {
-    "ym": "2026-10",
-    "lo": 6791,
-    "hi": 6919,
-    "last_year": 6432,
-    "normal": 6740
-   },
-   {
     "ym": "2026-11",
-    "lo": 7429,
-    "hi": 7572,
+    "lo": 7497,
+    "hi": 7641,
     "last_year": 7188,
     "normal": 6826
+   },
+   {
+    "ym": "2026-12",
+    "lo": 6868,
+    "hi": 7001,
+    "last_year": 6646,
+    "normal": 6441
    }
   ],
   "slaughter": [
    {
-    "ym": "2026-11",
-    "lo": 6670,
-    "hi": 6796,
-    "last_year": 6317,
-    "normal": 6625
-   },
-   {
     "ym": "2026-12",
-    "lo": 7228,
-    "hi": 7367,
+    "lo": 7279,
+    "hi": 7418,
     "last_year": 6965,
     "normal": 6670
+   },
+   {
+    "ym": "2027-01",
+    "lo": 6638,
+    "hi": 6766,
+    "last_year": 6427,
+    "normal": 6237
    }
   ],
-  "chick_note": "종계 성계 생산성 개선 및 작업일수 증가로 병아리 입식 증가",
-  "slaughter_per_day": 293,
+  "chick_note": "종계 성계 생산성 향상으로 병아리 입식 증가",
+  "slaughter_per_day": 294,
   "price": {
-   "ym": "2026-11",
-   "value": 1500,
-   "prev_value": 1524,
-   "last_year": 1617,
-   "normal": 1466,
+   "ym": "2026-12",
+   "value": 1300,
+   "prev_value": 1197,
+   "last_year": 1967,
+   "normal": 1686,
    "direction": "하락",
-   "reason": "부분육 재고량 부족하나, 도축 마릿수 증가로 생계유통가격 하락",
-   "caution": "* 11월 기상 여건에 따라 가격 변동 가능"
+   "reason": "도축 마릿수 증가로 생계유통가격 하락",
+   "caution": "* 12월 기상 여건에 따라 가격 변동 가능"
   },
   "price_monthly": {
    "this_year": [
@@ -422,7 +434,7 @@
     2184,
     1665,
     1524,
-    null,
+    1197,
     null
    ],
    "last_year": [
@@ -455,146 +467,143 @@
    ]
   }
  },
- "last_ym": "2026-09",
+ "last_ym": "2026-10",
  "adult_forecast": [
   {
-   "ym": "2026-10",
-   "adult": 4839,
-   "lo": 4679,
-   "hi": 4998,
-   "entering": 608,
-   "entering_ym": "2026-05",
-   "yoy_pct": -3.4
-  },
-  {
    "ym": "2026-11",
-   "adult": 4940,
-   "lo": 4715,
-   "hi": 5165,
+   "adult": 5160,
+   "lo": 4973,
+   "hi": 5347,
    "entering": 730,
    "entering_ym": "2026-06",
-   "yoy_pct": -4.4
+   "yoy_pct": -0.2
   },
   {
    "ym": "2026-12",
-   "adult": 4986,
-   "lo": 4710,
-   "hi": 5261,
+   "adult": 5218,
+   "lo": 4954,
+   "hi": 5482,
    "entering": 648,
    "entering_ym": "2026-07",
-   "yoy_pct": -1.8
+   "yoy_pct": 2.8
   },
   {
    "ym": "2027-01",
-   "adult": 5009,
-   "lo": 4691,
-   "hi": 5327,
+   "adult": 5254,
+   "lo": 4930,
+   "hi": 5577,
    "entering": 615,
    "entering_ym": "2026-08",
-   "yoy_pct": 3.2
+   "yoy_pct": 8.3
   },
   {
    "ym": "2027-02",
-   "adult": 5018,
-   "lo": 4662,
-   "hi": 5373,
+   "adult": 5275,
+   "lo": 4901,
+   "hi": 5648,
    "entering": 593,
    "entering_ym": "2026-09",
-   "yoy_pct": 5.8
+   "yoy_pct": 11.2
+  },
+  {
+   "ym": "2027-03",
+   "adult": 5402,
+   "lo": 4984,
+   "hi": 5820,
+   "entering": 751,
+   "entering_ym": "2026-10",
+   "yoy_pct": 9.7
   }
  ],
  "chick_potential": [
   {
-   "ym": "2026-10",
-   "chick": 6758,
-   "lo": 6122,
-   "hi": 7394,
-   "adult_basis": 4820,
-   "ratio": 1.402,
-   "last_year_chick": 6432,
-   "yoy_pct": 5.1,
-   "kreI": [
-    6611,
-    6740
-   ]
-  },
-  {
    "ym": "2026-11",
-   "chick": 6865,
-   "lo": 6181,
-   "hi": 7550,
-   "adult_basis": 4839,
+   "chick": 7161,
+   "lo": 6476,
+   "hi": 7847,
+   "adult_basis": 5047,
    "ratio": 1.419,
    "last_year_chick": 7055,
-   "yoy_pct": -2.7,
+   "yoy_pct": 1.5,
    "kreI": null
   },
   {
    "ym": "2026-12",
-   "chick": 6661,
-   "lo": 5964,
-   "hi": 7357,
-   "adult_basis": 4940,
-   "ratio": 1.348,
+   "chick": 6964,
+   "lo": 6251,
+   "hi": 7676,
+   "adult_basis": 5160,
+   "ratio": 1.35,
    "last_year_chick": 6706,
-   "yoy_pct": -0.7,
+   "yoy_pct": 3.8,
    "kreI": null
   },
   {
    "ym": "2027-01",
-   "chick": 6517,
-   "lo": 5806,
-   "hi": 7228,
-   "adult_basis": 4986,
-   "ratio": 1.307,
+   "chick": 6827,
+   "lo": 6088,
+   "hi": 7566,
+   "adult_basis": 5218,
+   "ratio": 1.308,
    "last_year_chick": 5522,
-   "yoy_pct": 18.0,
+   "yoy_pct": 23.6,
    "kreI": null
   },
   {
    "ym": "2027-02",
-   "chick": 7065,
-   "lo": 6262,
-   "hi": 7867,
-   "adult_basis": 5009,
-   "ratio": 1.41,
+   "chick": 7416,
+   "lo": 6572,
+   "hi": 8260,
+   "adult_basis": 5254,
+   "ratio": 1.412,
    "last_year_chick": 6487,
-   "yoy_pct": 8.9,
+   "yoy_pct": 14.3,
    "kreI": null
   },
   {
    "ym": "2027-03",
-   "chick": 7143,
-   "lo": 6301,
-   "hi": 7985,
-   "adult_basis": 5018,
-   "ratio": 1.424,
+   "chick": 7515,
+   "lo": 6620,
+   "hi": 8410,
+   "adult_basis": 5275,
+   "ratio": 1.425,
    "last_year_chick": 6507,
-   "yoy_pct": 9.8,
+   "yoy_pct": 15.5,
+   "kreI": null
+  },
+  {
+   "ym": "2027-04",
+   "chick": 7653,
+   "lo": 6711,
+   "hi": 8594,
+   "adult_basis": 5402,
+   "ratio": 1.417,
+   "last_year_chick": 6451,
+   "yoy_pct": 18.6,
    "kreI": null
   }
  ],
  "model": {
-  "cull_assumed": 471,
+  "cull_assumed": 482,
   "cull_months": 12,
   "L": 5,
-  "a": 0.678,
-  "b": 0.835,
-  "adult_rmse": 124,
+  "a": 0.674,
+  "b": 0.787,
+  "adult_rmse": 146,
   "adult_sd_delta": 243,
-  "adult_n": 13,
+  "adult_n": 14,
   "ratio_method": "전체 평균+같은 달 평균(계절 보정)",
   "ratio_mape": {
-   "all": 7.4,
+   "all": 7.3,
    "r12": 7.0,
    "seas": 6.7
   },
   "backtest": {
-   "n": 22,
+   "n": 23,
    "mape_pct": 6.7,
-   "bias_pct": 4.4,
-   "naive_last_year_mape_pct": 4.6,
-   "naive_n": 22
+   "bias_pct": 4.0,
+   "naive_last_year_mape_pct": 4.7,
+   "naive_n": 23
   },
   "grade": "낮음",
   "grade_why": "같은 달 전년 입식을 그대로 쓴 값보다 오차가 커서 입식 예측으로는 쓰지 말고 성계 기준 생산능력 지표로만 본다."

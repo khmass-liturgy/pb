@@ -1,7 +1,7 @@
 {
  "source": "KREI 농업관측센터 「축산관측 육계」 월보 2025년 3월호~2026년 10월호",
  "source_url": "https://aglook.krei.re.kr/main/uObserveMonth/OVR0000000014",
- "latest_report": "2026-11",
+ "latest_report": "2026-12",
  "units": {
   "total": "천 마리",
   "adult": "천 마리",
@@ -225,8 +225,8 @@
     "chick_mid",
     "kreI_est"
    ],
-   "total": 8431,
-   "adult": 4820,
+   "total": 8412,
+   "adult": 4801,
    "placed": 593,
    "culled": 377
   },
@@ -234,12 +234,24 @@
    "ym": "2026-10",
    "chick": 6855,
    "flags": [
+    "chick_mid",
+    "kreI_est"
+   ],
+   "total": 8650,
+   "adult": 5047,
+   "placed": 751,
+   "culled": 588
+  },
+  {
+   "ym": "2026-11",
+   "chick": 7569,
+   "flags": [
     "chick_mid"
    ]
   },
   {
-   "ym": "2026-11",
-   "chick": 7500,
+   "ym": "2026-12",
+   "chick": 6934,
    "flags": [
     "chick_mid"
    ]
@@ -337,57 +349,56 @@
   "2025.5·7·8월 종계 입식은 2026년 호의 전년 대비 증감률로 거꾸로 계산한 값이다(flags: placed_derived).",
   "2025.11·12월 종계 입식·도태(12월)는 해당 호가 없어 비어 있다. 대한양계협회 종계 DB·생산통계는 회원 전용이라 공개 자료로는 수집하지 못했다."
  ],
- "latest_file_id": "8783",
+ "latest_file_id": "8800",
  "outlook": {
-  "issue": "2026-11",
+  "issue": "2026-12",
   "headlines": [
-   "9월 말 기준 종계 성계 사육 마릿수 전년 대비 증가 추정",
-   "10월 육계 도축 마릿수 전년 대비 증가",
-   "11월 육계 도축 마릿수 전년 대비 증가"
+   "12월 육계 도축 마릿수 전년 대비 증가 전망",
+   "12월 육계 생계유통가격 전년 대비 하락 전망"
   ],
   "chick": [
    {
-    "ym": "2026-10",
-    "lo": 6791,
-    "hi": 6919,
-    "last_year": 6432,
-    "normal": 6740
-   },
-   {
     "ym": "2026-11",
-    "lo": 7429,
-    "hi": 7572,
+    "lo": 7497,
+    "hi": 7641,
     "last_year": 7188,
     "normal": 6826
+   },
+   {
+    "ym": "2026-12",
+    "lo": 6868,
+    "hi": 7001,
+    "last_year": 6646,
+    "normal": 6441
    }
   ],
   "slaughter": [
    {
-    "ym": "2026-11",
-    "lo": 6670,
-    "hi": 6796,
-    "last_year": 6317,
-    "normal": 6625
-   },
-   {
     "ym": "2026-12",
-    "lo": 7228,
-    "hi": 7367,
+    "lo": 7279,
+    "hi": 7418,
     "last_year": 6965,
     "normal": 6670
+   },
+   {
+    "ym": "2027-01",
+    "lo": 6638,
+    "hi": 6766,
+    "last_year": 6427,
+    "normal": 6237
    }
   ],
-  "chick_note": "종계 성계 생산성 개선 및 작업일수 증가로 병아리 입식 증가",
-  "slaughter_per_day": 293,
+  "chick_note": "종계 성계 생산성 향상으로 병아리 입식 증가",
+  "slaughter_per_day": 294,
   "price": {
-   "ym": "2026-11",
-   "value": 1500,
-   "prev_value": 1524,
-   "last_year": 1617,
-   "normal": 1466,
+   "ym": "2026-12",
+   "value": 1300,
+   "prev_value": 1197,
+   "last_year": 1967,
+   "normal": 1686,
    "direction": "하락",
-   "reason": "부분육 재고량 부족하나, 도축 마릿수 증가로 생계유통가격 하락",
-   "caution": "* 11월 기상 여건에 따라 가격 변동 가능"
+   "reason": "도축 마릿수 증가로 생계유통가격 하락",
+   "caution": "* 12월 기상 여건에 따라 가격 변동 가능"
   },
   "price_monthly": {
    "this_year": [
@@ -401,7 +412,7 @@
     2184,
     1665,
     1524,
-    null,
+    1197,
     null
    ],
    "last_year": [
