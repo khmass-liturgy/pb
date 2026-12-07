@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-06 12:52 KST",
+ "updated": "2026-12-07 13:11 KST",
  "scope": "전국",
  "unit": "원/리터",
  "source": "한국석유공사 오피넷 면세유 평균판매가격",
  "url": "https://www.opinet.co.kr/user/dopospdrg/dopOsPdrgTaxfreeSelect.do",
  "note": "지역(시·도)별 면세유 평균은 오피넷이 2026년 2월까지만 공개해 전국 평균만 제공합니다.",
- "date": "2026-12-05",
- "prev_date": "2026-12-04",
+ "date": "2026-12-06",
+ "prev_date": "2026-12-05",
  "prices": {
+  "gasoline": 1180.95,
+  "diesel": 1392.79,
+  "kerosene": 1377.0
+ },
+ "prev": {
   "gasoline": 1188.88,
   "diesel": 1395.02,
   "kerosene": 1376.58
  },
- "prev": {
-  "gasoline": 1180.09,
-  "diesel": 1393.68,
-  "kerosene": 1373.32
- },
  "diff": {
-  "gasoline": 8.79,
-  "diesel": 1.34,
-  "kerosene": 3.26
+  "gasoline": -7.93,
+  "diesel": -2.23,
+  "kerosene": 0.42
  }
 }
