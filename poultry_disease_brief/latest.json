@@ -1,6 +1,109 @@
 {
- "updated": "2026-11-30 12:04 KST",
+ "updated": "2026-12-07 11:57 KST",
  "weeks": [
+  {
+   "week": "2026-12-07",
+   "items": [
+    {
+     "id": "pmid:43126097",
+     "title": "육계 HVT벡터 백신 접종 시 CE제제(Broilact) 병행 투여의 항체반응 영향",
+     "species": "육계",
+     "topic": "백신·면역",
+     "cls": "paper",
+     "evidence": "백신 접종군 비교 탐색적 시험(현장 여부 불명)",
+     "new": [
+      "Ross308 1,044수를 6개군(HVT벡터 백신 3종: Vaxxitek HVT+IBD, Innovax ND-IBD, Vectormune ND × Broilact 처리유무)으로 나누어 3반복/58수씩 사육",
+      "혈청 575건(1·12·22·32·42일령)을 IDEXX·IDVet ELISA로 분석하여 IBDV·NDV 항체가 추적",
+      "Broilact 처리 여부와 무관하게 항체가는 정상적인 연령별 동태를 보였고 일관된 증강·억제 패턴은 없었으며, 32·42일령 변이계수(CV) 비교에서 16개 조합 중 7개는 감소, 9개는 증가하는 혼재된 결과"
+     ],
+     "why": [
+      "CE제제 병행 투여가 HVT벡터 백신의 체액성 면역 형성을 저해하지 않는다는 탐색적 근거를 제공함",
+      "급이프로그램에 CE제제와 HVT벡터 백신을 함께 사용하는 농장의 백신 전략 참고자료가 될 수 있음"
+     ],
+     "caution": [
+      "탐색적(exploratory) 연구로 CV 변화가 조합별로 상반되어 농장 현장에 일반화된 결론을 내리기 어려움",
+      "마이크로바이오타 특성 분석이 수행되지 않아 CE제제의 작용기전은 설명되지 않음"
+     ],
+     "limits": [
+      "단일 품종(Ross308) 대상 시험으로, 상업농장 현장 조건인지 실험조건인지 초록만으로는 확인할 수 없음",
+      "일부 시점에서 산발적·비일관적 유의차가 관찰되어 통계적 해석에 제한이 있음",
+      "저자 소속·연구비 지원 등 이해관계는 초록만으로 확인할 수 없음"
+     ],
+     "origTitle": "Early administration of a competitive exclusion culture (Broilact®) and humoral responses to HVT-vectored vaccines in broiler chickens: An exploratory study.",
+     "publisher": "Poultry science",
+     "date": "2026-12-01",
+     "url": "https://doi.org/10.1016/j.psj.2026.108186",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43126097/"
+    },
+    {
+     "id": "pmid:43129627",
+     "title": "2025년 유럽 조류인플루엔자(AI) 감시 연례보고: 가금·야생조류·포유류 현황",
+     "species": "공통",
+     "topic": "변이·역학",
+     "cls": "paper",
+     "evidence": "정부(EFSA) 감시 보고서(관찰자료)",
+     "new": [
+      "33개국(EU 27개국 포함) 보고 기준 가금에서 43,007건 샘플링(613,351수) 중 HPAI 292건(전부 A(H5N1)), LPAI 20건 검출",
+      "야생조류 33,267건 샘플링(62,251수) 중 HPAI양성 4,486건, 이 중 95.2%가 수동감시로 발견되었으며 A(H5N1)이 우세, A(H5N5) 등도 일부 검출",
+      "비인간 포유류 5,644건 샘플링 중 HPAI양성 52건(주로 야생육식동물, 고양이 1례 포함)이 확인되었고 혈청양성 152건"
+     ],
+     "why": [
+      "유럽 전역에서 H5N1 HPAI가 가금·야생조류·포유류에 걸쳐 지속적으로 순환하고 있음을 보여줌",
+      "야생조류-가금 간 바이러스 유입 경로 감시 및 방역강화 필요성을 뒷받침하는 자료"
+     ],
+     "caution": [
+      "국가별 감시목적·표본수·보고체계가 달라 국가 간 수치를 직접 비교하거나 유병률 추정치로 해석해서는 안 됨",
+      "유럽 지역 자료이므로 국내 상황에 그대로 적용하기보다 국내 감시결과와 별도로 확인 필요"
+     ],
+     "limits": [
+      "정부/기관 감시 보고서로 실험적 검증 자료가 아니며, 야생조류는 수동감시 비중이 높아 실제 발생을 과소·과대평가할 가능성이 있음",
+      "국가 간 데이터 완전성 차이로 전체 집계수치 해석에 제한이 있음",
+      "2025년 한 해, 유럽 지역에 한정된 자료로 시간적·지역적 일반화에 한계가 있음"
+     ],
+     "origTitle": "Annual Report on surveillance for Avian Influenza in 2025.",
+     "publisher": "EFSA journal. European Food Safety Authority",
+     "date": "2026-12-02",
+     "url": "https://doi.org/10.2903/j.efsa.2026.11359",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43129627/"
+    },
+    {
+     "id": "pmid:43118254",
+     "title": "IBDV VP3 단백질의 caspase-9/3-GSDME 경로 통한 파이롭토시스 유도 기전",
+     "species": "공통",
+     "topic": "변이·역학",
+     "cls": "paper",
+     "evidence": "실험실 기전연구(세포 및 동물 실험)",
+     "new": [
+      "병원성 IBDV 감염이 생체 내외에서 염증반응 및 파이롭토시스(pyroptosis)를 동반함을 확인",
+      "바이러스 단백질 VP3가 caspase-9을 직접 활성화하여 caspase-3-GSDME 경로를 통해 파이롭토시스를 유도함을 규명",
+      "VP3의 Ser33 잔기가 caspase-9 결합·활성화의 핵심이며, 이를 변이시킨 재조합 IBDV는 caspase-3 활성화·GSDME 절단이 차단되고 파이롭토시스 및 염증반응이 감소함"
+     ],
+     "why": [
+      "IBDV에 의한 B림프구 사멸과 파브리시우스낭 위축의 새로운 분자기전을 제시하여 향후 백신·치료 표적 개발의 기초가 될 수 있음",
+      "병원성 평가나 약독화 백신주 설계 연구에 참고될 수 있는 분자수준 근거를 제공"
+     ],
+     "caution": [
+      "기초 분자병리기전 연구로, 현재 농장 방역·백신 프로그램에 즉시 적용할 수 있는 결과는 아님",
+      "초록만으로는 사용된 바이러스주, 숙주 시스템(세포주/동물종), 실험 규모 등 세부조건을 확인할 수 없음"
+     ],
+     "limits": [
+      "세포실험 및 동물실험 수준의 기전연구로, 현장 감염 사례 기반 자료가 아님",
+      "단일 병원성 IBDV 균주 기반 연구인지 등 일반화 가능성은 초록만으로 확인할 수 없음",
+      "상업용 백신주나 국내 필드주와의 연관성은 초록에 명시되어 있지 않음"
+     ],
+     "origTitle": "Viral protein VP3 induces caspase-3/9-dependent GSDME pyroptosis during pathogenic IBDV infection.",
+     "publisher": "PLoS pathogens",
+     "date": "2026-12-01",
+     "url": "https://doi.org/10.1371/journal.ppat.1014842",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43118254/"
+    }
+   ],
+   "checkpoints": [
+    "Broilact 등 CE제제를 Vaxxitek HVT+IBD, Innovax ND-IBD, Vectormune ND 같은 HVT벡터 백신과 병행 시 접종군별 항체가 추이를 지속 모니터링할 것",
+    "유럽 AI 감시자료상 HPAI(A(H5N1))가 야생조류에서 지속 검출되고 있으므로 농장 주변 야생조류 접촉 차단 등 방역조치를 재점검할 것",
+    "IBDV 백신 선정 및 파브리시우스낭 손상 관련 병원성 기전 연구동향(VP3-caspase 경로)을 향후 백신주 평가 시 참고할 것"
+   ]
+  },
   {
    "week": "2026-11-30",
    "items": [
