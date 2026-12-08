@@ -9,6 +9,11 @@ on:
 permissions:
   contents: write
 
+# 정시 실행(Firebase dispatchDataWorkflows)과 늦게 도는 GitHub 예약이 겹쳐도 한 번에 하나씩만 돌게 한다
+concurrency:
+  group: fetch-poultry-price
+  cancel-in-progress: false
+
 jobs:
   fetch-poultry-price:
     runs-on: ubuntu-latest
@@ -62,7 +67,14 @@ jobs:
           git add poultry_price/latest.json
           git diff --staged --quiet && exit 0
           git commit -m "📊 축산산지시세 갱신"
-          git push
+          # 여러 수집 작업이 같은 시각에 돌면 다른 작업이 먼저 push해 거절될 수 있다 — 최신 main을 받아 다시 시도
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            echo "푸시 재시도 $i"
+            sleep $((i * 4))
+            git pull --rebase --autostash origin ${GITHUB_REF_NAME}
+          done
+          exit 1
 
       - name: Firebase Storage 업로드 (저장소 비공개 대비)
         if: ${{ !cancelled() }}

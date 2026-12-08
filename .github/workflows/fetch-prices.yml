@@ -5,6 +5,11 @@ on:
     - cron: '0 23 * * 1-5'   # 평일 오전 8시 KST (= 전날 23:00 UTC)
   workflow_dispatch:
 
+# 정시 실행(Firebase dispatchDataWorkflows)과 늦게 도는 GitHub 예약이 겹쳐도 한 번에 하나씩만 돌게 한다
+concurrency:
+  group: fetch-prices
+  cancel-in-progress: false
+
 jobs:
   fetch-prices:
     runs-on: ubuntu-latest
@@ -34,7 +39,14 @@ jobs:
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add prices/
           git diff --staged --quiet || git commit -m "💰 시세 업데이트 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
-          git push
+          # 여러 수집 작업이 같은 시각에 돌면 다른 작업이 먼저 push해 거절될 수 있다 — 최신 main을 받아 다시 시도
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            echo "푸시 재시도 $i"
+            sleep $((i * 4))
+            git pull --rebase --autostash origin ${GITHUB_REF_NAME}
+          done
+          exit 1
 
       - name: Firebase Storage 업로드 (저장소 비공개 대비)
         if: ${{ !cancelled() }}

@@ -38307,11 +38307,34 @@ function renderPolicySection(){
 }
 
 // ── 브리핑: 축산 뉴스 섹션 (축산신문·한돈뉴스) ───────────────────────────────────────────────
+// 뉴스 수집 시각 표시 (2026-12-08) — 예전엔 「HH:MM 조회」만 보여 서버 수집이 몇 시간 늦어도 알 수 없었다.
+// 브리핑 뉴스 수집 예정(평일 07·09·…·19시 10분, 주말 08시 10분, KST — functions/dispatch.js·fetch-briefing-news.yml과 같음) 중
+// 지금보다 30분 이상 지난 가장 최근 예정보다 수집 시각이 이르면 「늦어짐」으로 본다(밤사이 빈 시간은 정상).
+function newsLastSlot(now){
+  for(let back = 0; back < 4 * 24 * 6; back++){
+    const t = new Date(now.getTime() - 30 * 60e3 - back * 10 * 60e3);
+    const k = new Date(t.getTime() + 9 * 3600e3), h = k.getUTCHours(), m = k.getUTCMinutes(), dow = k.getUTCDay();
+    const hours = (dow === 0 || dow === 6) ? [8] : [7, 9, 11, 13, 15, 17, 19];
+    if(hours.includes(h) && m >= 10 && m < 20) return new Date(Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate(), h - 9, 10));
+  }
+  return null;
+}
+function newsFreshness(srcUpdated){
+  const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/.exec(srcUpdated || "");
+  if(!m) return null;
+  const at = new Date(m[1] + "T" + m[2] + ":00+09:00"), now = new Date();
+  const mins = Math.max(0, Math.round((now - at) / 60000));
+  const ago = mins < 60 ? `${mins}분 전` : mins < 48 * 60 ? `${Math.round(mins / 60)}시간 전` : `${Math.round(mins / 1440)}일 전`;
+  const slot = newsLastSlot(now), late = slot && at < new Date(slot.getTime() - 5 * 60e3);
+  const veryLate = late && mins > 8 * 60;
+  return { ago, late, veryLate, color: veryLate ? "#C62828" : late ? "#E65100" : "#2E7D32" };
+}
 function renderNoticesSection(only){
   const ns = noticesState;
   const show = k => !only || only.includes(k);
+  const fr = ns.status==="done" ? newsFreshness(ns.srcUpdated) : null;
   const timeLabel = ns.status==="done"
-    ? `🟢 ${ns.updatedAt} 조회`
+    ? (fr ? `<span style="color:${fr.color};font-weight:700">${fr.late ? "⏳" : "🟢"} ${esc(ns.updatedAt)} 수집 · ${fr.ago}</span>${fr.late ? `<span style="color:${fr.color}"> · 서버 수집이 늦어지고 있어요</span>` : ""}` : `🟢 ${esc(ns.updatedAt)} 수집`)
     : ns.status==="loading" ? "⏳ 조회 중..." : "";
 
   function noticeList(items, color, isFallback, loading){
@@ -38384,9 +38407,10 @@ function renderNoticesSection(only){
       <div style="font-size:10px;color:#aaa;margin-top:3px">국내 축산 매체 · 해외 양계 매체(한글 번역) · 경제동향 — 매체별 최신 5건</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
-      <span style="font-size:10px;color:#888">${timeLabel}</span>
+      <span style="font-size:11px;color:#888">${timeLabel}</span>
+      ${isBoardAdmin() ? `<button id="btn-news-run-now" title="관리자: GitHub 수집 작업(브리핑 뉴스·뉴스·공지)을 지금 바로 실행" style="border:1px solid #1a2744;border-radius:8px;background:#fff;padding:6px 10px;font-size:12px;color:#1a2744;font-weight:700;cursor:pointer">⚡ 지금 수집</button>` : ""}
       <button id="btn-notices-refresh"
-        style="border:none;border-radius:8px;background:#1a2744;padding:6px 14px;font-size:12px;color:#fff;font-weight:600;cursor:pointer">
+        style="border:none;border-radius:8px;background:#1a2744;padding:6px 14px;font-size:12px;color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0">
         🔄 갱신
       </button>
     </div>
@@ -41383,6 +41407,23 @@ function attachEvents(){
   // 공지 갱신 버튼
   const noticesRefreshBtn=document.getElementById("btn-notices-refresh");
   if(noticesRefreshBtn) noticesRefreshBtn.onclick=()=>{ noticesState.status="loading"; render(); fetchNotices(true); };
+  // 관리자: 서버 수집 작업을 지금 실행(Cloud Function runDataWorkflowNow → GitHub workflow_dispatch)
+  const newsRunBtn=document.getElementById("btn-news-run-now");
+  if(newsRunBtn) newsRunBtn.onclick=async()=>{
+    newsRunBtn.disabled=true; newsRunBtn.textContent="⏳ 요청 중...";
+    try {
+      await firebase.app().functions().httpsCallable("runDataWorkflowNow",{timeout:30000})({ wf:["fetch-briefing-news.yml","fetch-news.yml","fetch-notices.yml"] });
+      newsRunBtn.textContent="✅ 수집 시작됨";
+      alert("서버 수집을 시작했어요. 1~2분 뒤 🔄 갱신을 누르면 새 뉴스가 보입니다.");
+      setTimeout(()=>fetchNotices(true), 120000);
+    } catch(e){
+      const code=(e&&e.code)||"";
+      newsRunBtn.disabled=false; newsRunBtn.textContent="⚡ 지금 수집";
+      alert(/not-found|internal/.test(code) && !/GitHub/.test((e&&e.message)||"")
+        ? "서버 기능(runDataWorkflowNow)이 아직 배포되지 않았어요 — GH_DISPATCH_TOKEN 비밀값 등록 후 배포가 필요합니다."
+        : "수집을 시작하지 못했어요: " + ((e&&e.message)||e));
+    }
+  };
 
   // 환기가이드: 축종/계사구조/사육단계 선택
   document.querySelectorAll(".vent-species-btn").forEach(b=>b.onclick=()=>{
