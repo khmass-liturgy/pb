@@ -19,6 +19,11 @@ on:
 permissions:
   contents: write
 
+# 정시 실행(Firebase dispatchDataWorkflows)과 늦게 도는 GitHub 예약이 겹쳐도 한 번에 하나씩만 돌게 한다
+concurrency:
+  group: fetch-hpai-kr
+  cancel-in-progress: false
+
 jobs:
   fetch-hpai-kr:
     runs-on: ubuntu-latest

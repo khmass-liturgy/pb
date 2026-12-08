@@ -1078,6 +1078,9 @@ exports.fetchRssItems = onCall({ timeoutSeconds: 30 }, async (request) => {
   return { results };
 });
 
+// ── ⏰ 수집 작업 정시 실행 — GitHub 예약 실행 지연 대책(Cloud Scheduler → workflow_dispatch). 내용·실행표는 functions/dispatch.js
+Object.assign(exports, require("./dispatch")({ assertAdmin }));
+
 // ── 🌤️ 날씨 예보 프록시(Open-Meteo) ───────────────────────────────────────────
 // 브라우저에서 api.open-meteo.com 직접 호출이 막히거나(네트워크·광고차단·401/429) CORS 프록시가
 // 죽어서 날씨탭이 비는 경우를 위해, 서버가 대신 읽는다. Open-Meteo 주소만 허용(아무 주소나 대신 읽어
