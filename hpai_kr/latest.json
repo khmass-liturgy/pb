@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-03 17:00 KST",
- "title": "고병원성 조류인플루엔자 발생·검출 현황('26.12.3. 17시 기준)  새글",
- "url": "https://www.mafra.go.kr/bbs/FMD-AI2/851/582502/artclView.do",
+ "as_of": "2026-12-09 17:00 KST",
+ "title": "고병원성 조류인플루엔자 발생·검출 현황('26.12.9. 17시 기준)  새글",
+ "url": "https://www.mafra.go.kr/bbs/FMD-AI2/851/582568/artclView.do",
  "farms": [
   {
    "n": 1,
@@ -295,7 +295,7 @@
    "spot": "곡교천",
    "sero": "H5N9",
    "conf": "2026-11-28",
-   "sample": "포획"
+   "sample": "폐사체"
   },
   {
    "n": 17,
@@ -305,6 +305,26 @@
    "spot": "순천만",
    "sero": "H5N9",
    "conf": "2026-12-01",
+   "sample": "폐사체"
+  },
+  {
+   "n": 18,
+   "date": "2026-12-01",
+   "sido": "경남",
+   "sgg": "합천",
+   "spot": "황강",
+   "sero": "H5N1",
+   "conf": "2026-12-02",
+   "sample": "폐사체"
+  },
+  {
+   "n": 19,
+   "date": "2026-12-04",
+   "sido": "경기",
+   "sgg": "수원",
+   "spot": "일월지",
+   "sero": "H5N9",
+   "conf": "2026-12-08",
    "sample": "폐사체"
   }
  ],
@@ -317,7 +337,7 @@
    "source": "광역행정신문"
   }
  ],
- "checked": "2026-12-10 02:20 KST",
+ "checked": "2026-12-10 12:39 KST",
  "quick": [
   {
    "kind": "신고",
@@ -803,19 +823,6 @@
    "title": "고성에서도 야생조류 ‘고병원성 AI’ 바이러스 검출 - KBS 뉴스",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBzVjN0Vy0tTUxDNy11QlZncENOVU1TYWhjWjF4U0s2a2RkYU5uTXJFSV9oU1RiSGNZVzlWYV82VEJxaW52dWowOUlkc05nTmsyQkRsZmY1MWEzVnZaQnJxcFBTVmJwRXZB?oc=5",
    "found": "2026-12-04 00:18"
-  },
-  {
-   "date": "2026-12-04",
-   "sido": "경기",
-   "sgg": "수원시",
-   "spot": "일월저수지",
-   "sero": "H5",
-   "conf": "2026-12-09",
-   "sample": "폐사체",
-   "src": "광역행정신문",
-   "title": "수원 일월저수지 야생조류서 고병원성 AI 확진 - 광역행정신문",
-   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1GZDRIODZkWTZGRElwSmZWM19qRk1DelVrNDNlTlUtQkhFR3h1eW9oYlZkaklXZTJuMDNuMjItYmtSUWxp?oc=5",
-   "found": "2026-12-09 08:46"
   }
  ]
 }
