@@ -370,6 +370,50 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // ═══════════════════════════════════════════════════════════════════════════
 // 시세 데이터
 // ═══════════════════════════════════════════════════════════════════════════
@@ -12972,12 +13016,93 @@ function renderHpaiHumanCard(){
 }
 
 // AI 탭 하위 메뉴(가로 칩). 항목을 더 넣으려면 HPAI_SUBS에 한 줄, renderHpaiTab의 body 분기에 한 줄을 추가한다.
+// ── 일시 이동중지(Standstill) 안내 ───────────────────────────────────────────────
+// 농식품부가 발령한 일시 이동중지를 시행 기간 동안만 보여 준다(끝나는 시각이 지나면 저절로 사라짐).
+// 새 발령 문자가 오면 이 목록 맨 위에 한 줄 넣는다: from/to/penaltyFrom = KST 시각(ISO), period·penalty = 문자에 적힌 그대로.
+// issued(발령일 0시)부터 보이고, from 전에는 「시행 예정」, from~to 「시행 중」. 모든 탭 위에 한 줄 띠(✕로 닫기, ss_hide_v1),
+// AI 탭에는 카드 전체가 늘 보인다.
+const HPAI_STANDSTILL = [
+  { id:"ss-20261211-yeoju", issued:"2026-12-10", from:"2026-12-11T00:00:00+09:00", to:"2026-12-12T00:00:00+09:00", penaltyFrom:"2026-12-11T03:00:00+09:00",
+    cause:"경기도 여주시 소재 산란계 농장 고병원성 조류인플루엔자 의사환축 발생",
+    period:"’26.12.10.(목) 24시 ~ 12.11.(금) 24시 (24시간)", penalty:"’26.12.11.(금) 03시부터",
+    regions:["경기도", "강원도", "충청북도"], scope:"산란계 관련",
+    targets:[["🐔", "가금농장"], ["🏭", "작업장"], ["👷", "종사자"], ["🚚", "축산차량"]],
+    acts:[["🚚", "축산차량 이동 중지"], ["🧴", "가금농장·축산시설 강도 높은 소독"]],
+    law:"가축전염병예방법 제57조 — 1년 이하의 징역 또는 1,000만원 이하의 벌금",
+    src:"농림축산식품부 문자 안내('26.12.10.)" },
+];
+function ssList(now){
+  const t = (now || new Date()).getTime();
+  return HPAI_STANDSTILL.filter(x => t >= Date.parse(x.issued + "T00:00:00+09:00") && t < Date.parse(x.to))
+    .map(x => Object.assign({ live: t >= Date.parse(x.from) }, x));
+}
+function ssLeft(x, now){
+  const t = (now || new Date()).getTime(), ms = (x.live ? Date.parse(x.to) : Date.parse(x.from)) - t;
+  const h = Math.floor(ms / 3600e3), m = Math.max(0, Math.floor((ms % 3600e3) / 60e3));
+  return (h > 0 ? h + "시간 " : "") + m + "분";
+}
+function ssLeftText(x, now){ return x.live ? "해제까지 " + ssLeft(x, now) : "시행까지 " + ssLeft(x, now); }
+const SS_LS = "ss_hide_v1";
+function ssHidden(){ try { return JSON.parse(localStorage.getItem(SS_LS) || "[]"); } catch(_) { return []; } }
+// 모든 탭 위 한 줄 띠 — AI 탭에서는 카드가 따로 있으니 그리지 않는다
+function renderStandstillStrip(){
+  if(state.tab === "hpai") return "";
+  const hid = ssHidden(), list = ssList().filter(x => !hid.includes(x.id));
+  return list.map(x => `<div class="ss-strip" data-ss-id="${esc(x.id)}" role="alert">
+    <button type="button" class="ss-go" data-ss-go="1"><span class="ss-badge" data-ss-state>${x.live ? "🚫 이동중지 시행 중" : "⏳ 이동중지 시행 예정"}</span><b>${esc(x.regions.map(r => r.replace(/(도|특별자치도)$/, "").replace("충청북", "충북").replace("충청남", "충남").replace("경상북", "경북").replace("경상남", "경남").replace("전라북", "전북").replace("전라남", "전남")).join("·"))} ${esc(x.scope)}</b><em data-ss-left>${esc(ssLeftText(x))}</em><u>자세히 ›</u></button>
+    <button type="button" class="ss-x" data-ss-x="${esc(x.id)}" aria-label="이동중지 안내 띠 닫기" title="닫기">✕</button></div>`).join("");
+}
+// AI 탭 맨 위 카드 — 그림 위주(기간 막대·대상·할 일)
+function renderStandstillCard(){
+  const now = new Date();
+  return ssList(now).map(x => {
+    const f = Date.parse(x.from), e = Date.parse(x.to), pf = Date.parse(x.penaltyFrom || x.from);
+    const pos = v => Math.max(0, Math.min(100, (v - f) / (e - f) * 100));
+    const nowPos = pos(now.getTime()), pPos = pos(pf);
+    // KST 「M.D HH:MM」 — 끝 시각이 자정이면 문자처럼 전날 「24:00」으로
+    const hh = (v, end) => { const d = new Date(v + 9 * 3600e3 - (end ? 1 : 0)); const h = end && d.getUTCHours() === 23 && d.getUTCMinutes() === 59 ? 24 : d.getUTCHours(), mi = end && h === 24 ? 0 : d.getUTCMinutes(); return (d.getUTCMonth() + 1) + "." + d.getUTCDate() + " " + String(h).padStart(2, "0") + ":" + String(mi).padStart(2, "0"); };
+    const chip = (ic, t) => `<span class="ss-chip"><i>${ic}</i>${esc(t)}</span>`;
+    const nowLab = Math.max(9, Math.min(91, nowPos));
+    return `<div class="ss-card" data-ss-id="${esc(x.id)}">
+      <div class="ss-head"><span class="ss-sign">🚫</span><div><div class="ss-title">일시 이동중지 <small>Standstill</small></div><div class="ss-state" data-ss-state>${x.live ? "지금 시행 중" : "발령 · 곧 시행"}</div></div><div class="ss-left"><b data-ss-left>${esc(ssLeftText(x, now))}</b></div></div>
+      <div class="ss-cause">📍 ${esc(x.cause)}</div>
+      <div class="ss-bar" aria-label="시행 기간">
+        <div class="ss-nowrow">${x.live ? `<span style="left:${nowLab.toFixed(1)}%">지금 ${hh(now.getTime()).split(" ")[1]}</span>` : ""}</div>
+        <div class="ss-track">${pPos > 0 ? `<span class="ss-segA" style="width:${pPos.toFixed(1)}%"></span>` : ""}<span class="ss-segB" style="left:${pPos.toFixed(1)}%"></span>${x.live ? `<span class="ss-done" style="width:${nowPos.toFixed(1)}%"></span><span class="ss-now" style="left:${nowPos.toFixed(1)}%"></span>` : ""}</div>
+        <div class="ss-ticks"><span>▶ 시행 <b>${hh(f)}</b></span><span>해제 <b>${hh(e, true)}</b> ◀</span></div>
+        <div class="ss-legend">${pf > f ? `<span><i style="background:#EF9A9A"></i>${hh(f).split(" ")[1]}~${hh(pf).split(" ")[1]} 이동중지(처벌 전)</span>` : ""}<span><i style="background:#C62828"></i>⚖️ ${pf > f ? hh(pf).split(" ")[1] + "부터 " : ""}처벌 적용</span>${x.live ? `<span><i class="ss-lg-done"></i>지난 시간</span>` : ""}</div>
+      </div>
+      <div class="ss-period">🗓 ${esc(x.period)}</div>
+      <div class="ss-row"><span class="ss-lab">지역</span><div>${x.regions.map(r => `<span class="ss-reg">${esc(r)}</span>`).join("")}<span class="ss-scope">${esc(x.scope)}</span></div></div>
+      <div class="ss-row"><span class="ss-lab">대상</span><div>${x.targets.map(t => chip(t[0], t[1])).join("")}</div></div>
+      <div class="ss-row"><span class="ss-lab">할 일</span><div>${x.acts.map(t => chip(t[0], t[1])).join("")}</div></div>
+      <div class="ss-law">⚖️ 위반 시 ${esc(x.law)} <span>(처벌 적용 ${esc(x.penalty)})</span></div>
+      <div class="ss-foot">출처: ${esc(x.src)} · 자세한 대상·예외는 시·군 방역 부서 안내를 따르세요 · 의심 증상 신고 <a href="tel:1588-9060">1588-9060</a></div>
+    </div>`;
+  }).join("");
+}
+// 남은 시간은 30초마다 글자만 고치고, 시작·해제 시각이 지나면 상태 글자를 바꾸거나 상자를 지운다(화면 전체를 다시 그리지 않는다)
+function ssTick(){
+  const now = new Date(), act = ssList(now);
+  document.querySelectorAll("[data-ss-id]").forEach(el => {
+    const x = act.find(a => a.id === el.dataset.ssId);
+    if(!x){ el.remove(); return; }
+    el.querySelectorAll("[data-ss-left]").forEach(t => { t.textContent = ssLeftText(x, now); });
+    el.querySelectorAll("[data-ss-state]").forEach(t => { t.textContent = el.classList.contains("ss-strip") ? (x.live ? "🚫 이동중지 시행 중" : "⏳ 이동중지 시행 예정") : (x.live ? "지금 시행 중" : "발령 · 곧 시행"); });
+  });
+}
+setInterval(ssTick, 30000);
+function ssBind(){
+  document.querySelectorAll("[data-ss-go]").forEach(b => b.onclick = () => { hpaiSub = "kr"; try { localStorage.setItem("hpai_sub", hpaiSub); } catch(_){} switchTab("hpai"); window.scrollTo(0, 0); });
+  document.querySelectorAll("[data-ss-x]").forEach(b => b.onclick = () => { try { localStorage.setItem(SS_LS, JSON.stringify(ssHidden().concat(b.dataset.ssX).slice(-20))); } catch(_){} const el = b.closest("[data-ss-id]"); if(el) el.remove(); });
+}
+
 const HPAI_SUBS = [["news", "📰", "AI 소식"], ["kr", "🗺️", "국내 발생·검출"], ["map", "🧭", "위험·철새 지도"], ["stats", "📊", "발생 통계(WOAH)"], ["human", "👤", "사람 감염(WHO)"], ["symptom", "🩺", "증상"], ["prevent", "🚨", "예방·신고"]];
 let hpaiSub = (function(){ try { return localStorage.getItem("hpai_sub") || "news"; } catch(e){ return "news"; } })();
 function renderHpaiTab(){
   const sub = HPAI_SUBS.some(x => x[0] === hpaiSub) ? hpaiSub : "news";
   const body = sub === "news" ? renderHpaiNewsCard() : sub === "kr" ? renderHpaiKrCard() : sub === "map" ? renderRiskMapCard() + renderFlywayCard() : sub === "stats" ? renderHpaiDataCards() : sub === "human" ? renderHpaiHumanCard() : sub === "symptom" ? (subAutoOpen("hpai-symptom", hpaiSymState), renderHpaiSymptomCard()) : (subAutoOpen("hpai-prevent", hpaiPrevState), renderHpaiPreventCard());
-  return body;
+  return renderStandstillCard() + body;
 }
 
 // 뉴스 탭 하위 메뉴(고정 머리글의 가로 칩)
@@ -31810,6 +31935,7 @@ function render(){
   document.getElementById("app").innerHTML = `
     ${renderHeader()}
     <main>
+      ${renderStandstillStrip()}
       ${state.tab==="price" || state.tab==="pig" || state.tab==="livestock" ? renderPriceTab() : state.tab==="weather" ? renderWeatherTab() : state.tab==="vent" ? renderVentTab() : state.tab==="consult" ? renderConsultTab() : state.tab==="disease" ? renderDiseaseTab() : state.tab==="hpai" ? renderHpaiTab() : state.tab==="briefing" ? renderBriefingTab() : state.tab==="kkoko" ? renderKkokoTab() : state.tab==="premium" ? renderPremiumTab() : renderPriceTab()}
       ${renderFooter()}
     </main>`;
@@ -39213,6 +39339,7 @@ function attachEvents(){
   const headerSolarTerm = document.getElementById("header-solar-term");
   if(headerSolarTerm) headerSolarTerm.onclick = ()=>switchTab("weather");
   // 메뉴 아래 새 기능 안내 띠 — 항목을 누르면 그 기능으로 가고 확인한 것으로 기억, ✕는 지금 보이는 항목 모두 닫기
+  ssBind();                                  // 일시 이동중지 안내 띠·카드
   document.querySelectorAll(".nf-item").forEach(b => b.onclick = () => nfGo(b.dataset.nf));
   const nfClose = document.getElementById("nf-close");
   if(nfClose) nfClose.onclick = () => { nfMarkSeen(nfActive().map(f => f.key)); render(); };
