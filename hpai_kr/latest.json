@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-09 17:00 KST",
- "title": "고병원성 조류인플루엔자 발생·검출 현황('26.12.9. 17시 기준)  새글",
- "url": "https://www.mafra.go.kr/bbs/FMD-AI2/851/582568/artclView.do",
+ "as_of": "2026-12-11 17:00 KST",
+ "title": "고병원성 조류인플루엔자 발생·검출 현황('26.12.11. 17시 기준)  새글",
+ "url": "https://www.mafra.go.kr/bbs/FMD-AI2/851/582588/artclView.do",
  "farms": [
   {
    "n": 1,
@@ -134,6 +134,18 @@
    "cnt": 19500,
    "sero": "H5N9",
    "conf": "2026-11-27"
+  },
+  {
+   "n": 12,
+   "kind": "신고",
+   "rep": "2026-12-10",
+   "sido": "경기",
+   "sgg": "여주",
+   "sp": "닭",
+   "breed": "산란계",
+   "cnt": 145000,
+   "sero": "H5N9",
+   "conf": "2026-12-11"
   }
  ],
  "wild": [
@@ -355,7 +367,7 @@
    "source": "재경일보"
   }
  ],
- "checked": "2026-12-12 10:52 KST",
+ "checked": "2026-12-12 15:08 KST",
  "quick": [
   {
    "kind": "신고",
@@ -446,24 +458,6 @@
    "title": "영암 이어 나주서도 고병원성 AI 확진 - 영암열린신문",
    "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE03V3pWaGRlV3ZJR0JNcTBtcC1Td0dzaGI5SklhdVhFRnVzMzJOV2lkX09ZZlZRRjduTWJoVkZvWWhQd01JbWMtZkVMYXY1LWM?oc=5",
    "found": "2026-12-01 21:11"
-  },
-  {
-   "kind": "신고",
-   "rep": "2026-12-10",
-   "approx": true,
-   "sido": "경기",
-   "sgg": "여주시",
-   "sp": "닭",
-   "breed": "산란계",
-   "cnt": 145000,
-   "sero": "H5N9",
-   "conf": "2026-12-11",
-   "nth": 12,
-   "pending": false,
-   "src": "KBS 뉴스",
-   "title": "경기 여주 산란계 농장서 고병원성 AI 확진…방역 대책 강화",
-   "link": "https://news.kbs.co.kr/news/view.do?ncd=8736608",
-   "found": "2026-12-11 20:55"
   }
  ],
  "quick_seen": [
