@@ -6,7 +6,7 @@
 // 문자 발송(구독자별 lastSentAt)·AI 소식 자동 등록(하루 1건)은 중복 검사가 있다. 워크플로마다 concurrency로
 // 동시 실행도 막는다.
 // 표는 .github/workflows/*.yml 의 cron(UTC)을 KST로 옮긴 것 — cron을 바꾸면 여기도 같이 바꾼다.
-// h = KST 시, m = 분, dow = 요일(0=일), dom = 날짜, mon = 월. 텔레그램 알림(telegram-price-daily)은 실패 중이라 뺐다.
+// h = KST 시, m = 분, dow = 요일(0=일), dom = 날짜, mon = 월. (축산시세 텔레그램 알림 telegram-price-daily는 2026-12-12 소유자 요청으로 삭제.)
 // 필요(소유자): 이 저장소의 Actions 「Read and write」 권한만 준 fine-grained 토큰을 Firebase 비밀값 GH_DISPATCH_TOKEN에 넣고
 //   firebase functions:secrets:set GH_DISPATCH_TOKEN --project chicken-dx
 //   firebase deploy --only functions:dispatchDataWorkflows,functions:runDataWorkflowNow --project chicken-dx
