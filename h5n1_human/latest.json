@@ -1,14 +1,14 @@
 {
- "updated": "2026-11-23 18:24 KST",
+ "updated": "2026-12-15 00:59 KST",
  "source": "WHO/GIP — Cumulative number of confirmed human cases for avian influenza A(H5N1) reported to WHO",
- "page_url": "https://www.who.int/publications/m/item/cumulative-number-of-confirmed-human-cases-for-avian-influenza-a(h5n1)-reported-to-who--2003-2026--7-october-2026",
- "pdf_url": "https://cdn.who.int/media/docs/default-source/influenza/h5n1-human-case-cumulative-table/cumulative-number-of-confirmed-human-cases-for-avian-influenza-a(h5n1)-reported-to-who--2003-20260a15ddae-c305-4e8c-9040-5e699327f991.pdf?sfvrsn=b6a485bf_1&download=true",
+ "page_url": "https://www.who.int/publications/m/item/cumulative-number-of-confirmed-human-cases-for-avian-influenza-a(h5n1)-reported-to-who--2003-2026--18-november-2026",
+ "pdf_url": "https://cdn.who.int/media/docs/default-source/influenza/h5n1-human-case-cumulative-table/cumulative-number-of-confirmed-human-cases-for-avian-influenza-a(h5n1)-reported-to-who--2003-20262ab7aa6e-ca24-4dff-b85a-1a08585cca95.pdf?sfvrsn=b3f5e8b_4&download=true",
  "notes": [
   "WHO는 실험실에서 확진된 사례만 집계하며, 확진자 수(cases)에는 사망자(deaths)가 포함돼 있다. 모든 날짜는 발병 시점 기준이다.",
   "국가는 사례를 보고한 나라이며 노출이 일어난 나라와 다를 수 있다.",
   "일부 사례는 무증상 감염자의 검출을 포함한다. 미국의 2024~2025년 사례는 A(H5)로 보고된 것을 포함한다."
  ],
- "as_of": "2026-10-07",
+ "as_of": "2026-11-18",
  "years": [
   2003,
   2004,
@@ -295,7 +295,7 @@
     1,
     1,
     1,
-    0
+    1
    ],
    "deaths": [
     1,
@@ -323,7 +323,7 @@
     0,
     0
    ],
-   "total_cases": 57,
+   "total_cases": 58,
    "total_deaths": 32
   },
   {
@@ -559,6 +559,64 @@
    "total_deaths": 3
   },
   {
+   "name": "United States of America",
+   "ko": "미국",
+   "cases": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    67,
+    3,
+    3
+   ],
+   "deaths": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "total_cases": 74,
+   "total_deaths": 2
+  },
+  {
    "name": "Bangladesh",
    "ko": "방글라데시",
    "cases": [
@@ -731,64 +789,6 @@
    ],
    "total_cases": 3,
    "total_deaths": 2
-  },
-  {
-   "name": "United States of America",
-   "ko": "미국",
-   "cases": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    67,
-    3,
-    0
-   ],
-   "deaths": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    0
-   ],
-   "total_cases": 71,
-   "total_deaths": 1
   },
   {
    "name": "Pakistan",
@@ -1511,7 +1511,7 @@
   12,
   81,
   31,
-  11
+  15
  ],
  "year_deaths": [
   4,
@@ -1537,8 +1537,8 @@
   4,
   4,
   12,
-  2
+  3
  ],
- "total_cases": 1005,
- "total_deaths": 479
+ "total_cases": 1009,
+ "total_deaths": 480
 }
