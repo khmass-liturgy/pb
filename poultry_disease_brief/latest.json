@@ -1,6 +1,108 @@
 {
- "updated": "2026-12-07 11:57 KST",
+ "updated": "2026-12-14 18:48 KST",
  "weeks": [
+  {
+   "week": "2026-12-14",
+   "items": [
+    {
+     "id": "pmid:43154037",
+     "title": "IBV 신속진단: MIRA-CRISPR-Cas12a 이중모드 검사법 개발",
+     "species": "공통",
+     "topic": "진단",
+     "cls": "paper",
+     "evidence": "진단법 개발 및 임상검체(200건) 비교 연구(RT-qPCR 대조)",
+     "new": [
+      "M 유전자(176bp, 변이구간 외부)를 표적으로 MIRA 등온증폭과 CRISPR-Cas12a를 결합해 재조합 플라스미드 기준 2 copies/μL까지 검출 가능했으며, cDNA부터 1시간 내 완료되는 등온 검사법을 개발함.",
+      "형광 판독(실험실용 반정량)과 측방유동스트립(LF, 무기기 현장용) 두 가지 판독 방식을 구현함.",
+      "임상검체 200건 평가에서 형광 판독은 RT-qPCR과 거의 완벽한 일치(κ=0.954), LF스트립은 상당하지만 더 낮은 일치도(κ=0.739)를 보였고, 비표적 병원체 13종과 교차반응 없었음(검사당 비용: 형광 약 5달러, 스트립 약 9.5달러, RT-qPCR 10달러)."
+     ],
+     "why": [
+      "원격지 농장에서 중앙실험실 RT-qPCR 대비 빠르고 저렴하게 IBV를 검출할 수 있어 초기 방역 개입 시점을 앞당길 가능성이 있음.",
+      "기본 분자진단 장비만 있는 현장 실험실이나 수의 진단 환경으로 이전 가능한 형태로 설계됨."
+     ],
+     "caution": [
+      "LF스트립은 RT-qPCR과의 일치도가 형광법보다 낮으므로(κ=0.739) 현장 신속검사로 쓸 때 위음성·위양성 가능성을 염두에 두어야 함.",
+      "표적 서열(M 유전자 176bp)이 변이구간 외부에 위치해 보존성이 높다고 하나, 신규 변이주 출현 시 재검증이 필요함."
+     ],
+     "limits": [
+      "표적 보존성 확인은 중국 광시 지역에서 수집된 IBV 분리주를 기준으로 한 것으로 지역적 한정이 있음.",
+      "임상검체 평가는 200건 단일 연구 결과이며, 초록만으로는 다른 지역·유전형 IBV에 대한 폭넓은 검증 여부를 확인할 수 없음."
+     ],
+     "origTitle": "An ultra-sensitive and visual dual-mode CRISPR-Cas12a assay coupled with MIRA for rapid detection of avian infectious bronchitis virus.",
+     "publisher": "Poultry science",
+     "date": "2026-12-01",
+     "url": "https://doi.org/10.1016/j.psj.2026.108185",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43154037/"
+    },
+    {
+     "id": "pmid:43148359",
+     "title": "중국 산란계서 신규 GVI-2(후보) 계통 IBV 균주 YC01 특성분석",
+     "species": "산란계",
+     "topic": "변이·역학",
+     "cls": "paper",
+     "evidence": "실험감염 시험(SPF 닭) 및 유전학적 계통분석 연구",
+     "new": [
+      "중국 상업용 산란계 농장에서 분리된 GVI 유전형 IBV 균주 YC01의 S1 전장서열 계통분석 결과, 기존 GVI-1 계통과 뚜렷이 분리된 새로운 subclade(GDJM1206과 함께)를 형성해 잠정적으로 'GVI-2' 후보 계통으로 제안됨.",
+      "서열 동일성 및 유전적 거리 분석에서 YC01은 GDJM1206과 가깝고 GVI-1과는 상당한 차이를 보임.",
+      "SPF 닭 실험감염에서 YC01은 폐사 없는 경미한 임상증상을 보였으나 뚜렷한 기관 병변과 심한 섬모손상을 유발했고, 바이러스 RNA 분포·배출 양상은 호흡기 친화적(respiratory-tropic) 표현형을 시사함."
+     ],
+     "why": [
+      "현재 사용 중인 IB 백신(주로 GVI-1 등 기존 계통 기반)과 유전적으로 상당히 다른 신규 변이 계통이 출현한 것으로, 교차방어 여부에 대한 우려가 제기될 수 있음.",
+      "산란계 농장에서 분리되었으므로 국내 산란계 호흡기 질환 감별진단 및 IB 백신 프로그램 점검 시 참고할 필요가 있음."
+     ],
+     "caution": [
+      "임상증상이 경미해도 기관 병변·섬모손상이 뚜렷하므로 생산성(산란율 등)에 미치는 영향은 본 초록만으로는 확인할 수 없음, 임상 관찰 시 유의 필요.",
+      "신규 계통에 대한 기존 백신의 교차보호 효과는 초록에 제시되지 않아 확인할 수 없음."
+     ],
+     "limits": [
+      "단일 균주(YC01) 및 1개 농장 유래 분리주 기반으로, 현장 유행 정도나 전파력은 확인되지 않음.",
+      "SPF 닭 대상 실험감염 결과로, 상업용 산란계에서의 실제 발병 양상과는 차이가 있을 수 있음.",
+      "'GVI-2'는 잠정(candidate) 명칭으로 추가 계통분류학적 검증이 필요하며, 지리적 분포·유행 범위는 초록만으로 확인할 수 없음."
+     ],
+     "origTitle": "Genetic and pathogenic characterization of a novel putative GVI‑2 infectious bronchitis virus from China.",
+     "publisher": "Poultry science",
+     "date": "2026-12-04",
+     "url": "https://doi.org/10.1016/j.psj.2026.108223",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43148359/"
+    },
+    {
+     "id": "n:lessonslearnedandchallengesaheadforampvv",
+     "title": "미국 AMPV 백신접종 현장 경험: 투여법과 take 모니터링 교훈",
+     "species": "공통",
+     "topic": "백신·면역",
+     "cls": "analysis",
+     "evidence": "현장 경험 및 학회 발표(2026 Western Poultry Disease Conference) 인용 기반 전문 매체 해설기사",
+     "new": [
+      "AMPV subtype A, B가 미국 가금 생산지역 전반에서 지속 유행 중이며, 아형간 교차보호 여부는 아직 불확실함.",
+      "점안(eye-drop) 접종이 가장 일관된 백신 검출(replication) 결과를 보였고, 젤 캐비닛 접종은 부화장 대량접종 시 조대분무(coarse spray)와 동등하거나 그 이상의 성능을 보임.",
+      "AMPV 백신은 IB·ND 백신과 달리 접종 후 1주가 아닌 21~28일 시점에 검출이 뚜렷이 증가하는 특이 패턴을 보이며, 개체·군 간 복제검출 편차가 큼."
+     ],
+     "why": [
+      "백신 투여방법(점안·젤·분무)에 따라 검출 일관성이 달라지므로 현장 접종법 선택이 면역반응 효능에 직접 영향을 줌.",
+      "기존 호흡기 백신과 다른 take 평가 시점(21~28일)을 적용하지 않으면 백신 효과를 잘못 해석할 위험이 있음."
+     ],
+     "caution": [
+      "풀링(pooled) 검체는 개체간 차이를 가릴 수 있으므로 비인두(choanal) swab을 이용한 개별검사가 더 유용함.",
+      "백신주와 야외주(특히 DMV/1639 등 IBV)를 감별하는 진단이 필요하며, 육계에서 AMPV와 IBV 동시감염 시 호흡기 증상이 더 심해질 수 있음에 유의해야 함.",
+      "분무 접종 시 미세분무(fine mist)보다 조대분무를 사용하고 장비 보정·커버리지 관리가 필요함."
+     ],
+     "limits": [
+      "본 자료는 학술 원논문이 아닌 전문 매체 해설기사로, 인용된 수치(접종법·시기 관련)는 2026년 학회 발표(West Poultry Disease Conference) 초록을 재인용한 것이며 세부 실험설계·표본수는 초록만으로는 확인할 수 없음.",
+      "주로 칠면조와 장기사육 가금(산란계 등)을 중심으로 다루고 육계 영향은 제한적으로 언급되어, 육계 적용에는 추가 확인이 필요함.",
+      "제조사(Zoetis) 제공 콘텐츠로 상업적 이해관계가 있으며 독립적 검증 연구는 아님."
+     ],
+     "origTitle": "Lessons learned and challenges ahead for AMPV vaccination in the U.S.",
+     "publisher": "The Poultry Site",
+     "date": "2026-12-04",
+     "url": "https://www.thepoultrysite.com/articles/lessons-learned-and-challenges-ahead-for-ampv-vaccination-in-the-u-s"
+    }
+   ],
+   "checkpoints": [
+    "산란계 농장에서 호흡기 증상(기관병변·섬모손상 등)이 경미하게 지속되면 기존 IB 백신주와 유전적으로 다른 신규 GVI-2(후보) 계통 가능성을 염두에 두고 검체 계통분석을 고려한다.",
+    "AMPV 백신 접종 농장은 접종 후 21~28일 시점에 비인두 개별검체로 take를 평가하고, 풀링검체 결과 해석에 주의하며 IBV(DMV/1639 등) 동시감염 여부를 감별한다.",
+    "현장 신속진단이 필요한 경우 MIRA-CRISPR 등 RT-qPCR 대비 비용·시간 이점이 있는 신기술 동향을 참고하되, 형광 대비 스트립의 일치도 차이(κ=0.954 vs 0.739)를 감안해 결과 해석에 유의한다."
+   ]
+  },
   {
    "week": "2026-12-07",
    "items": [
