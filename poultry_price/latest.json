@@ -1,13 +1,17 @@
 {
-  "updated": "2026-12-13 20:01 KST",
+  "updated": "2026-12-14 20:49 KST",
   "stale": {},
   "egg": {
     "label": "계란 산지가격",
     "region": "전국",
     "grade": "특란 (XL)",
     "unit": "원/10개",
-    "latest": 1606,
+    "latest": 1618,
     "rows": [
+      {
+        "date": "2026-12-14",
+        "value": 1618
+      },
       {
         "date": "2026-12-11",
         "value": 1606
@@ -87,10 +91,6 @@
       {
         "date": "2026-11-16",
         "value": 1680
-      },
-      {
-        "date": "2026-11-13",
-        "value": 1658
       }
     ]
   },
@@ -99,8 +99,12 @@
     "region": "수도권",
     "grade": "특란 (XL)",
     "unit": "원/10개",
-    "latest": 1577,
+    "latest": 1563,
     "rows": [
+      {
+        "date": "2026-12-14",
+        "value": 1563
+      },
       {
         "date": "2026-12-11",
         "value": 1577
@@ -180,10 +184,6 @@
       {
         "date": "2026-11-16",
         "value": 1630
-      },
-      {
-        "date": "2026-11-13",
-        "value": 1618
       }
     ]
   },
@@ -192,6 +192,10 @@
     "unit": "원/kg",
     "latest": 1000,
     "rows": [
+      {
+        "date": "2026-12-14",
+        "value": 1000
+      },
       {
         "date": "2026-12-11",
         "value": 1000
@@ -271,10 +275,6 @@
       {
         "date": "2026-11-16",
         "value": 1200
-      },
-      {
-        "date": "2026-11-13",
-        "value": 1200
       }
     ]
   },
@@ -285,7 +285,7 @@
         "label": "대",
         "spec": "1.6kg 이상",
         "value": 1000,
-        "date": "2026-12-11"
+        "date": "2026-12-14"
       },
       "medium": {
         "label": "중",
@@ -301,6 +301,12 @@
       }
     },
     "rows": [
+      {
+        "date": "2026-12-14",
+        "large": 1000,
+        "medium": null,
+        "small": null
+      },
       {
         "date": "2026-12-11",
         "large": 1000,
@@ -420,12 +426,6 @@
         "large": 1200,
         "medium": null,
         "small": null
-      },
-      {
-        "date": "2026-11-13",
-        "large": 1200,
-        "medium": 1200,
-        "small": null
       }
     ]
   },
@@ -466,6 +466,12 @@
       }
     },
     "rows": [
+      {
+        "date": "2026-12-14",
+        "female_calf": null,
+        "male_calf": null,
+        "farm_receipt_600kg": null
+      },
       {
         "date": "2026-12-11",
         "female_calf": null,
@@ -585,12 +591,6 @@
         "female_calf": 3688,
         "male_calf": 5369,
         "farm_receipt_600kg": 6639
-      },
-      {
-        "date": "2026-11-13",
-        "female_calf": 3764,
-        "male_calf": 5314,
-        "farm_receipt_600kg": 7723
       }
     ]
   },
@@ -614,8 +614,12 @@
     "label": "산란노계",
     "unit": "원/마리",
     "period": "주",
-    "latest": 268,
+    "latest": 307,
     "rows": [
+      {
+        "date": "2026-11-30",
+        "value": 307
+      },
       {
         "date": "2026-11-23",
         "value": 268
