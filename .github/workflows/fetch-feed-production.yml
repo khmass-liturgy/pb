@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: 패키지 설치
-        run: pip install requests xlrd
+        run: pip install requests xlrd openpyxl
 
       - name: 배합사료 생산실적 수집
         # 농식품부가 해외 IP를 막아, 자동 문자 발송과 같은 국내 중계 서버(sms-relay)의
