@@ -3,7 +3,7 @@
 
 농식품부 게시판(https://www.mafra.go.kr/bbs/home/789/artclList.do)에 매달 20일경
 "YYYY년 M월 배합사료 생산(실적) 및 가격 통계" 글이 올라오고, 첨부
-"YY년 M월 배합사료 생산실적.xls"(BIFF .xls, 시트 1장)에 그 해 1월~해당 월까지의
+"YY년 M월 배합사료 생산실적.xls/.xlsx"(첫 시트)에 그 해 1월~해당 월까지의
 축종·용도별 월별 생산량(톤)이 들어 있다(0열=항목명, 1~12열=1~12월).
 
 같은 달 글이 "(수정)"·"수정 게시"로 다시 올라오기도 하고, 뒤 달 파일에서 앞 달
@@ -23,9 +23,12 @@ import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, urljoin
+from zipfile import BadZipFile, ZipFile
 
+import openpyxl
 import requests
 import xlrd
 
@@ -86,8 +89,23 @@ def _candidates(url: str):
         yield proxied, HEADERS, proxied[:70]
 
 
+def _excel_format(content: bytes) -> str | None:
+    if content.startswith(OLE2_MAGIC):
+        return "xls"
+    if not content.startswith(b"PK\x03\x04"):
+        return None
+    try:
+        with ZipFile(BytesIO(content)) as archive:
+            names = set(archive.namelist())
+            if {"[Content_Types].xml", "xl/workbook.xml"} <= names:
+                return "xlsx"
+    except BadZipFile:
+        pass
+    return None
+
+
 def _get(url: str, binary: bool = False):
-    """프록시가 오류 페이지를 200으로 돌려주는 경우가 있어 바이너리는 .xls 시그니처까지 확인한다."""
+    """프록시가 오류 페이지를 200으로 돌려주는 경우가 있어 바이너리는 Excel 형식인지 확인한다."""
     for candidate, headers, name in _candidates(url):
         try:
             resp = requests.get(candidate, headers=headers, timeout=30)
@@ -95,9 +113,9 @@ def _get(url: str, binary: bool = False):
                 print(f"  HTTP {resp.status_code}: {name}")
                 continue
             if binary:
-                if resp.content.startswith(OLE2_MAGIC):
+                if _excel_format(resp.content):
                     return resp.content
-                print(f"  .xls가 아닌 응답({len(resp.content)}bytes): {name}")
+                print(f"  Excel 파일이 아닌 응답({len(resp.content)}bytes): {name}")
                 continue
             resp.encoding = "utf-8"
             if resp.text:
@@ -147,33 +165,45 @@ def find_attachment(post: dict) -> tuple[str, str]:
     raise RuntimeError(f"생산실적 첨부파일을 찾지 못함: {post['title']}")
 
 
-def parse_xls(content: bytes, expect_year: int) -> tuple[int, dict[str, list]]:
+def _parse_rows(sheet_rows, expect_year: int, expect_month: int) -> tuple[int, dict[str, list]]:
     """(자료 마지막 달, {항목명: 1~12월 톤}) — 아직 안 온 달은 None."""
-    sh = xlrd.open_workbook(file_contents=content).sheet_by_index(0)
-
-    # "●조회년도 : | 2026 | 년 | 08 | 월" 행에서 연·월을 읽는다.
     year = month = None
-    for r in range(min(10, sh.nrows)):
-        cells = [str(sh.cell_value(r, c)).strip() for c in range(min(6, sh.ncols))]
-        if "조회년도" in cells[0]:
-            year, month = int(float(cells[1])), int(float(cells[3]))
-            break
-    if year != expect_year or not month or not 1 <= month <= 12:
-        raise RuntimeError(f"조회년도 불일치/누락: 파일 {year}년 {month}월, 기대 {expect_year}년")
-
     rows = {}
-    for r in range(sh.nrows):
-        label = str(sh.cell_value(r, 0)).strip()
+    for i, cells in enumerate(sheet_rows):
+        label = str(cells[0]).strip()
+        if i < 10 and "조회년도" in label:
+            year, month = int(float(cells[1])), int(float(cells[3]))
         if label in ALL_ROWS and label not in rows:
-            vals = []
-            for c in range(1, 13):
-                v = sh.cell_value(r, c)
-                vals.append(round(float(v), 2) if c <= month and v not in ("", None) else None)
-            rows[label] = vals
+            rows[label] = list(cells[1:13])
+
+    if (year, month) != (expect_year, expect_month) or not 1 <= expect_month <= 12:
+        raise RuntimeError(f"조회년도/월 불일치: 파일 {year}년 {month}월, 기대 {expect_year}년 {expect_month}월")
     missing = [n for n in ALL_ROWS if n not in rows]
     if missing:
         raise RuntimeError(f"표에서 항목을 찾지 못함(양식 변경?): {missing}")
-    return month, rows
+    return month, {
+        label: [round(float(v), 2) if i < month and v not in ("", None) else None
+                for i, v in enumerate(values)]
+        for label, values in rows.items()
+    }
+
+
+def parse_excel(content: bytes, expect_year: int, expect_month: int) -> tuple[int, dict[str, list]]:
+    fmt = _excel_format(content)
+    if fmt == "xls":
+        with xlrd.open_workbook(file_contents=content) as book:
+            sheet = book.sheet_by_index(0)
+            rows = (tuple(sheet.row_values(i, 0, 13)) for i in range(sheet.nrows))
+            return _parse_rows((row + (None,) * (13 - len(row)) for row in rows),
+                               expect_year, expect_month)
+    if fmt == "xlsx":
+        book = openpyxl.load_workbook(BytesIO(content), read_only=True, data_only=True)
+        try:
+            rows = book.worksheets[0].iter_rows(max_col=13, values_only=True)
+            return _parse_rows(rows, expect_year, expect_month)
+        finally:
+            book.close()
+    raise RuntimeError("지원하지 않는 Excel 파일 형식")
 
 
 def group_series(rows: dict[str, list]) -> dict[str, list]:
@@ -195,7 +225,7 @@ def fetch_year(posts: list[dict], year: int) -> dict:
     content = _get(file_url, binary=True)
     if not content:
         raise RuntimeError(f"첨부파일을 받지 못함: {file_name}")
-    month, rows = parse_xls(content, year)
+    month, rows = parse_excel(content, year, post["month"])
     print(f"  {year}년: '{post['title']}' → {file_name} (1~{month}월)")
     return {"through_month": month, "post_title": post["title"], "post_url": post["url"],
             "file": file_name, "rows": rows, "groups": group_series(rows)}
@@ -263,3 +293,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
