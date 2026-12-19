@@ -31,9 +31,13 @@ jobs:
         run: pip install requests
 
       - name: HPAI 발생예측통계 수집
+        id: collect
+        # 실패해도 다음 단계로 넘어가 stale 표시를 커밋한 뒤, 마지막 단계에서 실패로 끝낸다
+        continue-on-error: true
         run: python scripts/fetch_hpai_risk.py
 
       - name: 결과 검증
+        if: steps.collect.outcome == 'success'
         run: |
           python - <<'PY'
           import json
@@ -54,12 +58,17 @@ jobs:
           PY
 
       - name: 결과 커밋
+        # 브랜치에서 수동 실행하면 시험 실행 — 커밋·업로드는 기본 브랜치에서만
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          COLLECT: ${{ steps.collect.outcome }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add hpai_risk/
           git diff --staged --quiet && echo "변경 없음" && exit 0
-          git commit -m "🦠 HPAI 발생예측통계 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+          TAG=""; [ "$COLLECT" = failure ] && TAG=" · ⚠️ 수집 실패, 이전 자료 유지"
+          git commit -m "🦠 HPAI 발생예측통계 갱신 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))${TAG}"
           for i in 1 2 3; do
             git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push && exit 0
             echo "푸시 재시도 $i"
@@ -68,10 +77,17 @@ jobs:
           exit 1
 
       - name: Firebase Storage 업로드 (저장소 비공개 대비)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
         continue-on-error: true
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
           pip install -q firebase-admin
           python scripts/upload_to_storage.py hpai_risk/
+
+      - name: 수집 실패로 표시
+        # 위에서 이전 자료 + stale 표시까지 반영했으니, 실행 결과는 실패로 남겨 알림이 가게 한다
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo "::error::수집 단계가 실패했습니다 — 위 '수집' 단계 로그의 HTTP 상태 코드와 응답 내용을 확인하세요"
+          exit 1

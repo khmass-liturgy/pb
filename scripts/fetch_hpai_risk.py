@@ -42,6 +42,8 @@ from pathlib import Path
 
 import requests
 
+from collector_common import FetchError, mark_stale, request
+
 KST = timezone(timedelta(hours=9))
 OUT_PATH = Path("hpai_risk/latest.json")
 
@@ -92,10 +94,20 @@ def is_wild(name):
     return "non-poultry" in (name or "").lower()
 
 
-def get_json(session, url):
-    r = session.get(url, timeout=40)
-    r.raise_for_status()
-    return r.json()
+def get_json(session, url, label):
+    r = request(session, "GET", url, label=label, timeout=40)
+    try:
+        return r.json()
+    except ValueError:
+        raise FetchError(label, r.status_code, "JSON이 아닌 응답: " + r.text[:120].replace("\n", " "))
+
+
+def event_rows(data, label):
+    """이벤트 목록 응답에서 행 목록을 꺼낸다. 모양이 바뀌었으면 키 이름을 남기고 멈춘다."""
+    if isinstance(data, dict) and isinstance(data.get("list"), list):
+        return data["list"]
+    keys = sorted(data)[:12] if isinstance(data, dict) else type(data).__name__
+    raise FetchError(label, 200, "응답 형식이 바뀜(list 없음) — 키: %s" % (keys,))
 
 
 def fetch_events(session):
@@ -110,19 +122,13 @@ def fetch_events(session):
     for page in range(1, PAGES + 1):
         body = {"pageNumber": page, "pageSize": PAGE_SIZE, "searchText": "",
                 "sortColName": "", "sortColOrder": "DESC", "reportFilters": {}}
-        rows = None
-        for attempt in range(3):
-            try:
-                r = session.post(EVENT_URL, json=body, timeout=90)
-                r.raise_for_status()
-                rows = r.json().get("list", [])
-                break
-            except requests.exceptions.RequestException as e:
-                print("  page %d 시도 %d/3 실패: %s" % (page, attempt + 1, type(e).__name__))
-                if attempt < 2:
-                    time.sleep(5 * (attempt + 1))
-        if rows is None:
-            raise RuntimeError("page %d 요청이 3회 모두 실패함 (마지막 페이지까지 못 받음)" % page)
+        label = "WAHIS 이벤트 page %d" % page
+        r = request(session, "POST", EVENT_URL, label=label, json=body, timeout=90)
+        try:
+            data = r.json()
+        except ValueError:
+            raise FetchError(label, r.status_code, "JSON이 아닌 응답: " + r.text[:120].replace("\n", " "))
+        rows = event_rows(data, label)
         if not rows:
             break
         events += [x for x in rows if is_hpai(x.get("disease"))]
@@ -220,33 +226,18 @@ def build(events, iso_by_name, region_by_iso):
     }
 
 
-def keep_previous(reason):
-    if not OUT_PATH.exists():
-        print("  이전 데이터 없음 — 파일을 만들지 않음")
-        return
-    try:
-        prev = json.loads(OUT_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        return
-    prev["stale"] = True
-    prev["stale_reason"] = reason
-    prev["checked"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
-    OUT_PATH.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("  ⚡ 이전 데이터 유지 + stale 표시")
-
-
 def main():
     print("🦠 HPAI 발생 현황 수집 시작\n")
     session = requests.Session()
     session.headers.update(HEADERS)
 
     try:
-        countries_meta = get_json(session, COUNTRY_URL)
+        countries_meta = get_json(session, COUNTRY_URL, "WAHIS 국가 목록")
         iso_by_name = {c["name"]: c.get("isoCode", "") for c in countries_meta}
         id_to_iso = {c["areaId"]: c.get("isoCode", "") for c in countries_meta}
 
         region_by_iso = {}
-        for reg in get_json(session, REGION_URL):
+        for reg in get_json(session, REGION_URL, "WAHIS 지역 목록"):
             for cid in reg.get("countryIds", []):
                 iso = id_to_iso.get(cid)
                 if iso:
@@ -259,7 +250,7 @@ def main():
         payload = build(events, iso_by_name, region_by_iso)
     except Exception as e:
         print("❌ 수집 실패: %s: %s" % (type(e).__name__, e))
-        keep_previous("%s: %s" % (type(e).__name__, e))
+        mark_stale(OUT_PATH, e)
         sys.exit(1)
 
     OUT_PATH.parent.mkdir(exist_ok=True)
