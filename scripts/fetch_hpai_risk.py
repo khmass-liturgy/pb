@@ -106,7 +106,8 @@ def get_json(session, url, label):
 # 이벤트 목록 요청 본문. pageNumber/pageSize는 페이지마다 채운다.
 # 2026-11-25부터 WAHIS가 모르는 필드를 400 "Unknown field"로 거부한다 — 그날부터
 # 'searchText' 때문에 매일 실패했다(로그에 예외 이름만 남아 25일 동안 원인을 몰랐다).
-EVENT_BODY = {"sortColName": "", "sortColOrder": "DESC", "reportFilters": {}}
+# 그 뒤 sortColName·sortColOrder·reportFilters도 차례로 거부돼 지금은 페이지 번호·크기만 보낸다.
+EVENT_BODY = {}
 _UNKNOWN_FIELD_RE = re.compile(r'Unknown field \\?"([A-Za-z0-9_]+)\\?"')
 
 
@@ -138,7 +139,7 @@ def fetch_events(session):
     body = dict(EVENT_BODY)
     for page in range(1, PAGES + 1):
         label = "WAHIS 이벤트 page %d" % page
-        for _ in range(len(EVENT_BODY)):
+        for _ in range(len(EVENT_BODY) + 1):
             try:
                 r = request(session, "POST", EVENT_URL, label=label,
                             json={**body, "pageNumber": page, "pageSize": PAGE_SIZE}, timeout=90)
@@ -162,7 +163,9 @@ def fetch_events(session):
         if not rows:
             break
         events += [x for x in rows if is_hpai(x.get("disease"))]
-        print("  page %d: %d건 (누적 HPAI %d건)" % (page, len(rows), len(events)))
+        dates = sorted(d[:10] for d in (x.get("submissionDate") for x in rows) if d)
+        print("  page %d: %d건 (신고일 %s ~ %s, 누적 HPAI %d건)"
+              % (page, len(rows), dates[0] if dates else "-", dates[-1] if dates else "-", len(events)))
     return events
 
 

@@ -134,10 +134,15 @@ class HpaiBodyTests(unittest.TestCase):
             self.bodies = getattr(self, "bodies", []) + [kw.get("json")]
             return super().request(method, url, timeout=timeout, **kw)
 
-    def test_current_body_has_no_search_text(self):
-        self.assertNotIn("searchText", hr.EVENT_BODY)
+    def test_current_body_has_no_rejected_fields(self):
+        for f in ("searchText", "sortColName", "sortColOrder", "reportFilters"):
+            self.assertNotIn(f, hr.EVENT_BODY)
 
     def test_drops_rejected_field_and_continues(self):
+        orig = dict(hr.EVENT_BODY)
+        hr.EVENT_BODY.clear()
+        hr.EVENT_BODY.update({"sortColName": ""})
+        self.addCleanup(lambda: (hr.EVENT_BODY.clear(), hr.EVENT_BODY.update(orig)))
         rejected = '{"statusCode":400,"errorMessage":"Unknown field \\"sortColName\\""}'
         row = {"disease": "High pathogenicity avian influenza viruses (poultry) (Inf. with)"}
         s = self.Recorder(FakeResponse(400, rejected), FakeResponse(200, json.dumps({"list": [row]})),

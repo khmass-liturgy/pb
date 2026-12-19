@@ -136,6 +136,22 @@ Each data domain has this shape:
    script, commits+pushes the output directory if it changed.
 3. `index.html` — loads the raw JSON URL client-side and renders it.
 
+**Failure handling (2026-12, `scripts/collector_common.py`)**: new or touched collectors should use
+`request(session, method, url, label=...)` (retries only transient errors — 408/429/5xx/timeouts, honours
+`Retry-After` ≤120s — fails fast on other 4xx, and logs every attempt's HTTP status + first 200 chars of the
+body; pass `show_body=False` for the private relay) and `mark_stale(path, exc)` (keeps the old data, sets
+`stale`/`stale_reason`/`stale_since`, rewrites only when the reason changes so failures don't commit daily).
+Their workflow runs the script as step `id: collect` with `continue-on-error: true`, runs 결과 검증 only
+`if: steps.collect.outcome == 'success'`, always runs the commit step (so the stale mark reaches GitHub raw,
+which the dashboard reads — before this a failed run only uploaded the stale mark to Firebase and the page
+showed weeks-old data as current), and ends with a 「수집 실패로 표시」 step that exits 1 on failure so
+alerts still fire. Commit and Firebase upload are guarded by `github.ref_name ==
+github.event.repository.default_branch`, so `workflow_dispatch` on a feature branch is a dry run — use it to
+test a collector fix against the live source. Converted so far: fetch-hpai-risk, fetch-feed-production,
+fetch-industry-news (tests: `python -m unittest tests/test_collectors.py`). WAHIS (HPAI) rejects unknown
+request-body fields with 400 「Unknown field」 since 2026-11-25; `fetch_hpai_risk.EVENT_BODY` drops a
+rejected field and warns.
+
 | Domain | Script | Output | Workflow | Schedule (KST) |
 |---|---|---|---|---|
 | Chicken/egg/pig/cattle farm prices (ekapepia) | `scripts/fetch_poultry_price.py` | `poultry_price/latest.json` | fetch-poultry-price.yml | daily 09:00 |
