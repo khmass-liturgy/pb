@@ -106,6 +106,17 @@ class MarkStaleTests(unittest.TestCase):
             self.assertEqual(again["stale_since"], first["stale_since"])
             self.assertEqual(again["stale_reason"], "page 1: HTTP 500")
 
+    def test_changing_response_body_is_still_the_same_failure(self):
+        # WAHIS 400 본문에는 매번 다른 timestamp가 들어간다 — 그래도 같은 실패로 봐야 매일 커밋이 안 생긴다
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "latest.json"
+            p.write_text("{}", encoding="utf-8")
+            e1 = cc.FetchError("WAHIS 이벤트 page 1", 400, '{"timestamp":"2026-12-18T02:32:30"}')
+            e2 = cc.FetchError("WAHIS 이벤트 page 1", 400, '{"timestamp":"2026-12-19T02:31:07"}')
+            self.assertTrue(cc.mark_stale(p, e1))
+            self.assertFalse(cc.mark_stale(p, e2))
+            self.assertTrue(cc.mark_stale(p, cc.FetchError("WAHIS 이벤트 page 1", 503, "")))
+
     def test_no_previous_file(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertFalse(cc.mark_stale(Path(d) / "none.json", "x"))
@@ -169,8 +180,8 @@ class FeedParseTests(unittest.TestCase):
         self.assertIsNotNone(groups["layer_laying"][1])
 
     def test_xls_with_xlrd(self):
-        # 지적 2: xlrd Book을 with 문으로 여는 것이 TypeError를 낸다 — xlrd 2.x는
-        # 컨텍스트 관리자를 지원하므로 실제 .xls로 읽히는지 확인한다.
+        # PR #164 검토는 xlrd Book을 with 문으로 열면 TypeError가 난다고 했지만, xlrd 2.x의
+        # Book은 컨텍스트 관리자를 지원한다. 실제 .xls 파일이 그 경로로 읽히는지 확인한다.
         self.check("feed_sample.xls")
 
     def test_xlsx_with_openpyxl(self):

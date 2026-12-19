@@ -116,6 +116,17 @@ def request(session, method: str, url: str, *, label: str, attempts: int = 3,
     raise last
 
 
+def stale_key(reason) -> str:
+    """'같은 실패'인지 가리는 열쇠. 응답 본문에는 시각·요청 번호처럼 매번 바뀌는 값이
+    들어가므로(WAHIS 400 본문의 timestamp 등) 본문 대신 어느 요청이 어떤 상태로
+    실패했는지만 본다. 그 밖의 오류는 날짜·시각과 긴 숫자를 지운 메시지로 비교한다."""
+    if isinstance(reason, FetchError):
+        return f"{reason.label}|{reason.status}"
+    text = reason if isinstance(reason, str) else f"{type(reason).__name__}: {reason}"
+    text = re.sub(r"\d{4}-\d{2}-\d{2}(?:[T ]\d{1,2}:\d{2}(?::[\d.]+)?)?", "#", text)
+    return re.sub(r"\d{5,}", "#", text)[:200]
+
+
 def mark_stale(path: Path, reason, indent: int = 2) -> bool:
     """이전 자료는 그대로 두고 stale 표시만 단다. 파일이 바뀌었으면 True.
 
@@ -134,11 +145,13 @@ def mark_stale(path: Path, reason, indent: int = 2) -> bool:
         return False
     text = reason if isinstance(reason, str) else f"{type(reason).__name__}: {reason}"
     text = text[:300]
-    if prev.get("stale") and prev.get("stale_reason") == text and prev.get("stale_since"):
+    key = stale_key(reason)
+    if prev.get("stale") and prev.get("stale_key") == key and prev.get("stale_since"):
         print(f"  ⚡ 이전 데이터 유지 (stale, {prev['stale_since']}부터 같은 이유)")
         return False
     prev["stale"] = True
     prev["stale_reason"] = text
+    prev["stale_key"] = key
     if not prev.get("stale") or not prev.get("stale_since"):
         prev["stale_since"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
     path.write_text(json.dumps(prev, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
