@@ -31,12 +31,13 @@ API 메모
   (diseases/disease/diseaseIds/firstLevelDisease 모두 무시됨) 최신순으로
   여러 페이지를 받아 질병명으로 직접 걸러낸다.
 - 최소 헤더(Content-Type만)로도 200이 온다 — CI에서 안전.
+- 2026-11-25부터 요청 본문을 엄격히 검사한다: 모르는 필드가 있으면
+  400 {"errorMessage": "Unknown field \"searchText\""}. EVENT_BODY 참고.
 """
 
 import json
 import re
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -102,6 +103,21 @@ def get_json(session, url, label):
         raise FetchError(label, r.status_code, "JSON이 아닌 응답: " + r.text[:120].replace("\n", " "))
 
 
+# 이벤트 목록 요청 본문. pageNumber/pageSize는 페이지마다 채운다.
+# 2026-11-25부터 WAHIS가 모르는 필드를 400 "Unknown field"로 거부한다 — 그날부터
+# 'searchText' 때문에 매일 실패했다(로그에 예외 이름만 남아 25일 동안 원인을 몰랐다).
+EVENT_BODY = {"sortColName": "", "sortColOrder": "DESC", "reportFilters": {}}
+_UNKNOWN_FIELD_RE = re.compile(r'Unknown field \\?"([A-Za-z0-9_]+)\\?"')
+
+
+def unknown_field(err):
+    """400 'Unknown field "x"' 응답이면 그 필드 이름."""
+    if getattr(err, "status", None) != 400:
+        return None
+    m = _UNKNOWN_FIELD_RE.search(str(err))
+    return m.group(1) if m else None
+
+
 def event_rows(data, label):
     """이벤트 목록 응답에서 행 목록을 꺼낸다. 모양이 바뀌었으면 키 이름을 남기고 멈춘다."""
     if isinstance(data, dict) and isinstance(data.get("list"), list):
@@ -119,11 +135,25 @@ def fetch_events(session):
     포기한다 — 타임아웃을 무작정 늘리는 것보다 실행 시간을 예측 가능하게 유지한다.
     """
     events = []
+    body = dict(EVENT_BODY)
     for page in range(1, PAGES + 1):
-        body = {"pageNumber": page, "pageSize": PAGE_SIZE, "searchText": "",
-                "sortColName": "", "sortColOrder": "DESC", "reportFilters": {}}
         label = "WAHIS 이벤트 page %d" % page
-        r = request(session, "POST", EVENT_URL, label=label, json=body, timeout=90)
+        for _ in range(len(EVENT_BODY)):
+            try:
+                r = request(session, "POST", EVENT_URL, label=label,
+                            json={**body, "pageNumber": page, "pageSize": PAGE_SIZE}, timeout=90)
+                break
+            except FetchError as e:
+                field = unknown_field(e)
+                if not field or field not in body:
+                    raise
+                # WAHIS가 요청 본문을 엄격하게 검사하도록 바뀌어(2026-11-25부터) 모르는
+                # 필드가 하나라도 있으면 400을 낸다. 그 필드만 빼고 다시 보낸다 — 경고로
+                # 남겨 EVENT_BODY를 고칠 수 있게 한다.
+                print("::warning::WAHIS가 '%s' 필드를 거부해 빼고 다시 요청합니다 (EVENT_BODY에서 지우세요)" % field)
+                body.pop(field)
+        else:
+            raise FetchError(label, 400, "요청 본문 필드를 모두 빼도 거부됨")
         try:
             data = r.json()
         except ValueError:
