@@ -423,8 +423,9 @@ def main() -> int:
     print(f"검색 {ok}건 성공 / {len(errors)}건 실패 · 새로 찾은 기사 {len(found)}건")
     if ok == 0:
         print("모든 검색이 실패해 이전 값을 유지합니다")
-        first = errors[0][1] if errors else "검색 결과 없음"
-        mark_stale(OUT_PATH, f"구글 뉴스 검색 {len(errors)}건 모두 실패 — {first}", indent=1)
+        first = errors[0][1] if errors else None
+        first = (f"HTTP {first.status}" if first.status else "요청 오류") if isinstance(first, FetchError) else (first or "검색 결과 없음")
+        mark_stale(OUT_PATH, f"구글 뉴스 검색 {len(errors)}건 모두 실패 — 첫 오류 {first}", indent=1)
         return 1
 
     cutoff = (datetime.now(KST) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d %H:%M")

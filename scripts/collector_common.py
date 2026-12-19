@@ -143,7 +143,12 @@ def mark_stale(path: Path, reason, indent: int = 2) -> bool:
     except Exception as exc:
         print(f"  이전 데이터를 읽지 못해 stale 표시 생략: {type(exc).__name__}")
         return False
-    text = reason if isinstance(reason, str) else f"{type(reason).__name__}: {reason}"
+    # 응답 본문은 실행 로그에만 남기고, 화면이 읽는 공개 JSON에는 어느 요청이 어떤 상태로
+    # 실패했는지만 적는다(남의 서버 오류 페이지 내용을 자료 파일에 싣지 않는다).
+    if isinstance(reason, FetchError):
+        text = f"FetchError: {reason.label}: " + (f"HTTP {reason.status}" if reason.status else "요청 오류")
+    else:
+        text = reason if isinstance(reason, str) else f"{type(reason).__name__}: {reason}"
     text = text[:300]
     key = stale_key(reason)
     if prev.get("stale") and prev.get("stale_key") == key and prev.get("stale_since"):

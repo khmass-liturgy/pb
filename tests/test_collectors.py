@@ -117,6 +117,15 @@ class MarkStaleTests(unittest.TestCase):
             self.assertFalse(cc.mark_stale(p, e2))
             self.assertTrue(cc.mark_stale(p, cc.FetchError("WAHIS 이벤트 page 1", 503, "")))
 
+    def test_response_body_stays_out_of_public_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "latest.json"
+            p.write_text("{}", encoding="utf-8")
+            cc.mark_stale(p, cc.FetchError("WAHIS 이벤트 page 1", 400, "internal host db-7 stack trace"))
+            saved = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual(saved["stale_reason"], "FetchError: WAHIS 이벤트 page 1: HTTP 400")
+            self.assertNotIn("db-7", p.read_text(encoding="utf-8"))
+
     def test_no_previous_file(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertFalse(cc.mark_stale(Path(d) / "none.json", "x"))
