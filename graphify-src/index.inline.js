@@ -5826,7 +5826,8 @@ async function fetchHpaiNews(){
 }
 
 function currentHpaiNews(){
-  return (hpaiNewsState.data && hpaiNewsState.data.items) || [];
+  // 자동 등록된 옛 기사 재게재(서울Pn 등)는 서버가 다음 실행 때 지우지만, 그 전에도 보이지 않게 거른다
+  return ((hpaiNewsState.data && hpaiNewsState.data.items) || []).filter(x => !(x && x.auto && isRepostNews(x.title)));
 }
 
 function currentHpaiAuto(){
@@ -5840,7 +5841,7 @@ async function publishHpaiNews(items, opts){
   let remote = null;
   try { if(firebaseReady) remote = await fetchPublicContentJson("hpai_news"); } catch(e){}
   const known = new Set(currentHpaiNews().map(x => x.id)), have = new Set(items.map(x => x.id));
-  const added = (remote && Array.isArray(remote.items)) ? remote.items.filter(r => r && r.auto && !known.has(r.id) && !have.has(r.id)) : [];
+  const added = (remote && Array.isArray(remote.items)) ? remote.items.filter(r => r && r.auto && !known.has(r.id) && !have.has(r.id) && !isRepostNews(r.title)) : [];
   const auto = Object.assign({}, (remote && remote.auto) || currentHpaiAuto(), opts.auto || {});
   const body = {
     updated: new Date().toISOString().slice(0,16).replace("T"," ") + " UTC",
@@ -5896,6 +5897,13 @@ async function fetchRssFallback(rssUrl){
 }
 // 여러 검색 RSS를 합쳐 최근 days일 이내 기사를 최신순·중복 제거로 돌려준다.
 // AI 관련 소식 관리 폼과 양계질병 탭의 "최신 연구되는 질병"이 함께 쓴다.
+// 옛 보도자료를 날짜 없이 새 글로 다시 올리는 곳(2026-12-19: 서울Pn이 2020·2023·2025년 발생 보도자료를 다시 올려
+// 지난 발생이 오늘 소식처럼 보였음) — 서버 수집 스크립트(fetch_industry_news.is_repost)와 같은 목록.
+const NEWS_REPOST_RE = /서울\s*Pn|go\.seoul\.co\.kr/i;
+function isRepostNews(title, source, link){
+  return NEWS_REPOST_RE.test(source || "") || NEWS_REPOST_RE.test(link || "") || /\s-\s*서울\s*Pn\s*$/i.test(title || "");
+}
+
 async function fetchPortalNews(q, days){
     // 한 곳만 보면 같은 기사들만 나오므로, 성격이 다른 검색 RSS 여러 개를
     // 동시에 돌려 합친다: ① 구글뉴스(전체 언론) ② 빙뉴스(구글에 안 잡히는
@@ -5938,7 +5946,7 @@ async function fetchPortalNews(q, days){
     const merged = [];
     // 오래된 기사가 섞이지 않도록 최근 days일(기본 7일) 이내(날짜를 못 읽은 것도 제외)만 남긴다.
     const cutoff = Date.now() - (days || 7) * 24 * 3600 * 1000;
-    all.filter(r => r.ts >= cutoff).sort((a,b) => b.ts - a.ts).forEach(r => {
+    all.filter(r => r.ts >= cutoff && !isRepostNews(r.title, r.source, r.link)).sort((a,b) => b.ts - a.ts).forEach(r => {
       const key = r.title.toLowerCase().replace(/[^0-9a-z가-힣]/g, "").slice(0, 22);
       if(!key || seen.has(key)) return;
       seen.add(key);
@@ -9399,9 +9407,12 @@ function renderHpaiKrCard(){
   const farms = hkFarms(), wild = hkWild(), all = HPAI_KR_FARMS;
   const tot = farms.reduce((a, f) => a + f.cnt, 0);
   const bySido = hkCount(farms, "sido"), wSido = hkCount(wild, "sido");
-  const sidos = Object.keys(bySido).sort((a, b) => bySido[b] - bySido[a]);
-  const maxS = Math.max(1, ...Object.values(bySido));
-  const bars = sidos.map(k => `<div class="hk-bar" data-sido="${k}" style="display:flex;align-items:center;gap:6px;margin:3px 0;cursor:pointer"><div style="width:30px;font-size:11.5px;font-weight:700;color:#444">${k}</div><div style="flex:1;background:#f3f3f3;border-radius:4px;height:14px"><div style="width:${(bySido[k] / maxS * 100).toFixed(0)}%;background:#C62828;height:14px;border-radius:4px"></div></div><div style="width:24px;text-align:right;font-size:11.5px;font-weight:800;color:#C62828">${bySido[k]}</div></div>`).join("");
+  // 시·도별 막대: 가금농장(빨강)과 야생조류(파랑)를 한 줄에 두 막대로(2026-12-19 소유자 요청 — 야생조류도 함께)
+  const sidos = [...new Set([...Object.keys(bySido), ...Object.keys(wSido)])]
+    .sort((a, b) => ((bySido[b] || 0) + (wSido[b] || 0)) - ((bySido[a] || 0) + (wSido[a] || 0)) || (bySido[b] || 0) - (bySido[a] || 0));
+  const maxS = Math.max(1, ...Object.values(bySido), ...Object.values(wSido));
+  const hkBar = (n, c) => `<div style="display:flex;align-items:center;gap:5px"><div style="flex:1;background:#f3f3f3;border-radius:3px;height:8px"><div style="width:${(n / maxS * 100).toFixed(0)}%;background:${c};height:8px;border-radius:3px"></div></div><div style="width:20px;text-align:right;font-size:10.5px;font-weight:800;color:${n ? c : "#bbb"}">${n}</div></div>`;
+  const bars = sidos.map(k => `<div class="hk-bar" data-sido="${k}" style="display:flex;align-items:center;gap:6px;margin:4px 0;cursor:pointer"><div style="width:30px;font-size:11.5px;font-weight:700;color:#444">${k}</div><div style="flex:1;display:flex;flex-direction:column;gap:2px">${hkBar(bySido[k] || 0, "#C62828")}${hkBar(wSido[k] || 0, "#1976D2")}</div></div>`).join("");
   const mon = {}; all.forEach(f => { const m = hkMonth(f.conf); mon[m] = (mon[m] || 0) + 1; });
   const monOrder = [9, 10, 11, 12, 1, 2, 3], maxM = Math.max(...monOrder.map(m => mon[m] || 0));
   const monBars = `<div style="display:flex;align-items:flex-end;gap:5px;height:84px;margin-top:4px">${monOrder.map(m => `<div style="flex:1;text-align:center"><div style="font-size:10.5px;font-weight:800;color:#C62828">${mon[m] || 0}</div><div style="height:${Math.max(2, (mon[m] || 0) / maxM * 56)}px;background:${(mon[m] || 0) === maxM ? "#B71C1C" : "#EF9A9A"};border-radius:4px 4px 0 0"></div><div style="font-size:10px;color:#888;margin-top:2px">${m}월</div></div>`).join("")}</div>`;
@@ -9423,7 +9434,8 @@ function renderHpaiKrCard(){
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">
       <div style="flex:1 1 320px;min-width:0">${renderHpaiKrMap()}${legend}</div>
       <div style="flex:1 1 240px;min-width:0">
-        <div style="font-size:12px;font-weight:800;color:#333;margin-bottom:2px">시·도별 가금농장 발생 <span style="font-weight:400;color:#aaa">(눌러서 상세)</span></div>${bars || `<div style="font-size:11.5px;color:#aaa">해당 기간 발생 없음</div>`}
+        <div style="font-size:12px;font-weight:800;color:#333;margin-bottom:2px">시·도별 발생·검출 <span style="font-weight:400;color:#aaa">(눌러서 상세)</span></div>
+        <div style="display:flex;gap:10px;font-size:10.5px;color:#666;margin-bottom:2px"><span><b style="color:#C62828">■</b> 가금농장 ${farms.length}건</span><span><b style="color:#1976D2">■</b> 야생조류 ${wild.length}건</span></div>${bars || `<div style="font-size:11.5px;color:#aaa">해당 기간 발생·검출 없음</div>`}
         <div style="font-size:12px;font-weight:800;color:#333;margin:12px 0 0">월별 발생(확진일 기준, 전체 ${all.length}건)</div>${monBars}
       </div>
     </div>

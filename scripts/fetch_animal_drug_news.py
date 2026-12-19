@@ -27,7 +27,7 @@ import requests
 
 # 같은 폴더의 양계 업계 소식 수집기에서 원문 주소 풀기·본문 추출·발췌 요약을 그대로 가져다 쓴다
 # (워크플로우가 `python scripts/fetch_animal_drug_news.py` 로 돌리므로 scripts/ 가 sys.path 에 들어 있다).
-from fetch_industry_news import HEADERS, KST, article_text, decode_google_url, lead_summary, split_source, key_of
+from fetch_industry_news import HEADERS, KST, article_text, decode_google_url, is_repost, lead_summary, split_source, key_of
 from translation_glossary import apply_glossary
 
 OUT_PATH = Path("animal_drug_news/latest.json")
@@ -130,7 +130,7 @@ def search(region: str, q: str, lang: tuple[str, str]) -> list[dict]:
         if (datetime.now(KST) - ts) > timedelta(days=LOOKBACK_DAYS):
             continue
         sc = score(title, src)
-        if title and sc >= 3:
+        if title and sc >= 3 and not is_repost(src, raw):      # 옛 보도자료 재게재(서울Pn 등) 제외
             out.append({"title": title, "source": src, "link": it.findtext("link") or "", "ts": ts.strftime("%Y-%m-%d %H:%M"),
                         "region": region, "lang": lang[0], "score": sc})
     return out

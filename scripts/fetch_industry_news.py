@@ -98,6 +98,56 @@ SEARCH_GAP = 0.7        # 검색 사이 간격(초)
 SECOND_PASS_WAIT = 60   # 첫 바퀴에서 실패한 검색을 다시 돌기 전 쉬는 시간(초)
 
 
+# ── 옛 기사 걸러내기 ─────────────────────────────────────────────────────────────
+# 2026-12-19: 「서울Pn」이 2020·2023·2025년 농식품부 보도자료(고창 육용오리·상주 육계·정읍 토종닭·남원 육용종계·춘천 H7N7)를
+# 날짜 없이 새 글로 다시 올려 구글 뉴스에 최근 기사로 잡혔고, 지난 발생이 이번 시즌 발생·소식으로 화면에 나왔다.
+# ① 그런 곳은 출처 이름으로 막고 ② 기사 쪽 작성일(메타데이터)이 검색 게재일보다 한참 이르면 옛 기사로 본다.
+REPOST_SOURCES = re.compile(r"서울\s*Pn|go\.seoul\.co\.kr", re.I)
+STALE_ARTICLE_DAYS = 10
+
+
+def is_repost(source: str = "", title: str = "") -> bool:
+    """옛 보도자료를 새 날짜로 다시 올리는 출처인지(제목 끝 「- 출처」도 본다)."""
+    if source and REPOST_SOURCES.search(source):
+        return True
+    m = re.search(r"\s-\s([^-]+)$", title or "")
+    return bool(m and REPOST_SOURCES.search(m.group(1)))
+
+
+def article_fetch(url: str) -> tuple[str, datetime | None]:
+    """본문과 기사 자체의 작성일(없으면 None)."""
+    import trafilatura
+    r = requests.get(url, headers=HEADERS, timeout=20)
+    r.raise_for_status()
+    if not r.encoding or r.encoding.lower() == "iso-8859-1":
+        r.encoding = r.apparent_encoding
+    text = (trafilatura.extract(r.text, include_comments=False, include_tables=False) or "").strip()
+    when = None
+    try:                              # 기사 머리 정보(게재 시각 meta 등)에 적힌 날짜만 — 본문·꼬리말 날짜까지 뒤지면 잘못 짚는다
+        from htmldate import find_date
+        d = find_date(r.text, url=url, extensive_search=False, original_date=True)
+        if d:
+            when = datetime.strptime(d[:10], "%Y-%m-%d").replace(tzinfo=KST)
+    except Exception:
+        when = None
+    if when is None:                  # 주소에 날짜가 든 언론사(…/2023/02/27/…, …20230301…)
+        m = re.search(r"(?<!\d)(20\d{2})[/-]?(0[1-9]|1[0-2])[/-]?(0[1-9]|[12]\d|3[01])", url)
+        if m:
+            try:
+                when = datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), tzinfo=KST)
+            except ValueError:
+                when = None
+    return text, when
+
+
+def stale_article(when: datetime | None, pub: datetime | None) -> bool:
+    """기사 작성일이 검색 게재일(또는 지금)보다 STALE_ARTICLE_DAYS일 넘게 이르면 옛 기사."""
+    if not when:
+        return False
+    ref = pub or datetime.now(KST)
+    return when < ref - timedelta(days=STALE_ARTICLE_DAYS)
+
+
 def search(q: str, session=None) -> list[dict]:
     url = "https://news.google.com/rss/search?q=" + quote(q + " when:2d") + "&hl=ko&gl=KR&ceid=KR:ko"
     r = request(session, "GET", url, label=f"구글 뉴스 검색({q})", headers=HEADERS,
@@ -111,7 +161,7 @@ def search(q: str, session=None) -> list[dict]:
             ts = parsedate_to_datetime(it.findtext("pubDate")).astimezone(KST)
         except Exception:
             continue
-        if title and relevant(title):
+        if title and relevant(title) and not is_repost(src, raw):
             items.append({"title": title, "source": src, "link": it.findtext("link") or "", "ts": ts.strftime("%Y-%m-%d %H:%M")})
     return items
 
@@ -152,12 +202,7 @@ def decode_google_url(link: str) -> str | None:
 
 
 def article_text(url: str) -> str:
-    import trafilatura
-    r = requests.get(url, headers=HEADERS, timeout=20)
-    r.raise_for_status()
-    if not r.encoding or r.encoding.lower() == "iso-8859-1":
-        r.encoding = r.apparent_encoding
-    return (trafilatura.extract(r.text, include_comments=False, include_tables=False) or "").strip()
+    return article_fetch(url)[0]
 
 
 def lead_summary(text: str, limit: int = 170, title: str = "") -> str:
@@ -198,7 +243,15 @@ def enrich(item: dict, api_key: str | None) -> dict:
         url = item.get("url") or decode_google_url(item.get("link", ""))
         if url:
             out["url"] = url
-        text = article_text(url) if url else ""
+        text, when = article_fetch(url) if url else ("", None)
+        try:
+            pub = datetime.strptime(item.get("ts", "")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+        except ValueError:
+            pub = None
+        if stale_article(when, pub):
+            print(f"  옛 기사(작성 {when:%Y-%m-%d}) 제외: {item.get('title', '')[:40]}")
+            out["old"] = when.strftime("%Y-%m-%d")
+            return out
         if len(text) >= 150:
             s = ai_summary(item["title"], text, api_key) if api_key else None
             if s:
@@ -429,8 +482,9 @@ def main() -> int:
         return 1
 
     cutoff = (datetime.now(KST) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d %H:%M")
-    merged = {key_of(i["title"]): i for i in (prev.get("items") or []) if i.get("ts", "") >= cutoff and relevant(i.get("title", ""))}   # 필터를 다듬은 뒤에도 옛 기사에 다시 적용
-    merged.update(found)
+    merged = {key_of(i["title"]): i for i in (prev.get("items") or []) if i.get("ts", "") >= cutoff and relevant(i.get("title", "")) and not is_repost(i.get("source", ""))}   # 필터를 다듬은 뒤에도 옛 기사에 다시 적용
+    old_keys = list(prev.get("old_keys") or [])            # 기사 작성일로 옛 기사로 판정된 것 — 다시 읽지 않는다
+    merged.update({k: v for k, v in found.items() if k not in old_keys})
     items = sorted(merged.values(), key=lambda i: i["ts"], reverse=True)[:MAX_ITEMS]
     # 원문 주소·요약이 아직 없는 기사(새 기사 + 이전 실행에서 못 채운 기사)를 최신순으로 채운다
     todo = [i for i in items if "summary" not in i or not i.get("url")][:MAX_NEW_SUMMARIES]
@@ -440,12 +494,15 @@ def main() -> int:
         with ThreadPoolExecutor(max_workers=4) as ex:
             for it, res in zip(todo, ex.map(lambda x: enrich(x, api_key), todo)):
                 it.update(res)
+        old_keys += [key_of(i["title"]) for i in todo if i.get("old")]
+        items = [i for i in items if not i.get("old")]
         done = sum(1 for i in todo if i.get("summary"))
         print(f"  요약 {done}건 · 원문주소 {sum(1 for i in todo if i.get('url'))}건")
     picks = curate(items, os.environ.get("ANTHROPIC_API_KEY", "").strip() or None)
     print(f"핵심 소식 {len(picks)}건 / 전체 {len(items)}건")
     out = {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"), "groups": [g for g, _ in GROUPS],
-           "keywords": sorted({q for _, qs in GROUPS for q in qs}), "pick_cats": PICK_CATS, "picks": picks, "items": items}
+           "keywords": sorted({q for _, qs in GROUPS for q in qs}), "pick_cats": PICK_CATS, "picks": picks, "items": items,
+           "old_keys": old_keys[-300:]}
 
     def core(d):
         return {k: v for k, v in d.items() if k != "updated"}
@@ -461,7 +518,7 @@ def main() -> int:
 def curate_only() -> int:
     """검색 없이, 지금 저장된 기사에서 핵심 소식만 다시 고른다(`--curate-only`)."""
     data = json.loads(OUT_PATH.read_text(encoding="utf-8"))
-    items = data.get("items") or []
+    items = data["items"] = [i for i in (data.get("items") or []) if not is_repost(i.get("source", ""), i.get("title", ""))]
     data["pick_cats"] = PICK_CATS
     data["picks"] = curate(items, os.environ.get("ANTHROPIC_API_KEY", "").strip() or None)
     OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

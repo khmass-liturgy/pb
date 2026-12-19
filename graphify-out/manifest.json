@@ -1,1231 +1,1249 @@
 {
   ".github/workflows/accumulate-price-history.yml": {
-    "mtime": 1796707371.243759,
-    "seen": 1796707514.7166493,
+    "mtime": 1797717231.2468827,
+    "seen": 1797717760.7918878,
     "ast_hash": "9c79080a64317abef63ea2b877922110",
     "semantic_hash": ""
   },
   ".github/workflows/backfill-feed-production.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.6652615,
-    "ast_hash": "842476481f15661d30beab08198425f8",
+    "mtime": 1797717406.3289454,
+    "seen": 1797717760.7918918,
+    "ast_hash": "dcb9fab491e1d12e3c43d0722dc1c531",
     "semantic_hash": ""
   },
   ".github/workflows/backfill-price-history.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.6652646,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7918932,
     "ast_hash": "33e6693d45a9265baa1d3d423a7fbd74",
     "semantic_hash": ""
   },
   ".github/workflows/deploy-pages.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.665267,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7918947,
     "ast_hash": "c28868cf51a97e7aaec18bd0b66b35ae",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-animal-drug-news.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.665269,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7918959,
     "ast_hash": "b5eea2b14956395633a31a70444c5b9e",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-briefing-news.yml": {
-    "mtime": 1796707371.243368,
-    "seen": 1796707514.716662,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7918968,
     "ast_hash": "a2eac38f892e10fb30ed4d50e0286ce2",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-broiler-breeder.yml": {
-    "mtime": 1796707371.2439442,
-    "seen": 1796707514.7166638,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791898,
     "ast_hash": "4830c3f0517a1a8b949653a65f279827",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-broiler-price-today.yml": {
-    "mtime": 1796707371.2441227,
-    "seen": 1796707514.7166648,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7918992,
     "ast_hash": "44a7f6e50ad7eb6ac39228adf88ed272",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-egg-report.yml": {
-    "mtime": 1796707371.2442734,
-    "seen": 1796707514.7166665,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919002,
     "ast_hash": "8125613fe7990702cb9223a788e037ac",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-feed-production.yml": {
-    "mtime": 1796707371.2444246,
-    "seen": 1796707514.7166681,
-    "ast_hash": "b5b7f23697033da54b63cf0d97bd7bb5",
+    "mtime": 1797717406.333115,
+    "seen": 1797717760.7919009,
+    "ast_hash": "e2d8f04683f647ffc01b369b3c078125",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-grain-price.yml": {
-    "mtime": 1796707371.2446003,
-    "seen": 1796707514.7166693,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791902,
     "ast_hash": "c3a61c3009f3d91413b934cf39bd3533",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-grain-quality.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.6652827,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919028,
     "ast_hash": "802a1db99629aa66bd7295a7d85e86b6",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-h5n1-human.yml": {
-    "mtime": 1796707371.244769,
-    "seen": 1796707514.7166724,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919035,
     "ast_hash": "26a6161c4055d42a807a101f7228910e",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-hpai-kr.yml": {
-    "mtime": 1796707371.2449245,
-    "seen": 1796707514.7166739,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919044,
     "ast_hash": "9da04517624b20f67915b119a567c8b4",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-hpai-risk.yml": {
-    "mtime": 1796707371.2451153,
-    "seen": 1796707514.7166746,
-    "ast_hash": "f2a15316057643a9484d6e683a0986af",
+    "mtime": 1797717406.3332598,
+    "seen": 1797717760.7919056,
+    "ast_hash": "fc7941d0076f7a1baa46a935da72a1be",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-import-stats.yml": {
-    "mtime": 1796707371.2453136,
-    "seen": 1796707514.7166755,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919064,
     "ast_hash": "f4be0d1f51ccc1809c288704a0cb527e",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-industry-news.yml": {
-    "mtime": 1796707371.2455127,
-    "seen": 1796707514.716677,
-    "ast_hash": "e8ccfbe352c717a7879ce5f28fd13277",
+    "mtime": 1797717406.3332598,
+    "seen": 1797717760.7919073,
+    "ast_hash": "e2181f78015d37e4c8d2da0356330e35",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-jungchu-price.yml": {
-    "mtime": 1796707371.24572,
-    "seen": 1796707514.7166777,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919085,
     "ast_hash": "cd63f898fca2acf83031c779dd352e42",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-layer-stats.yml": {
-    "mtime": 1796707371.245925,
-    "seen": 1796707514.716679,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919097,
     "ast_hash": "552fed98e2ab1189e57bd1c72a8450f4",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-market.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.6652973,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791911,
     "ast_hash": "114569a925ae291da9ba2f989d152392",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-news.yml": {
-    "mtime": 1796707404.3594728,
-    "seen": 1796707514.716682,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919116,
     "ast_hash": "e28460ce2e9b2f3dfd22cd360b424d42",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-notices.yml": {
-    "mtime": 1796707404.359659,
-    "seen": 1796707514.7166831,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919126,
     "ast_hash": "2ac0f942dba6d6b0a9179ea3d9547ea0",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-poultry-disease-brief.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.6653025,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919133,
     "ast_hash": "478f95e2f650389761754c99669d096c",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-poultry-diseases.yml": {
-    "mtime": 1796707371.246601,
-    "seen": 1796707514.7166855,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791914,
     "ast_hash": "77523595f207bddc06c5332908b0163d",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-poultry-price.yml": {
-    "mtime": 1796707404.359835,
-    "seen": 1796707514.7166862,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791915,
     "ast_hash": "252ca44e2cc48e206e72dd737d785d1f",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-prices.yml": {
-    "mtime": 1796707404.3600066,
-    "seen": 1796707514.7166874,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791916,
     "ast_hash": "88cfc22f78322ba452aa3bd7a93e747d",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-research-papers.yml": {
-    "mtime": 1796707371.2470891,
-    "seen": 1796707514.7166884,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919166,
     "ast_hash": "8ef80dea4d378e458009e3336f47a2d0",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-taxfree-fuel.yml": {
-    "mtime": 1796707371.2472181,
-    "seen": 1796707514.7166893,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919173,
     "ast_hash": "5fa18bca5d0dc8e6a50468d5cc8b3a5e",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-usda-crop-progress.yml": {
-    "mtime": 1796707371.2473855,
-    "seen": 1796707514.7166905,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791918,
     "ast_hash": "d5e524b7214dcff27630fe65b519922d",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-weather-news.yml": {
-    "mtime": 1796707371.2476974,
-    "seen": 1796707514.7166927,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.79192,
     "ast_hash": "e4429b4a65476aefa7e6aa7be72f9b29",
     "semantic_hash": ""
   },
   ".github/workflows/post-hpai-news-daily.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.665317,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919207,
     "ast_hash": "4ca3087c8f90b70ece0179095acbf4c4",
     "semantic_hash": ""
   },
   ".github/workflows/send-sms-subscriptions.yml": {
-    "mtime": 1796707371.2478518,
-    "seen": 1796707514.7166944,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.7919214,
     "ast_hash": "9a656035d0e43fa7d3779811ff25ab5f",
     "semantic_hash": ""
   },
   ".github/workflows/sync-storage.yml": {
-    "mtime": 1795068766.884238,
-    "seen": 1795068852.6653202,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791922,
     "ast_hash": "ed7224f8c419e34103038313187fa526",
     "semantic_hash": ""
   },
   ".github/workflows/telegram-notify.yml": {
-    "mtime": 1794656330.0795913,
-    "seen": 1795068852.665322,
-    "ast_hash": "fcc5a8db2a6c59c71f0d9d3b3e02170a",
+    "mtime": 1797717406.3332598,
+    "seen": 1797717760.791923,
+    "ast_hash": "b5ef4ad920b48e06509c132e053af8ac",
     "semantic_hash": ""
   },
   "animal_drug_news/latest.json": {
-    "mtime": 1796989764.9256632,
-    "seen": 1797037165.6948793,
-    "ast_hash": "65c0317c1337ce0c012b949843437a49",
+    "mtime": 1797717622.4010594,
+    "seen": 1797717760.791924,
+    "ast_hash": "e796d41f8ea8f96f1c0f8f7e109fe16e",
     "semantic_hash": ""
   },
   "broiler_breeder/data.json": {
-    "mtime": 1796433821.4440293,
-    "seen": 1796707514.7166991,
+    "mtime": 1797717231.2777927,
+    "seen": 1797717760.791925,
     "ast_hash": "2f578f56a7cb8e5296bed92a3453c330",
     "semantic_hash": ""
   },
   "broiler_breeder/latest.json": {
-    "mtime": 1796433821.4440293,
-    "seen": 1796707514.7167,
+    "mtime": 1797717231.2807403,
+    "seen": 1797717760.7919257,
     "ast_hash": "a97692099093a8a7706ef6f9eb5a2135",
     "semantic_hash": ""
   },
   "broiler_price_today/latest.json": {
-    "mtime": 1797037122.1503694,
-    "seen": 1797037165.6948833,
-    "ast_hash": "2aea6474d05efa250ee1fbf5fc1caa8c",
+    "mtime": 1797717406.3345997,
+    "seen": 1797717760.7919266,
+    "ast_hash": "23ffa66c1d96ccb20754c23b1ee32d13",
     "semantic_hash": ""
   },
   "chicken_price/latest.json": {
-    "mtime": 1794656330.0998118,
-    "seen": 1795068852.6653311,
+    "mtime": 1797717231.2807403,
+    "seen": 1797717760.7919273,
     "ast_hash": "024692c13232963c34218ebe4c359922",
     "semantic_hash": ""
   },
   "egg_report/latest.json": {
-    "mtime": 1797037122.1503694,
-    "seen": 1797037165.6948872,
-    "ast_hash": "e56cf87787748ab668446bbd89ee144b",
+    "mtime": 1797717406.3345997,
+    "seen": 1797717760.7919292,
+    "ast_hash": "6f882c48746a6e530ea57fd7a6581d51",
     "semantic_hash": ""
   },
   "farm_density/sigun.json": {
-    "mtime": 1794656330.100391,
-    "seen": 1795068852.6653364,
+    "mtime": 1797717231.2813616,
+    "seen": 1797717760.7919304,
     "ast_hash": "ef6cc2f4023e3fdd145e918dbbb8aef4",
     "semantic_hash": ""
   },
   "farm_finder/latest.json": {
-    "mtime": 1794656330.100391,
-    "seen": 1795068852.6653378,
+    "mtime": 1797717231.2813616,
+    "seen": 1797717760.7919312,
     "ast_hash": "b83d3e284867489c6d2925dc35f8625a",
     "semantic_hash": ""
   },
   "feed_production/history.json": {
-    "mtime": 1794656330.121519,
-    "seen": 1795068852.6653392,
+    "mtime": 1797717231.2813616,
+    "seen": 1797717760.7919319,
     "ast_hash": "e01a0d608fe664f002ad0103fccdaac7",
     "semantic_hash": ""
   },
   "feed_production/latest.json": {
-    "mtime": 1795078781.9004672,
-    "seen": 1795078894.8970058,
-    "ast_hash": "3f808a65687b0f8aceb0b94b09925c92",
+    "mtime": 1797717406.3345997,
+    "seen": 1797717760.7919328,
+    "ast_hash": "3278cafe8305bc9695bb82d688d9e66f",
     "semantic_hash": ""
   },
   "firebase.json": {
-    "mtime": 1794656330.1227572,
-    "seen": 1795068852.6653419,
+    "mtime": 1797717231.2841213,
+    "seen": 1797717760.7919335,
     "ast_hash": "844f1f69a7787b3db825af9b099f0ea5",
     "semantic_hash": ""
   },
   "functions/commons.js": {
-    "mtime": 1794656330.1227572,
-    "seen": 1795068852.6653435,
+    "mtime": 1797717231.2841213,
+    "seen": 1797717760.7919345,
     "ast_hash": "83d4487cc5c83a2b038db0c403d43472",
     "semantic_hash": ""
   },
   "functions/index.js": {
-    "mtime": 1796707347.1187449,
-    "seen": 1796707514.7167144,
+    "mtime": 1797717231.284281,
+    "seen": 1797717760.7919364,
     "ast_hash": "07c79af6aa5c448bed354547061a9b49",
     "semantic_hash": ""
   },
   "functions/package.json": {
-    "mtime": 1794656330.122873,
-    "seen": 1795068852.6653464,
+    "mtime": 1797717231.284281,
+    "seen": 1797717760.7919376,
     "ast_hash": "fa26cd4b20fc0c605a21244ac1fcfa95",
     "semantic_hash": ""
   },
   "grain_price/latest.json": {
-    "mtime": 1797037122.1503694,
-    "seen": 1797037165.6948981,
-    "ast_hash": "245ca808fd1c74fcdbad32a0e39f7ac4",
+    "mtime": 1797717406.3345997,
+    "seen": 1797717760.7919385,
+    "ast_hash": "5a982c99ad1a97c56515e236b5311cec",
     "semantic_hash": ""
   },
   "grain_quality/baseline.json": {
-    "mtime": 1794656330.122873,
-    "seen": 1795068852.66535,
+    "mtime": 1797717231.284281,
+    "seen": 1797717760.7919395,
     "ast_hash": "f1a2efdd81b7c87b4f2e8b97097cf287",
     "semantic_hash": ""
   },
   "grain_quality/latest.json": {
-    "mtime": 1796989764.9256632,
-    "seen": 1797037165.6949,
-    "ast_hash": "93b6a401aec40979b665e4b037a67268",
+    "mtime": 1797717406.3365884,
+    "seen": 1797717760.7919405,
+    "ast_hash": "3d31cf6d57ea8d8129aa9f1b64a22bcd",
     "semantic_hash": ""
   },
   "graphify-src/index.inline.js": {
-    "mtime": 1797037158.5423708,
-    "seen": 1797037165.694901,
-    "ast_hash": "5d32b7719f0bcdcfd02c72bc90715ff3",
+    "mtime": 1797717753.2809577,
+    "seen": 1797717760.7919412,
+    "ast_hash": "10fa6fc54311689deee289e032d1e11f",
     "semantic_hash": ""
   },
   "h5n1_human/latest.json": {
-    "mtime": 1796433821.4480295,
-    "seen": 1796707514.7167199,
-    "ast_hash": "20a88e5407a0d59825b9a154fd0cafc4",
+    "mtime": 1797717406.3365884,
+    "seen": 1797717760.791942,
+    "ast_hash": "7d9ddb3c4e4bb34933d1f1aa4e3df089",
     "semantic_hash": ""
   },
   "hpai_kr/latest.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.6949031,
-    "ast_hash": "4fd47518bd2dbcb8c8ee743830cc7d4d",
+    "mtime": 1797717590.0075486,
+    "seen": 1797717760.7919428,
+    "ast_hash": "b75513599942aa13868fddc73d4e0114",
     "semantic_hash": ""
   },
   "hpai_news/news.json": {
-    "mtime": 1794656330.141519,
-    "seen": 1795068852.665357,
+    "mtime": 1797717231.3129392,
+    "seen": 1797717760.7919443,
     "ast_hash": "c9428377b02d8466dfd31f0ce9fb4fcd",
     "semantic_hash": ""
   },
   "hpai_risk/latest.json": {
-    "mtime": 1796433821.4480295,
-    "seen": 1796707514.7167225,
-    "ast_hash": "f5e357e9951c1323467756eb811a5724",
+    "mtime": 1797717406.3365884,
+    "seen": 1797717760.7919447,
+    "ast_hash": "328a6c29932f36f5c83f7b25c65bbcb1",
     "semantic_hash": ""
   },
   "import_status/latest.json": {
-    "mtime": 1794656330.141519,
-    "seen": 1795068852.66536,
+    "mtime": 1797717231.3129392,
+    "seen": 1797717760.7919457,
     "ast_hash": "d72a226ea6b5a18eb2a66a34c016f1b3",
     "semantic_hash": ""
   },
   "import_status/stats.json": {
-    "mtime": 1794656330.145351,
-    "seen": 1795068852.6653612,
+    "mtime": 1797717231.3180132,
+    "seen": 1797717760.7919466,
     "ast_hash": "a91fdb399ce933764ad6c9ecbcbc5eb8",
     "semantic_hash": ""
   },
   "industry_news/latest.json": {
-    "mtime": 1796989764.9256632,
-    "seen": 1797037165.6949077,
-    "ast_hash": "15310ff4abeebc84e6ff8c304b28eaa1",
+    "mtime": 1797717549.7409506,
+    "seen": 1797717760.7919478,
+    "ast_hash": "a31bbedde090e30d85851a6103da46b3",
     "semantic_hash": ""
   },
   "jungchu_price/latest.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.6949084,
-    "ast_hash": "d37b02756d91c7db62be43c9adb623b5",
+    "mtime": 1797717406.3369453,
+    "seen": 1797717760.7919486,
+    "ast_hash": "e816ca934ba61cc1571e69ada2f69206",
     "semantic_hash": ""
   },
   "layer_stats/latest.json": {
-    "mtime": 1794656330.152057,
-    "seen": 1795068852.6653652,
+    "mtime": 1797717231.340939,
+    "seen": 1797717760.7919493,
     "ast_hash": "1277d09759a9ecba6707e1451f4b1558",
     "semantic_hash": ""
   },
   "market/quotes.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.6949105,
-    "ast_hash": "d8de5b89c4be02d6728380575da8b1be",
+    "mtime": 1797717406.3369453,
+    "seen": 1797717760.79195,
+    "ast_hash": "68d90ebb1e844066ac3d06282e8ba28d",
     "semantic_hash": ""
   },
   "monthly_pick/picks.json": {
-    "mtime": 1794656330.152057,
-    "seen": 1795068852.6653676,
+    "mtime": 1797717231.340939,
+    "seen": 1797717760.791951,
     "ast_hash": "919880cb3cb39f7b62d7e102fd4113ca",
     "semantic_hash": ""
   },
   "news/briefing.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.6949124,
-    "ast_hash": "a100bceda5cc4db44a2e8078ca215c47",
+    "mtime": 1797717406.3399096,
+    "seen": 1797717760.7919517,
+    "ast_hash": "f22047e341b47cac82260dd0639256e5",
     "semantic_hash": ""
   },
   "news/news.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.6949139,
-    "ast_hash": "8508e2de0b620ecf8bdc7f9dff029176",
+    "mtime": 1797717406.340053,
+    "seen": 1797717760.7919521,
+    "ast_hash": "877cabfbc0bdc37653128da2dd60381b",
     "semantic_hash": ""
   },
   "notices/notices.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.6949146,
-    "ast_hash": "5c4b3c7740c928c1d9b652aa049798da",
+    "mtime": 1797717406.340053,
+    "seen": 1797717760.7919528,
+    "ast_hash": "364c3eb894bda43f8c9532146e4603cd",
     "semantic_hash": ""
   },
   "poultry_disease/diseases.json": {
-    "mtime": 1796707024.0747333,
-    "seen": 1796707514.7167327,
-    "ast_hash": "0b5ee75e824887edddd4aa8a4a61c175",
+    "mtime": 1797717406.340053,
+    "seen": 1797717760.7919536,
+    "ast_hash": "5efb22944f091dccac644658c8c21a19",
     "semantic_hash": ""
   },
   "poultry_disease_brief/latest.json": {
-    "mtime": 1796707024.0747333,
-    "seen": 1796707514.7167351,
-    "ast_hash": "c4c559fef4154b63652accd16c43ac59",
+    "mtime": 1797717406.340053,
+    "seen": 1797717760.791956,
+    "ast_hash": "0dfc4cba8e8452020b2e4e1c760bf49b",
     "semantic_hash": ""
   },
   "poultry_price/latest.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.694919,
-    "ast_hash": "d266e1e111f4a1d83ba4c15a0ebc2d26",
+    "mtime": 1797717406.340053,
+    "seen": 1797717760.791957,
+    "ast_hash": "f536b03e80d86b0cfc3c302f5c1568d2",
     "semantic_hash": ""
   },
   "price_history/daily.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.6949198,
-    "ast_hash": "4847d7a0005590722581aafe19d82f9b",
+    "mtime": 1797717406.3409452,
+    "seen": 1797717760.7919579,
+    "ast_hash": "e52953da6b39693b31446f15f95edbdb",
     "semantic_hash": ""
   },
   "prices/prices.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.694921,
-    "ast_hash": "bf29920755e7dc208b03929cafc958cc",
+    "mtime": 1797717406.3409452,
+    "seen": 1797717760.7919588,
+    "ast_hash": "73a68ad53fe2b62addc026d08ad2ce36",
     "semantic_hash": ""
   },
   "research_papers/latest.json": {
-    "mtime": 1796707024.0787334,
-    "seen": 1796707514.7167397,
-    "ast_hash": "965ab51f2e1d83bc06452409cf8de655",
+    "mtime": 1797717406.3409452,
+    "seen": 1797717760.7919598,
+    "ast_hash": "23a8dc0ce16c0c9ebe7e2fd5831df204",
     "semantic_hash": ""
   },
   "scripts/accumulate_price_history.py": {
-    "mtime": 1794656330.1535192,
-    "seen": 1795068852.66538,
+    "mtime": 1797717231.344939,
+    "seen": 1797717760.7919607,
     "ast_hash": "2c9c8cdcd01fcc272ed86eeda8b9ace8",
     "semantic_hash": ""
   },
   "scripts/backfill_feed_production.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653812,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919617,
     "ast_hash": "71bd99ca4588928c21a284d891daef9c",
     "semantic_hash": ""
   },
   "scripts/backfill_price_history.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653824,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919626,
     "ast_hash": "a94b405df30bab0df8b3db969e5aec62",
     "semantic_hash": ""
   },
   "scripts/build_farmgame.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653833,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919633,
     "ast_hash": "5a478d77df0e9ca6d4aeb150aea80f64",
     "semantic_hash": ""
   },
   "scripts/fetch_animal_drug_news.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653845,
-    "ast_hash": "c4229e1b011fa969ae0d7392823028ab",
+    "mtime": 1797717622.3997893,
+    "seen": 1797717760.7919657,
+    "ast_hash": "917d48e4a391438aa78ffb9a396ffd00",
     "semantic_hash": ""
   },
   "scripts/fetch_briefing_news.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653855,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919667,
     "ast_hash": "794fc7d003e0e48397b882a860dcc49d",
     "semantic_hash": ""
   },
   "scripts/fetch_broiler_breeder.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653867,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919674,
     "ast_hash": "bf0409f3bde28e53d9c3c800b5ce31fb",
     "semantic_hash": ""
   },
   "scripts/fetch_broiler_price_today.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653879,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919686,
     "ast_hash": "de2328a4833e0e9d574756b6084d570c",
     "semantic_hash": ""
   },
   "scripts/fetch_egg_price.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653888,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919693,
     "ast_hash": "831760484e79115c022fbaeb09b4e312",
     "semantic_hash": ""
   },
   "scripts/fetch_egg_report.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653898,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.79197,
     "ast_hash": "cbd6de9bcdd1a9c42fee65feebb93b5c",
     "semantic_hash": ""
   },
   "scripts/fetch_farm_density.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653907,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919707,
     "ast_hash": "765a7d305bb4ccb0d3f435b70d9e0ec5",
     "semantic_hash": ""
   },
   "scripts/fetch_feed_production.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.665392,
-    "ast_hash": "fd057612315c3d986bfa528c6de90c21",
+    "mtime": 1797717406.3409452,
+    "seen": 1797717760.7919717,
+    "ast_hash": "ea771af94f4f3fbad63fc569d60dcf48",
     "semantic_hash": ""
   },
   "scripts/fetch_grain_price.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653929,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919726,
     "ast_hash": "c7e45fb74a8a1c4b9571e04e4903c5a5",
     "semantic_hash": ""
   },
   "scripts/fetch_grain_quality.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653938,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919736,
     "ast_hash": "4e6b136221e3fa84d2ca08d7646dbae5",
     "semantic_hash": ""
   },
   "scripts/fetch_h5n1_human.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.665395,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919743,
     "ast_hash": "b13a5fcf61f85d9b66795ca0c01ab3fe",
     "semantic_hash": ""
   },
   "scripts/fetch_hpai_kr.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653957,
-    "ast_hash": "8171188f9b2d8e4567c6c9147ab7d200",
+    "mtime": 1797717580.7443204,
+    "seen": 1797717760.7919755,
+    "ast_hash": "608ff412d55760667cfe431375e40082",
     "semantic_hash": ""
   },
   "scripts/fetch_hpai_risk.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653967,
-    "ast_hash": "87104b34a9bfdedeee8bd3c09b4ded9b",
+    "mtime": 1797717406.3441286,
+    "seen": 1797717760.7919762,
+    "ast_hash": "4000ccca30b034a9684a76fb6fee36bc",
     "semantic_hash": ""
   },
   "scripts/fetch_import_stats.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6653976,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.791977,
     "ast_hash": "09a7defd37d5fe5c493340738b037757",
     "semantic_hash": ""
   },
   "scripts/fetch_industry_news.py": {
-    "mtime": 1794866118.406252,
-    "seen": 1795068852.6653988,
-    "ast_hash": "b9165072a38a63fb630320b21a340dbb",
+    "mtime": 1797717658.370776,
+    "seen": 1797717760.7919776,
+    "ast_hash": "a3e60e2efc4a94f1f833d39e62718856",
     "semantic_hash": ""
   },
   "scripts/fetch_jungchu_price.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919786,
     "ast_hash": "c6f40dea6d56b0076df31895884945f8",
     "semantic_hash": ""
   },
   "scripts/fetch_layer_stats.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.665401,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919793,
     "ast_hash": "c7da8fcea621a90ca511a3c266eca38e",
     "semantic_hash": ""
   },
   "scripts/fetch_market.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654024,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.79198,
     "ast_hash": "85fbca4a1059c17740967074334bdf96",
     "semantic_hash": ""
   },
   "scripts/fetch_news.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654034,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919807,
     "ast_hash": "bbaec253863a32dbc661ebaaeb18239c",
     "semantic_hash": ""
   },
   "scripts/fetch_notices.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654043,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.791982,
     "ast_hash": "16d682fc09b2fc0a4ae8d03d55f86d53",
     "semantic_hash": ""
   },
   "scripts/fetch_poultry_disease_brief.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654058,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919827,
     "ast_hash": "30bff4cc31b5da61aa0adf4ad7b2f0ab",
     "semantic_hash": ""
   },
   "scripts/fetch_poultry_diseases.py": {
-    "mtime": 1794747531.1687274,
-    "seen": 1795068852.6654065,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919834,
     "ast_hash": "41225c05eeb36754ad4940412aa2257c",
     "semantic_hash": ""
   },
   "scripts/fetch_poultry_price.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654074,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.791984,
     "ast_hash": "1f74a17c18dfe28a65945c371527a156",
     "semantic_hash": ""
   },
   "scripts/fetch_prices.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654084,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919848,
     "ast_hash": "9f637e58efab32730b3ee854e9f210eb",
     "semantic_hash": ""
   },
   "scripts/fetch_research_papers.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654093,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919858,
     "ast_hash": "26482c3af36f2a8b821440e83d80d7fc",
     "semantic_hash": ""
   },
   "scripts/fetch_taxfree_fuel.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.66541,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.791987,
     "ast_hash": "f918824b2e69f9fb69ed0e7cd20ba45a",
     "semantic_hash": ""
   },
   "scripts/fetch_usda_crop_progress.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654112,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919877,
     "ast_hash": "4ef1c7e6535a4a472560f6b98bc90755",
     "semantic_hash": ""
   },
   "scripts/fetch_weather_news.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654136,
-    "ast_hash": "b63394e964e741e930c5294d708ef13b",
+    "mtime": 1797717622.3995917,
+    "seen": 1797717760.7919896,
+    "ast_hash": "ea2d115d6a85c8297f9831a86e37bfa3",
     "semantic_hash": ""
   },
   "scripts/graphify_prepare.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654148,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.79199,
     "ast_hash": "dcf9662a2269e374377e55c2e5b67b98",
     "semantic_hash": ""
   },
   "scripts/ocr_jungchu_table.js": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.665416,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.791991,
     "ast_hash": "748b2e7daf147d0eb4bb38d4528b787a",
     "semantic_hash": ""
   },
   "scripts/package.json": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.665417,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919917,
     "ast_hash": "09fdb468cf7014d8adf50ac4f9fe0219",
     "semantic_hash": ""
   },
   "scripts/post_hpai_news_daily.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654181,
-    "ast_hash": "c7c1d9c9a2bc6aba01a46639c996afc6",
+    "mtime": 1797717646.9295287,
+    "seen": 1797717760.7919927,
+    "ast_hash": "29614837bb636ac0ae07293aca5daba6",
     "semantic_hash": ""
   },
   "scripts/send_sms_subscriptions.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654193,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919934,
     "ast_hash": "1bd88c2686c97a007d48c91408e43bda",
     "semantic_hash": ""
   },
   "scripts/translation_glossary.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654212,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919943,
     "ast_hash": "57d17a31a41135b7723ad63a1b5ce371",
     "semantic_hash": ""
   },
   "scripts/upload_to_storage.py": {
-    "mtime": 1794656330.157519,
-    "seen": 1795068852.6654224,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.791995,
     "ast_hash": "18c26611d3d9e06d57832b7ba00b060e",
     "semantic_hash": ""
   },
   "seasonal_packages/latest.json": {
-    "mtime": 1794656330.157519,
-    "seen": 1795068852.6654234,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.791996,
     "ast_hash": "ca06a208c92f4feb31896a886cc0b1a2",
     "semantic_hash": ""
   },
   "self_check/latest.json": {
-    "mtime": 1794656330.1584945,
-    "seen": 1795068852.6654243,
+    "mtime": 1797717231.354701,
+    "seen": 1797717760.791997,
     "ast_hash": "2f737518ef1d17014f69ebf673993fad",
     "semantic_hash": ""
   },
   "sw.js": {
-    "mtime": 1794656330.1584945,
-    "seen": 1795068852.6654253,
+    "mtime": 1797717231.354701,
+    "seen": 1797717760.7919977,
     "ast_hash": "5c4256a75c444c6836dfaf2021490350",
     "semantic_hash": ""
   },
   "taxfree_fuel/latest.json": {
-    "mtime": 1797037122.1543694,
-    "seen": 1797037165.6949742,
-    "ast_hash": "bced1a3c29e1c861b99ad7a85fa68f6c",
+    "mtime": 1797717406.3441286,
+    "seen": 1797717760.7919984,
+    "ast_hash": "3b88ad1a10e51c89729845b34f7cb055",
     "semantic_hash": ""
   },
   "tests/__init__.py": {
-    "mtime": 1794656330.1584945,
-    "seen": 1795068852.6654272,
+    "mtime": 1797717231.354701,
+    "seen": 1797717760.7919993,
     "ast_hash": "109a4cf153fe30aa327cc239c10bce8d",
     "semantic_hash": ""
   },
   "tests/test_fetch_poultry_price.py": {
-    "mtime": 1794656330.1586878,
-    "seen": 1795068852.6654282,
+    "mtime": 1797717231.3549633,
+    "seen": 1797717760.792001,
     "ast_hash": "2f5d278cd45a87c2146fbe303df1ff29",
     "semantic_hash": ""
   },
   "treatment_packages/latest.json": {
-    "mtime": 1794656330.1586878,
-    "seen": 1795068852.6654294,
+    "mtime": 1797717231.3549633,
+    "seen": 1797717760.7920022,
     "ast_hash": "b323de811394f9f0efdefc0512694fa9",
     "semantic_hash": ""
   },
   "usda_crop_progress/latest.json": {
-    "mtime": 1796433821.4640293,
-    "seen": 1796707514.7167866,
+    "mtime": 1797717231.3549633,
+    "seen": 1797717760.7920032,
     "ast_hash": "ed870c2b23620b393ddf55bd4f969a45",
     "semantic_hash": ""
   },
   "weather_news/latest.json": {
-    "mtime": 1796989764.9266527,
-    "seen": 1797037165.6949809,
-    "ast_hash": "343aeb599c7d8e94b48ffebb18d2e31d",
+    "mtime": 1797717622.4002972,
+    "seen": 1797717760.7920048,
+    "ast_hash": "de099b04641c8055c85c07cbc09cd3e3",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1797037144.9105663,
-    "seen": 1797037165.694982,
-    "ast_hash": "f548e21ad909f444bb69698f39b8a3e1",
+    "mtime": 1797717753.222837,
+    "seen": 1797717760.7920053,
+    "ast_hash": "844ef8210f42f3c10d7ab802836e035e",
     "semantic_hash": ""
   },
   "docs/HANDOFF.md": {
-    "mtime": 1794656330.0998118,
-    "seen": 1795068852.6654346,
+    "mtime": 1797717231.2807403,
+    "seen": 1797717760.7920065,
     "ast_hash": "47d5aa1b118dae808c7d35da2dc4f51d",
     "semantic_hash": ""
   },
   "egg_report/debug.html": {
-    "mtime": 1794656330.0998118,
-    "seen": 1795068852.6654356,
+    "mtime": 1797717231.2807403,
+    "seen": 1797717760.7920072,
     "ast_hash": "a55b634ac89115fa3598b96454381fc6",
     "semantic_hash": ""
   },
   "farmgame/game.html": {
-    "mtime": 1794656330.121519,
-    "seen": 1795068852.6654367,
+    "mtime": 1797717231.2813616,
+    "seen": 1797717760.792008,
     "ast_hash": "9ebe815d236839e40d8d1f46f7d8a048",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796962175.50736,
-    "seen": 1796962257.4081633,
-    "ast_hash": "f12e9af2c3ff6b670b2b53dea6f7cfe2",
+    "mtime": 1797717694.4969556,
+    "seen": 1797717760.7920094,
+    "ast_hash": "aef3010d72e6529cb61892a2c1498005",
     "semantic_hash": ""
   },
   "egg_report/latest.pdf": {
-    "mtime": 1796961839.22334,
-    "seen": 1796962257.408164,
-    "ast_hash": "538c451c1c78f9c3f22d8fb9d13e3b1b",
+    "mtime": 1797717406.3345997,
+    "seen": 1797717760.7920103,
+    "ast_hash": "5db48f9c0e76a9fa3479dab8f13b7745",
     "semantic_hash": ""
   },
   "assets/corn/zea_mays_types.jpg": {
-    "mtime": 1794656330.0813065,
-    "seen": 1795068852.6654396,
+    "mtime": 1797717231.2486682,
+    "seen": 1797717760.7920113,
     "ast_hash": "a6db3e38bd28f866f086f58181c6c4df",
     "semantic_hash": ""
   },
   "assets/embryo/candling_demo.jpg": {
-    "mtime": 1794656330.0813065,
-    "seen": 1795068852.665499,
+    "mtime": 1797717231.2609391,
+    "seen": 1797717760.7920558,
     "ast_hash": "a408cb0193e571a2659fb6dded606329",
     "semantic_hash": ""
   },
   "assets/embryo/candling_nonviable.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920568,
     "ast_hash": "abc5f43262c333a7a3b9e6cb2d9f6d3e",
     "semantic_hash": ""
   },
   "assets/embryo/d10_inside.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655006,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920578,
     "ast_hash": "8903d98090e663c3e87948551be92b20",
     "semantic_hash": ""
   },
   "assets/embryo/d11_candling.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655016,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.792059,
     "ast_hash": "1ad44081e1825f6bfbe9688772cd2760",
     "semantic_hash": ""
   },
   "assets/embryo/d3_window.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655028,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920597,
     "ast_hash": "8434faada2073c26fa71e1c86459dcca",
     "semantic_hash": ""
   },
   "assets/embryo/d3_yolk.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.665504,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920609,
     "ast_hash": "dbe9ab0380b2a22e7cc2c1206cc1e18d",
     "semantic_hash": ""
   },
   "assets/embryo/egg_anatomy.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.665505,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.792062,
     "ast_hash": "39a2718d7e7b64e0a174c00d692f2d78",
     "semantic_hash": ""
   },
   "assets/embryo/hatching_a.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655061,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920628,
     "ast_hash": "96ab2eca2b6b9eee2ef4831511250e32",
     "semantic_hash": ""
   },
   "assets/embryo/hatching_b.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.665507,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920635,
     "ast_hash": "4d69576eb82fe9c5ba46edd801922c82",
     "semantic_hash": ""
   },
   "assets/embryo/hatching_c.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655078,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920644,
     "ast_hash": "0cacca1c2f51b26187a39cb8da341814",
     "semantic_hash": ""
   },
   "assets/embryo/late_embryo_a.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655087,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.792065,
     "ast_hash": "7d2568679a3a0afd2aa4050dadad3c10",
     "semantic_hash": ""
   },
   "assets/embryo/late_embryo_b.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655097,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920659,
     "ast_hash": "29d7c7c7e0bd42081592687e5d951bc5",
     "semantic_hash": ""
   },
   "assets/embryo/pipping_tray.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655107,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920666,
     "ast_hash": "39d6ba2b8b689e07c144e94feea132f3",
     "semantic_hash": ""
   },
   "assets/embryo/yolk_sac.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655114,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.7920673,
     "ast_hash": "324d94b93bbf0c9f2a3bd72b731fff33",
     "semantic_hash": ""
   },
   "assets/hpai/hpai_comb.jpg": {
-    "mtime": 1794656330.0816085,
-    "seen": 1795068852.6655126,
+    "mtime": 1797717231.2633786,
+    "seen": 1797717760.792068,
     "ast_hash": "7095cce77471d4eb8b2785091f19db94",
     "semantic_hash": ""
   },
   "assets/hpai/hpai_shank_hemorrhage.jpg": {
-    "mtime": 1794656330.08401,
-    "seen": 1795068852.6655135,
+    "mtime": 1797717231.265288,
+    "seen": 1797717760.792069,
     "ast_hash": "85ee5d4d3e313c9e43bfb745e2c2aa2b",
     "semantic_hash": ""
   },
   "assets/hpai/hpai_swollen_head.jpg": {
-    "mtime": 1794656330.08401,
-    "seen": 1795068852.6655145,
+    "mtime": 1797717231.265288,
+    "seen": 1797717760.79207,
     "ast_hash": "b702a243082261aa01de1395e3cc28cf",
     "semantic_hash": ""
   },
   "assets/kkoko/kkoko_doctor.png": {
-    "mtime": 1794656330.093519,
-    "seen": 1795068852.6655157,
+    "mtime": 1797717231.272939,
+    "seen": 1797717760.7920706,
     "ast_hash": "e3ec4fa0c3a1fd508fccd74aad13a7d4",
     "semantic_hash": ""
   },
   "assets/kkoko/kkoko_idle.png": {
-    "mtime": 1794656330.093519,
-    "seen": 1795068852.6655169,
+    "mtime": 1797717231.272939,
+    "seen": 1797717760.7920713,
     "ast_hash": "f01470394c25df411888054977321e2c",
     "semantic_hash": ""
   },
   "jungchu_price/latest.jpg": {
-    "mtime": 1796433821.4520295,
-    "seen": 1796707514.7168658,
+    "mtime": 1797717231.340939,
+    "seen": 1797717760.7920723,
     "ast_hash": "e1ff95d28ede602926971cab22172135",
     "semantic_hash": ""
   },
   "self_check/chicken_anatomy.jpg": {
-    "mtime": 1794656330.157519,
-    "seen": 1795068852.6655188,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7920732,
     "ast_hash": "b2d3795cc06e61a0b1ce8f83a3f921b1",
     "semantic_hash": ""
   },
   ".claude/settings.json": {
-    "mtime": 1794656330.0775192,
-    "seen": 1795068852.6652448,
+    "mtime": 1797717231.2463715,
+    "seen": 1797717760.79188,
     "ast_hash": "a440882d3105da08f78f3368d5ac5555",
     "semantic_hash": ""
   },
   ".github/workflows/fetch-weather-cities.yml": {
-    "mtime": 1796707371.2475533,
-    "seen": 1796707514.7166917,
+    "mtime": 1797717231.246911,
+    "seen": 1797717760.791919,
     "ast_hash": "e1a6237dfc3dcabbd4e14966f070a403",
     "semantic_hash": ""
   },
   "scripts/fetch_weather_cities.py": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.6654127,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7919884,
     "ast_hash": "7bc1f2602b8a7e7cbd806d9cdaa358e9",
     "semantic_hash": ""
   },
   "weather/kr_forecast.json": {
-    "mtime": 1796989764.9256632,
-    "seen": 1797037165.69498,
-    "ast_hash": "d50cd4c50345bc17aa3c4aa1601bb3a0",
+    "mtime": 1797717406.3447113,
+    "seen": 1797717760.7920039,
+    "ast_hash": "d875f21748fec8d82a089adc924c98f3",
     "semantic_hash": ""
   },
   "poultry_disease/extra.json": {
-    "mtime": 1794749520.787403,
-    "seen": 1795068852.6653733,
+    "mtime": 1797717231.344939,
+    "seen": 1797717760.7919552,
     "ast_hash": "3d13388e7f0ea8f5e0b47680db9bc702",
     "semantic_hash": ""
   },
   "assets/dz/bed-bug.jpg": {
-    "mtime": 1794717833.5956373,
-    "seen": 1795068852.6654427,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920134,
     "ast_hash": "8cf1e1f6372f1a50fed48a504b223bbc",
     "semantic_hash": ""
   },
   "assets/dz/false-layer.jpg": {
-    "mtime": 1794717833.5836372,
-    "seen": 1795068852.6654544,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.792022,
     "ast_hash": "a5b6f8d3bacfe4237d4118fddb6e2e66",
     "semantic_hash": ""
   },
   "assets/dz/hhs.jpg": {
-    "mtime": 1794717833.5556371,
-    "seen": 1795068852.6654654,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920299,
     "ast_hash": "ea2eb7a3bacb1cd7c4519e6c7292c917",
     "semantic_hash": ""
   },
   "assets/dz/keel-fracture.jpg": {
-    "mtime": 1794717833.5636373,
-    "seen": 1795068852.6654704,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920341,
     "ast_hash": "f8c058bd8e8212417c2cf73f028e3f5b",
     "semantic_hash": ""
   },
   "assets/dz/riemerella.jpg": {
-    "mtime": 1794717833.575637,
-    "seen": 1795068852.6654823,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.792043,
     "ast_hash": "97316dd3f0b48dca4077c6780a6a1de0",
     "semantic_hash": ""
   },
   "assets/dz/tembusu-embryo.jpg": {
-    "mtime": 1794717833.6023343,
-    "seen": 1795068852.6654902,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920487,
     "ast_hash": "06dcdffea151f769e0a76d12ea4e9a8d",
     "semantic_hash": ""
   },
   "assets/dz/tvp-plant.jpg": {
-    "mtime": 1794717833.5676372,
-    "seen": 1795068852.6654913,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920494,
     "ast_hash": "eb5ce0071e5fcf4ebaf10da5e5160539",
     "semantic_hash": ""
   },
   "assets/dz/tvp-section.jpg": {
-    "mtime": 1794717833.5716372,
-    "seen": 1795068852.6654925,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920501,
     "ast_hash": "b779e650756d44504968a4835443cedf",
     "semantic_hash": ""
   },
   "assets/dz/white-chick.jpg": {
-    "mtime": 1794717833.5796373,
-    "seen": 1795068852.665496,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.792053,
     "ast_hash": "3c79db2a372f4a575978a806cea2a1c5",
     "semantic_hash": ""
   },
   "assets/dz/fdn.svg": {
-    "mtime": 1794718181.1970584,
-    "seen": 1795068852.6654553,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.792023,
     "ast_hash": "9cc52a57d71f0f91d17ebd581aaad3fe",
     "semantic_hash": ""
   },
   "assets/dz/nvar-ibd.svg": {
-    "mtime": 1794718141.3836482,
-    "seen": 1795068852.6654756,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920377,
     "ast_hash": "9dc527b0d23df135a2d5cd4016f97d14",
     "semantic_hash": ""
   },
   "assets/dz/cellulitis.jpg": {
-    "mtime": 1794718557.0196116,
-    "seen": 1795068852.6654468,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920167,
     "ast_hash": "3b65df7b1c3277d30a18159225d21793",
     "semantic_hash": ""
   },
   "assets/dz/eaa.svg": {
-    "mtime": 1794718600.7608967,
-    "seen": 1795068852.6654513,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.79202,
     "ast_hash": "153953e17c2804e9437a5efcf9b06825",
     "semantic_hash": ""
   },
   "assets/dz/malaria.jpg": {
-    "mtime": 1794718557.0103843,
-    "seen": 1795068852.665473,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920358,
     "ast_hash": "828f651bbc2d279bb1932a2721dd16ea",
     "semantic_hash": ""
   },
   "assets/dz/omphalitis.jpg": {
-    "mtime": 1794718557.0231602,
-    "seen": 1795068852.6654768,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920384,
     "ast_hash": "9d422baf1c63fb543057bc53bb071ad3",
     "semantic_hash": ""
   },
   "assets/dz/piling.jpg": {
-    "mtime": 1794718557.007663,
-    "seen": 1795068852.6654775,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920392,
     "ast_hash": "af6e545e7e1cdfa825c595e496407e26",
     "semantic_hash": ""
   },
   "assets/dz/salpingitis.jpg": {
-    "mtime": 1794718557.003663,
-    "seen": 1795068852.6654854,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920454,
     "ast_hash": "c255ac70cdcd8cacadca4b9d20b1eb75",
     "semantic_hash": ""
   },
   "assets/dz/vvd.jpg": {
-    "mtime": 1794718557.027663,
-    "seen": 1795068852.6654952,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.792052,
     "ast_hash": "483b1c7ab3a187abbeaf3645afd73db0",
     "semantic_hash": ""
   },
   "assets/dz/hpai-fat.jpg": {
-    "mtime": 1794747795.7009246,
-    "seen": 1795068852.6654665,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920315,
     "ast_hash": "1ffcd911e0da2c1ef9fa23a7b9360624",
     "semantic_hash": ""
   },
   "assets/dz/hpai-pancreas.jpg": {
-    "mtime": 1794747795.7018883,
-    "seen": 1795068852.665468,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.792032,
     "ast_hash": "df232d4a2b8cc77a76301c0a01896916",
     "semantic_hash": ""
   },
   "assets/dz/hpai-signs.jpg": {
-    "mtime": 1794747795.6898882,
-    "seen": 1795068852.6654692,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.792033,
     "ast_hash": "7630a7589caf7a069f0682240fe54064",
     "semantic_hash": ""
   },
   "assets/dz/red-mite.jpg": {
-    "mtime": 1794747795.7081509,
-    "seen": 1795068852.6654797,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920406,
     "ast_hash": "3f9369be22266fa376ae42f8de7bb3cb",
     "semantic_hash": ""
   },
   "assets/dz/bco.jpg": {
-    "mtime": 1794748472.7659125,
-    "seen": 1795068852.665441,
+    "mtime": 1797717231.2486682,
+    "seen": 1797717760.7920125,
     "ast_hash": "083f4e2757b16f9aa0bb001f31ad38bf",
     "semantic_hash": ""
   },
   "assets/dz/cecorum-heart.jpg": {
-    "mtime": 1794748472.7641087,
-    "seen": 1795068852.665444,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920144,
     "ast_hash": "bce66b7a81b8d5039ed2754dfb2b588b",
     "semantic_hash": ""
   },
   "assets/dz/cecorum-spine.jpg": {
-    "mtime": 1794748472.7579124,
-    "seen": 1795068852.6654449,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.792015,
     "ast_hash": "033ac3099cb3f4708c0ad477d0651724",
     "semantic_hash": ""
   },
   "assets/dz/cia-thymus.jpg": {
-    "mtime": 1794748472.724427,
-    "seen": 1795068852.6654477,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920175,
     "ast_hash": "2880a226a8cf956d650b6e207c9a9158",
     "semantic_hash": ""
   },
   "assets/dz/coryza.jpg": {
-    "mtime": 1794748472.7484365,
-    "seen": 1795068852.665449,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920182,
     "ast_hash": "3989827c5a9de81af04375618c4932c2",
     "semantic_hash": ""
   },
   "assets/dz/darkling.jpg": {
-    "mtime": 1794748472.7859125,
-    "seen": 1795068852.6654503,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.792019,
     "ast_hash": "f26f2f42c97f26a3ee309d161c74d2bd",
     "semantic_hash": ""
   },
   "assets/dz/gizzard-erosion.jpg": {
-    "mtime": 1794748472.7419124,
-    "seen": 1795068852.665459,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920256,
     "ast_hash": "30bed007cb51e7db4d2fc1fb1e2ce9ca",
     "semantic_hash": ""
   },
   "assets/dz/h9n2.jpg": {
-    "mtime": 1794748472.7139125,
-    "seen": 1795068852.6654608,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920272,
     "ast_hash": "f0c81ba083e495d9d6f0945acb53c81f",
     "semantic_hash": ""
   },
   "assets/dz/leuco.jpg": {
-    "mtime": 1794748472.7739124,
-    "seen": 1795068852.6654716,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920349,
     "ast_hash": "6df091e937961bc6c782289a86422466",
     "semantic_hash": ""
   },
   "assets/dz/nfm.jpg": {
-    "mtime": 1794748472.7832952,
-    "seen": 1795068852.665474,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920365,
     "ast_hash": "06cd886d43cf53c13fcd0f4916556f21",
     "semantic_hash": ""
   },
   "assets/dz/rss-chick.jpg": {
-    "mtime": 1794748472.7259126,
-    "seen": 1795068852.6654832,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920437,
     "ast_hash": "ece29109acbaf50240c6e9f3a5271a1f",
     "semantic_hash": ""
   },
   "assets/dz/rss-lesions.jpg": {
-    "mtime": 1794748472.7369869,
-    "seen": 1795068852.6654842,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920446,
     "ast_hash": "fdf30dc96eaeeb202b0aa2795a1c01e1",
     "semantic_hash": ""
   },
   "assets/dz/staph.jpg": {
-    "mtime": 1794748472.7499125,
-    "seen": 1795068852.665489,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.792048,
     "ast_hash": "ed7d0ecc97d919d9bdde4b281448d292",
     "semantic_hash": ""
   },
   "assets/dz/gallibacterium.jpg": {
-    "mtime": 1794748673.4405718,
-    "seen": 1795068852.6654565,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.792024,
     "ast_hash": "c037d899017f74b03bf73c9f625c043d",
     "semantic_hash": ""
   },
   "assets/dz/hepatitis-e.jpg": {
-    "mtime": 1794748673.4299197,
-    "seen": 1795068852.6654623,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.792028,
     "ast_hash": "8000b24bb71b9caa31610fde8df64e2b",
     "semantic_hash": ""
   },
   "assets/dz/heterakis.jpg": {
-    "mtime": 1794748673.4259198,
-    "seen": 1795068852.6654634,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.792029,
     "ast_hash": "7371d1927c5108daff944435b6185d36",
     "semantic_hash": ""
   },
   "assets/dz/rev.jpg": {
-    "mtime": 1794748673.4739196,
-    "seen": 1795068852.6654813,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920418,
     "ast_hash": "86f27c79b017ed6b516836b998444d18",
     "semantic_hash": ""
   },
   "assets/dz/spaghetti-meat.jpg": {
-    "mtime": 1794748806.2082188,
-    "seen": 1795068852.665487,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920463,
     "ast_hash": "ca949eec9767a756df3ff4b09383859c",
     "semantic_hash": ""
   },
   "assets/dz/spotty-liver.jpg": {
-    "mtime": 1794748673.4179196,
-    "seen": 1795068852.6654882,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.792047,
     "ast_hash": "da4c3ec9981642a71c58059195df8738",
     "semantic_hash": ""
   },
   "assets/dz/white-striping.jpg": {
-    "mtime": 1794748806.2025168,
-    "seen": 1795068852.665497,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.792054,
     "ast_hash": "734c8f7fa838e87374e2c7952fabd095",
     "semantic_hash": ""
   },
   "assets/dz/wooden-breast.jpg": {
-    "mtime": 1794748806.1994622,
-    "seen": 1795068852.665498,
+    "mtime": 1797717231.2609391,
+    "seen": 1797717760.7920551,
     "ast_hash": "41b109a7a296b417796ad692eba6704f",
     "semantic_hash": ""
   },
   "assets/dz/endocarditis.jpg": {
-    "mtime": 1794749520.76195,
-    "seen": 1795068852.6654527,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920213,
     "ast_hash": "418bbd987848a4d25644720e24f05239",
     "semantic_hash": ""
   },
   "assets/dz/gapeworm.jpg": {
-    "mtime": 1794749520.7852292,
-    "seen": 1795068852.665458,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920249,
     "ast_hash": "50c5831ad1aab141ff460474486d15b0",
     "semantic_hash": ""
   },
   "assets/dz/gizzard-worm.jpg": {
-    "mtime": 1794749520.75795,
-    "seen": 1795068852.6654596,
+    "mtime": 1797717231.2493527,
+    "seen": 1797717760.7920263,
     "ast_hash": "0c0e880ad27f77ca1fcd52ed0d3140d0",
     "semantic_hash": ""
   },
   "assets/dz/pseudomonas.jpg": {
-    "mtime": 1794749520.7739499,
-    "seen": 1795068852.6654787,
+    "mtime": 1797717231.252939,
+    "seen": 1797717760.7920399,
     "ast_hash": "ad6399c081688dafae8f229fa9cbf203",
     "semantic_hash": ""
   },
   "assets/dz/visceral-gout.jpg": {
-    "mtime": 1794749520.76595,
-    "seen": 1795068852.6654937,
+    "mtime": 1797717231.2569392,
+    "seen": 1797717760.7920508,
     "ast_hash": "55673275361d67aba945a918a9fbf48d",
     "semantic_hash": ""
   },
   "disease_stats/monthly.json": {
-    "mtime": 1795068715.4725137,
-    "seen": 1795068852.6653335,
+    "mtime": 1797717231.2807403,
+    "seen": 1797717760.7919285,
     "ast_hash": "96c8b495afd57fcfc4e087592b7ab90d",
     "semantic_hash": ""
   },
   "functions/dispatch.js": {
-    "mtime": 1797037144.908726,
-    "seen": 1797037165.6948948,
+    "mtime": 1797717231.284281,
+    "seen": 1797717760.7919354,
     "ast_hash": "080a47a0bef02306756c4f26d91c5c5b",
     "semantic_hash": ""
   },
+  "scripts/collector_common.py": {
+    "mtime": 1797717406.3409452,
+    "seen": 1797717760.7919648,
+    "ast_hash": "8d21d7ec52a3231cfa59a92f3891873f",
+    "semantic_hash": ""
+  },
+  "tests/test_collectors.py": {
+    "mtime": 1797717406.3447113,
+    "seen": 1797717760.7920003,
+    "ast_hash": "e5d6e5530bbbee31358873d889a5d73d",
+    "semantic_hash": ""
+  },
+  "graphify-out/converted/feed_sample_8de211b7.md": {
+    "mtime": 1797717755.0361578,
+    "seen": 1797717760.7920086,
+    "ast_hash": "381caba76a69b8965e7c543b21749f1c",
+    "semantic_hash": ""
+  },
   "functions/package-lock.json": {
-    "mtime": 1794656330.122873,
-    "seen": 1795068852.66552,
+    "mtime": 1797717231.284281,
+    "seen": 1797717760.792074,
     "ast_hash": "8921cb33f09aaa30df0f63a513a0042c",
     "semantic_hash": ""
   },
   "scripts/package-lock.json": {
-    "mtime": 1794656330.1547165,
-    "seen": 1795068852.665521,
+    "mtime": 1797717231.3503745,
+    "seen": 1797717760.7920747,
     "ast_hash": "581d75d744bd44a4c83b2c21fc68eb6c",
     "semantic_hash": ""
   }
