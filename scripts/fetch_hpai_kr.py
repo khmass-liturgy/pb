@@ -295,6 +295,14 @@ NEWS_KEEP = re.compile(r"(고병원성|AI|조류인플루엔자).{0,40}(확진|�
 NEWS_PREVENT = re.compile(r"대비|대응|예방|훈련|점검|대책|차단|캠페인|교육|특별방역|행정명령")   # 방역 준비 기사는 '발생 소식'이 아니다
 
 
+def _repost(source: str, title: str) -> bool:
+    try:
+        import fetch_industry_news as fin
+        return fin.is_repost(source, title)
+    except Exception:
+        return bool(re.search(r"서울\s*Pn", source + " " + title, re.I))
+
+
 def fetch_news() -> list[dict]:
     resp = requests.get(NEWS_URL, headers=HEADERS, timeout=30)
     resp.raise_for_status()
@@ -302,6 +310,8 @@ def fetch_news() -> list[dict]:
     items, seen = [], set()
     for it in root.iter("item"):
         title = (it.findtext("title") or "").strip()
+        if _repost((it.findtext("source") or "").strip(), title):     # 옛 보도자료를 새 날짜로 다시 올리는 곳
+            continue
         key = re.sub(r"\s*-\s*[^-]+$", "", title)[:30]
         if not title or key in seen or not NEWS_KEEP.search(title) or ("확진" not in title and NEWS_PREVENT.search(title)):
             continue
@@ -330,6 +340,8 @@ def fetch_quick_news(limit: int = 25) -> list[dict]:
             continue
         for it in root.iter("item"):
             title = (it.findtext("title") or "").strip()
+            if _repost((it.findtext("source") or "").strip(), title):
+                continue
             key = re.sub(r"\s*-\s*[^-]+$", "", title)[:30]
             if not title or key in seen or not NEWS_KEEP.search(title) or (not re.search(r"확진|검출", title) and NEWS_PREVENT.search(title)):
                 continue
@@ -352,6 +364,8 @@ def fetch_wild_news() -> list[dict]:
     items, seen = [], set()
     for it in ET.fromstring(resp.content).iter("item"):
         title = (it.findtext("title") or "").strip()
+        if _repost((it.findtext("source") or "").strip(), title):     # 옛 보도자료를 새 날짜로 다시 올리는 곳
+            continue
         key = re.sub(r"\s*-\s*[^-]+$", "", title)[:30]
         if not title or key in seen or "야생" not in title or not re.search(r"검출|확진|확인", title):
             continue
@@ -412,6 +426,7 @@ EXTRACT_PROMPT = """다음은 국내 고병원성 조류인플루엔자(AI) 관�
 - rep: 농장이 신고한 날(예: '전날(3일) 신고'), 없으면 "". 
 - cnt: 그 농장 사육 마릿수(정수, '약 1만2천 마리'는 12000). 없으면 null. approx: '약', '~여 마리'처럼 대략값이면 true. sero: H5N1 등, 없으면 "". kind: 신고/예찰, 없으면 "".
 - nth: '올겨울 N번째', '이번 동절기 N번째'가 있으면 N, 없으면 null.
+- 본문에 연도(예: 2023년, '23.2.)나 지금과 다른 장관·본부장 이름처럼 몇 해 전 글이라는 표시가 있으면, 게재일이 최근이어도 옛 보도의 재게재이므로 빼세요.
 - 글에 없는 내용은 지어내지 마세요. 해당하는 것이 없으면 {{"farms":[],"wild":[]}} 만 출력하세요.
 
 제목: {title}
@@ -564,12 +579,19 @@ def press_text(url: str) -> str:
     return t[max(0, i - 600): i + 5000] if i >= 0 else ""
 
 
-def news_text(item: dict) -> str:
+def news_text(item: dict, pub: datetime | None = None) -> str | None:
+    """기사 본문("" = 못 읽음). 기사 쪽 작성일이 게재일(pub)보다 한참 이르면(옛 기사 재게재) None."""
     try:
         import fetch_industry_news as fin       # Google 뉴스 링크 풀기·본문 추출 재사용
         link = item.get("link", "")
         url = fin.decode_google_url(link) if "news.google.com" in link else link
-        return fin.article_text(url) if url else ""
+        if not url:
+            return ""
+        text, when = fin.article_fetch(url)
+        if fin.stale_article(when, pub):
+            print(f"  옛 기사(작성 {when:%Y-%m-%d}) 제외: {item.get('title', '')[:40]}")
+            return None
+        return text
     except Exception as exc:
         print(f"  본문 못 읽음: {type(exc).__name__}")
         return ""
@@ -581,6 +603,9 @@ def update_quick(out: dict, prev: dict) -> None:
     start = season_start(now)
     quick = [q for q in prev.get("quick", []) if q.get("conf", "") >= start]
     qwild = [q for q in prev.get("quick_wild", []) if q.get("conf", "") >= start]
+    # 옛 보도자료를 새 날짜로 다시 올리는 출처(서울Pn 등)에서 나온 줄은 지난 발생이므로 내린다(2026-12-19 상주·정읍·고창)
+    quick = [q for q in quick if not _repost(q.get("src", ""), q.get("title", ""))]
+    qwild = [q for q in qwild if not _repost(q.get("src", ""), q.get("title", ""))]
     seen = list(prev.get("quick_seen", []))
     if not api_key:
         print("::notice::ANTHROPIC_API_KEY 없음 — 빠른 집계(quick)는 이전 값 유지")
@@ -621,7 +646,14 @@ def update_quick(out: dict, prev: dict) -> None:
                     pub = parsedate_to_datetime(c["news"].get("date", "")).astimezone(KST)
                 except Exception:
                     pass
-                text, link, src = news_text(c["news"]) or c["title"], c["news"].get("link", ""), c["news"].get("source") or "언론"
+                if _repost(c["news"].get("source", ""), c["title"]):
+                    seen.append(c["id"])
+                    continue
+                body = news_text(c["news"], pub if c["news"].get("date") else None)
+                if body is None:                  # 옛 기사 재게재 — 다시 읽지 않는다
+                    seen.append(c["id"])
+                    continue
+                text, link, src = body or c["title"], c["news"].get("link", ""), c["news"].get("source") or "언론"
                 if not c["title"] and text:          # 직접 넣은 기사: 본문 첫 줄을 제목 대신
                     c["title"] = text.strip().split("\n")[0][:80]
                     print(f"  직접 넣은 기사: {c['title'][:60]} (본문 {len(text)}자)")

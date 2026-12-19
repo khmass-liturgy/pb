@@ -33,7 +33,7 @@ from urllib.parse import quote
 
 import requests
 
-from fetch_industry_news import HEADERS, ai_summary, article_text, decode_google_url, key_of, lead_summary, relevant, split_source
+from fetch_industry_news import HEADERS, ai_summary, article_fetch, decode_google_url, is_repost, key_of, lead_summary, relevant, split_source, stale_article
 
 KST = timezone(timedelta(hours=9))
 KEYWORD = "조류인플루엔자"
@@ -78,7 +78,7 @@ def search(keyword: str) -> list[dict]:
             ts = parsedate_to_datetime(it.findtext("pubDate")).astimezone(KST)
         except Exception:
             continue
-        if title and (datetime.now(KST) - ts) <= timedelta(days=LOOKBACK_DAYS) and relevant(title):
+        if title and (datetime.now(KST) - ts) <= timedelta(days=LOOKBACK_DAYS) and relevant(title) and not is_repost(src):
             out.append({"title": title, "source": src, "link": it.findtext("link") or "", "ts": ts})
     out.sort(key=lambda i: i["ts"], reverse=True)
     return out
@@ -131,6 +131,18 @@ def main() -> int:
     keyword = once or auto.get("keyword") or KEYWORD
     must = [w for w in once.split() if KEYWORD not in w and w.upper() != "AI"]
 
+    # 예전에 자동 등록된 옛 보도자료 재게재(서울Pn 등)는 지난 소식이므로 내린다(2026-12-19 남원 육용종계·춘천 H7N7)
+    keep = [it for it in items if not (it.get("auto") and is_repost("", it.get("title", "")))]
+    if len(keep) != len(items):
+        for it in items:
+            if it not in keep:
+                print("옛 기사 재게재 소식 삭제:", it.get("title", ""))
+        items = data["items"] = keep
+        if auto.get("lastTitle") and is_repost("", auto["lastTitle"]):    # 오늘 올린 것이 그런 기사였으면 오늘 몫을 다시 고른다
+            auto.update({"lastTitle": "", "lastPostDate": "", "lastStatus": "옛 기사 삭제 — 다시 고름"})
+        data["auto"] = auto
+        blob.upload_from_string(json.dumps(data, ensure_ascii=False, indent=1), content_type="application/json")
+
     if auto.get("enabled") is False and not once:
         print("자동 등록이 꺼져 있어 건너뜁니다(화면의 관리 상자에서 켤 수 있습니다)")
         return 0
@@ -149,12 +161,16 @@ def main() -> int:
         if reason:
             print(f"  건너뜀({reason}): {c['title'][:40]}")
             continue
-        url, text = "", ""
+        url, text, when = "", "", None
         try:
             url = decode_google_url(c["link"]) or ""
-            text = article_text(url) if url else ""
+            text, when = article_fetch(url) if url else ("", None)
         except Exception as exc:
             print(f"  원문 처리 실패({c['title'][:30]}): {type(exc).__name__}: {str(exc)[:80]}")
+        if stale_article(when, c["ts"]):              # 옛 기사를 새 날짜로 다시 올린 것 — 지난 소식이 오늘 소식처럼 보인다
+            print(f"  건너뜀(기사 작성일 {when:%Y-%m-%d} — 옛 기사): {c['title'][:40]}")
+            seen.add("t:" + key_of(c["title"]))
+            continue
         reason = is_duplicate(c["title"], url, items, seen)         # 원문 주소까지 알게 된 뒤 한 번 더
         if reason:
             print(f"  건너뜀({reason}): {c['title'][:40]}")

@@ -106,7 +106,7 @@ SKIP_SOURCES = re.compile(r"Vietnam\.vn|VnExpress|Thanh Nien", re.I)     # 외�
 
 
 def relevant(title: str, source: str = "") -> bool:
-    if source and SKIP_SOURCES.search(source):
+    if source and (SKIP_SOURCES.search(source) or fin.is_repost(source)):     # 옛 보도자료 재게재(서울Pn 등)
         return False
     if not WEATHER.search(title):
         return False
