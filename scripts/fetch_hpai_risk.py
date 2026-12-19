@@ -31,16 +31,19 @@ API 메모
   (diseases/disease/diseaseIds/firstLevelDisease 모두 무시됨) 최신순으로
   여러 페이지를 받아 질병명으로 직접 걸러낸다.
 - 최소 헤더(Content-Type만)로도 200이 온다 — CI에서 안전.
+- 2026-11-25부터 요청 본문을 엄격히 검사한다: 모르는 필드가 있으면
+  400 {"errorMessage": "Unknown field \"searchText\""}. EVENT_BODY 참고.
 """
 
 import json
 import re
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+
+from collector_common import FetchError, mark_stale, request
 
 KST = timezone(timedelta(hours=9))
 OUT_PATH = Path("hpai_risk/latest.json")
@@ -92,10 +95,36 @@ def is_wild(name):
     return "non-poultry" in (name or "").lower()
 
 
-def get_json(session, url):
-    r = session.get(url, timeout=40)
-    r.raise_for_status()
-    return r.json()
+def get_json(session, url, label):
+    r = request(session, "GET", url, label=label, timeout=40)
+    try:
+        return r.json()
+    except ValueError:
+        raise FetchError(label, r.status_code, "JSON이 아닌 응답: " + r.text[:120].replace("\n", " "))
+
+
+# 이벤트 목록 요청 본문. pageNumber/pageSize는 페이지마다 채운다.
+# 2026-11-25부터 WAHIS가 모르는 필드를 400 "Unknown field"로 거부한다 — 그날부터
+# 'searchText' 때문에 매일 실패했다(로그에 예외 이름만 남아 25일 동안 원인을 몰랐다).
+# 그 뒤 sortColName·sortColOrder·reportFilters도 차례로 거부돼 지금은 페이지 번호·크기만 보낸다.
+EVENT_BODY = {}
+_UNKNOWN_FIELD_RE = re.compile(r'Unknown field \\?"([A-Za-z0-9_]+)\\?"')
+
+
+def unknown_field(err):
+    """400 'Unknown field "x"' 응답이면 그 필드 이름."""
+    if getattr(err, "status", None) != 400:
+        return None
+    m = _UNKNOWN_FIELD_RE.search(str(err))
+    return m.group(1) if m else None
+
+
+def event_rows(data, label):
+    """이벤트 목록 응답에서 행 목록을 꺼낸다. 모양이 바뀌었으면 키 이름을 남기고 멈춘다."""
+    if isinstance(data, dict) and isinstance(data.get("list"), list):
+        return data["list"]
+    keys = sorted(data)[:12] if isinstance(data, dict) else type(data).__name__
+    raise FetchError(label, 200, "응답 형식이 바뀜(list 없음) — 키: %s" % (keys,))
 
 
 def fetch_events(session):
@@ -107,26 +136,36 @@ def fetch_events(session):
     포기한다 — 타임아웃을 무작정 늘리는 것보다 실행 시간을 예측 가능하게 유지한다.
     """
     events = []
+    body = dict(EVENT_BODY)
     for page in range(1, PAGES + 1):
-        body = {"pageNumber": page, "pageSize": PAGE_SIZE, "searchText": "",
-                "sortColName": "", "sortColOrder": "DESC", "reportFilters": {}}
-        rows = None
-        for attempt in range(3):
+        label = "WAHIS 이벤트 page %d" % page
+        for _ in range(len(EVENT_BODY) + 1):
             try:
-                r = session.post(EVENT_URL, json=body, timeout=90)
-                r.raise_for_status()
-                rows = r.json().get("list", [])
+                r = request(session, "POST", EVENT_URL, label=label,
+                            json={**body, "pageNumber": page, "pageSize": PAGE_SIZE}, timeout=90)
                 break
-            except requests.exceptions.RequestException as e:
-                print("  page %d 시도 %d/3 실패: %s" % (page, attempt + 1, type(e).__name__))
-                if attempt < 2:
-                    time.sleep(5 * (attempt + 1))
-        if rows is None:
-            raise RuntimeError("page %d 요청이 3회 모두 실패함 (마지막 페이지까지 못 받음)" % page)
+            except FetchError as e:
+                field = unknown_field(e)
+                if not field or field not in body:
+                    raise
+                # WAHIS가 요청 본문을 엄격하게 검사하도록 바뀌어(2026-11-25부터) 모르는
+                # 필드가 하나라도 있으면 400을 낸다. 그 필드만 빼고 다시 보낸다 — 경고로
+                # 남겨 EVENT_BODY를 고칠 수 있게 한다.
+                print("::warning::WAHIS가 '%s' 필드를 거부해 빼고 다시 요청합니다 (EVENT_BODY에서 지우세요)" % field)
+                body.pop(field)
+        else:
+            raise FetchError(label, 400, "요청 본문 필드를 모두 빼도 거부됨")
+        try:
+            data = r.json()
+        except ValueError:
+            raise FetchError(label, r.status_code, "JSON이 아닌 응답: " + r.text[:120].replace("\n", " "))
+        rows = event_rows(data, label)
         if not rows:
             break
         events += [x for x in rows if is_hpai(x.get("disease"))]
-        print("  page %d: %d건 (누적 HPAI %d건)" % (page, len(rows), len(events)))
+        dates = sorted(d[:10] for d in (x.get("submissionDate") for x in rows) if d)
+        print("  page %d: %d건 (신고일 %s ~ %s, 누적 HPAI %d건)"
+              % (page, len(rows), dates[0] if dates else "-", dates[-1] if dates else "-", len(events)))
     return events
 
 
@@ -220,33 +259,18 @@ def build(events, iso_by_name, region_by_iso):
     }
 
 
-def keep_previous(reason):
-    if not OUT_PATH.exists():
-        print("  이전 데이터 없음 — 파일을 만들지 않음")
-        return
-    try:
-        prev = json.loads(OUT_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        return
-    prev["stale"] = True
-    prev["stale_reason"] = reason
-    prev["checked"] = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
-    OUT_PATH.write_text(json.dumps(prev, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("  ⚡ 이전 데이터 유지 + stale 표시")
-
-
 def main():
     print("🦠 HPAI 발생 현황 수집 시작\n")
     session = requests.Session()
     session.headers.update(HEADERS)
 
     try:
-        countries_meta = get_json(session, COUNTRY_URL)
+        countries_meta = get_json(session, COUNTRY_URL, "WAHIS 국가 목록")
         iso_by_name = {c["name"]: c.get("isoCode", "") for c in countries_meta}
         id_to_iso = {c["areaId"]: c.get("isoCode", "") for c in countries_meta}
 
         region_by_iso = {}
-        for reg in get_json(session, REGION_URL):
+        for reg in get_json(session, REGION_URL, "WAHIS 지역 목록"):
             for cid in reg.get("countryIds", []):
                 iso = id_to_iso.get(cid)
                 if iso:
@@ -259,7 +283,7 @@ def main():
         payload = build(events, iso_by_name, region_by_iso)
     except Exception as e:
         print("❌ 수집 실패: %s: %s" % (type(e).__name__, e))
-        keep_previous("%s: %s" % (type(e).__name__, e))
+        mark_stale(OUT_PATH, e)
         sys.exit(1)
 
     OUT_PATH.parent.mkdir(exist_ok=True)

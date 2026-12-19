@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -22,6 +23,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 import requests
+
+from collector_common import FetchError, mark_stale, request
 
 KST = timezone(timedelta(hours=9))
 OUT_PATH = Path("industry_news/latest.json")
@@ -89,10 +92,16 @@ def split_source(title: str, source: str) -> tuple[str, str]:
     return title.strip(), source
 
 
-def search(q: str) -> list[dict]:
+# 구글 뉴스는 짧은 시간에 요청이 몰리면 503을 낸다(2026-12-16에 24개 검색이 모두 503).
+# 검색 사이를 조금 띄우고, 실패한 검색만 잠시 쉰 뒤 한 번 더 돈다.
+SEARCH_GAP = 0.7        # 검색 사이 간격(초)
+SECOND_PASS_WAIT = 60   # 첫 바퀴에서 실패한 검색을 다시 돌기 전 쉬는 시간(초)
+
+
+def search(q: str, session=None) -> list[dict]:
     url = "https://news.google.com/rss/search?q=" + quote(q + " when:2d") + "&hl=ko&gl=KR&ceid=KR:ko"
-    r = requests.get(url, headers=HEADERS, timeout=30)
-    r.raise_for_status()
+    r = request(session, "GET", url, label=f"구글 뉴스 검색({q})", headers=HEADERS,
+                timeout=30, attempts=2, backoff=(4,))
     items = []
     for it in ET.fromstring(r.content).iter("item"):
         raw = (it.findtext("title") or "").strip()
@@ -365,6 +374,22 @@ def curate(items: list[dict], api_key: str | None) -> list[dict]:
     return picks[:MAX_PICKS]
 
 
+def run_searches(pairs, session, add, gap: float = None):
+    """(그룹, 검색어) 목록을 차례로 검색한다. (성공 수, [((그룹, 검색어), 오류)])를 돌려준다."""
+    gap = SEARCH_GAP if gap is None else gap
+    ok, errors = 0, []
+    for n, (group, q) in enumerate(pairs):
+        if n and gap:
+            time.sleep(gap)
+        try:
+            for it in search(q, session):
+                add(group, it)
+            ok += 1
+        except Exception as exc:   # 한 검색어의 실패(응답 오류·XML 깨짐)가 전체를 멈추지 않게
+            errors.append(((group, q), exc if isinstance(exc, FetchError) else f"{type(exc).__name__}: {exc}"))
+    return ok, errors
+
+
 def main() -> int:
     prev = {}
     if OUT_PATH.exists():
@@ -373,27 +398,34 @@ def main() -> int:
         except Exception:
             prev = {}
     found: dict[str, dict] = {}
-    ok = fail = 0
-    for group, queries in GROUPS:
-        for q in queries:
-            try:
-                for it in search(q):
-                    k = key_of(it["title"])
-                    cur = found.get(k)
-                    if cur is None:
-                        it["tags"] = tags_for(it["title"]) or [group]
-                        if group not in it["tags"]:
-                            it["tags"].append(group)
-                        found[k] = it
-                    elif group not in cur["tags"]:
-                        cur["tags"].append(group)
-                ok += 1
-            except Exception as exc:
-                fail += 1
-                print(f"::warning::검색 실패({q}): {type(exc).__name__}: {exc}")
-    print(f"검색 {ok}건 성공 / {fail}건 실패 · 새로 찾은 기사 {len(found)}건")
+
+    def add(group: str, it: dict):
+        k = key_of(it["title"])
+        cur = found.get(k)
+        if cur is None:
+            it["tags"] = tags_for(it["title"]) or [group]
+            if group not in it["tags"]:
+                it["tags"].append(group)
+            found[k] = it
+        elif group not in cur["tags"]:
+            cur["tags"].append(group)
+
+    session = requests.Session()
+    todo_q = [(group, q) for group, queries in GROUPS for q in queries]
+    ok, errors = run_searches(todo_q, session, add)
+    if errors:
+        print(f"검색 {len(errors)}건 실패 — {SECOND_PASS_WAIT}초 쉬고 실패한 검색만 다시 시도")
+        time.sleep(SECOND_PASS_WAIT)
+        ok2, errors = run_searches([gq for gq, _ in errors], session, add)
+        ok += ok2
+    for (_, q), exc in errors:
+        print(f"::warning::검색 실패({q}): {exc}")
+    print(f"검색 {ok}건 성공 / {len(errors)}건 실패 · 새로 찾은 기사 {len(found)}건")
     if ok == 0:
         print("모든 검색이 실패해 이전 값을 유지합니다")
+        first = errors[0][1] if errors else None
+        first = (f"HTTP {first.status}" if first.status else "요청 오류") if isinstance(first, FetchError) else (first or "검색 결과 없음")
+        mark_stale(OUT_PATH, f"구글 뉴스 검색 {len(errors)}건 모두 실패 — 첫 오류 {first}", indent=1)
         return 1
 
     cutoff = (datetime.now(KST) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d %H:%M")

@@ -32,6 +32,8 @@ import openpyxl
 import requests
 import xlrd
 
+from collector_common import mark_stale
+
 KST = timezone(timedelta(hours=9))
 OUT_PATH = Path("feed_production/latest.json")
 BASE = "https://www.mafra.go.kr"
@@ -165,6 +167,27 @@ def find_attachment(post: dict) -> tuple[str, str]:
     raise RuntimeError(f"생산실적 첨부파일을 찾지 못함: {post['title']}")
 
 
+# 생산이 없는 달을 표에 '-'·'－'·'—'처럼 적기도 한다(질소저감사료 줄 등). 이건 0톤이다.
+_ZERO_MARKS = {"-", "－", "—", "–", "−", "‐"}
+
+
+def _cell_tons(value, label: str, month: int):
+    """표 한 칸 → 톤(float). 빈칸은 None, 대시는 0, 그 밖의 글자는 어느 칸인지 밝혀 멈춘다."""
+    if value is None:
+        return None
+    if isinstance(value, (int, float)):
+        return round(float(value), 2)
+    text = str(value).strip().replace(",", "")
+    if not text:
+        return None
+    if text in _ZERO_MARKS:
+        return 0.0
+    try:
+        return round(float(text), 2)
+    except ValueError:
+        raise RuntimeError(f"숫자가 아닌 칸(양식 변경?): {label} {month}월 = {value!r}") from None
+
+
 def _parse_rows(sheet_rows, expect_year: int, expect_month: int) -> tuple[int, dict[str, list]]:
     """(자료 마지막 달, {항목명: 1~12월 톤}) — 아직 안 온 달은 None."""
     year = month = None
@@ -182,7 +205,7 @@ def _parse_rows(sheet_rows, expect_year: int, expect_month: int) -> tuple[int, d
     if missing:
         raise RuntimeError(f"표에서 항목을 찾지 못함(양식 변경?): {missing}")
     return month, {
-        label: [round(float(v), 2) if i < month and v not in ("", None) else None
+        label: [_cell_tons(v, label, i + 1) if i < month else None
                 for i, v in enumerate(values)]
         for label, values in rows.items()
     }
@@ -231,20 +254,6 @@ def fetch_year(posts: list[dict], year: int) -> dict:
             "file": file_name, "rows": rows, "groups": group_series(rows)}
 
 
-def keep_previous(reason: str):
-    if not OUT_PATH.exists():
-        print("  이전 데이터 없음 — 파일을 만들지 않음")
-        return
-    try:
-        prev = json.loads(OUT_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        return
-    prev["stale"] = True
-    prev["stale_reason"] = reason
-    OUT_PATH.write_text(json.dumps(prev, ensure_ascii=False, indent=1), encoding="utf-8")
-    print("  ⚡ 이전 데이터 유지 + stale 표시")
-
-
 def main():
     print("🌾 배합사료 생산실적 수집 시작\n")
     try:
@@ -256,7 +265,7 @@ def main():
         prev = fetch_year(posts, latest_year - 1)
     except Exception as e:
         print(f"❌ 수집 실패: {type(e).__name__}: {e}")
-        keep_previous(f"{type(e).__name__}: {e}")
+        mark_stale(OUT_PATH, e, indent=1)
         sys.exit(1)
 
     payload = {
