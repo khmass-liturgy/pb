@@ -39,6 +39,7 @@ jobs:
         run: python scripts/fetch_industry_news.py
 
       - name: 결과 커밋
+        id: commit
         # 브랜치에서 수동 실행하면 시험 실행 — 커밋·업로드는 기본 브랜치에서만
         if: github.ref_name == github.event.repository.default_branch
         env:
@@ -58,7 +59,8 @@ jobs:
           exit 1
 
       - name: Firebase Storage 업로드 (저장소 비공개 대비)
-        if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
+        # 커밋(또는 '변경 없음')이 끝난 자료만 올린다 — 검증 실패·푸시 실패로 git에 없는 자료가 Firebase로만 나가지 않게
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
         continue-on-error: true
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
