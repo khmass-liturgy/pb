@@ -42,6 +42,14 @@ BUCKET = "chicken-dx.firebasestorage.app"
 OBJECT = "public_content/hpai_news/latest.json"
 LEGACY = Path("hpai_news/news.json")      # Firebase에 아직 한 번도 발행되지 않았을 때의 시작점(화면의 이전 로직과 같다)
 SEEN_KEEP = 400
+# 국내 가금 방역 소식만 — 외국 지역 소식을 한국어로 옮겨 싣는 매체는 뺀다(2026-12-20 베트남 하띤성 기사가 올라옴)
+FOREIGN_SOURCES = re.compile(r"Vietnam\.vn|VnExpress|Thanh\s*Nien|Vietnam\s*Plus|베트남", re.I)
+
+
+def unwanted(title: str, source: str = "") -> bool:
+    """옛 기사 재게재(서울Pn 등)이거나 외국 지역 소식 매체."""
+    src = source or (re.search(r"\s-\s([^-]+)$", title or "") or [None, ""])[1]
+    return is_repost(source, title) or bool(src and FOREIGN_SOURCES.search(src))
 SIMILARITY = 0.55
 
 
@@ -78,7 +86,7 @@ def search(keyword: str) -> list[dict]:
             ts = parsedate_to_datetime(it.findtext("pubDate")).astimezone(KST)
         except Exception:
             continue
-        if title and (datetime.now(KST) - ts) <= timedelta(days=LOOKBACK_DAYS) and relevant(title) and not is_repost(src):
+        if title and (datetime.now(KST) - ts) <= timedelta(days=LOOKBACK_DAYS) and relevant(title) and not unwanted(title, src):
             out.append({"title": title, "source": src, "link": it.findtext("link") or "", "ts": ts})
     out.sort(key=lambda i: i["ts"], reverse=True)
     return out
@@ -132,13 +140,13 @@ def main() -> int:
     must = [w for w in once.split() if KEYWORD not in w and w.upper() != "AI"]
 
     # 예전에 자동 등록된 옛 보도자료 재게재(서울Pn 등)는 지난 소식이므로 내린다(2026-12-19 남원 육용종계·춘천 H7N7)
-    keep = [it for it in items if not (it.get("auto") and is_repost("", it.get("title", "")))]
+    keep = [it for it in items if not (it.get("auto") and unwanted(it.get("title", "")))]
     if len(keep) != len(items):
         for it in items:
             if it not in keep:
                 print("옛 기사 재게재 소식 삭제:", it.get("title", ""))
         items = data["items"] = keep
-        if auto.get("lastTitle") and is_repost("", auto["lastTitle"]):    # 오늘 올린 것이 그런 기사였으면 오늘 몫을 다시 고른다
+        if auto.get("lastTitle") and unwanted(auto["lastTitle"]):    # 오늘 올린 것이 그런 기사였으면 오늘 몫을 다시 고른다
             auto.update({"lastTitle": "", "lastPostDate": "", "lastStatus": "옛 기사 삭제 — 다시 고름"})
         data["auto"] = auto
         blob.upload_from_string(json.dumps(data, ensure_ascii=False, indent=1), content_type="application/json")
