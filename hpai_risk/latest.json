@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 11:32 KST",
+  "updated": "2026-12-20 11:04 KST",
   "window_days": 180,
   "source": "WOAH WAHIS (세계동물보건기구 공식 신고)",
   "url": "https://wahis.woah.org/#/event-management",
@@ -13,11 +13,11 @@
   },
   "regions": [
     {
-      "countries": 27,
-      "total": 108,
+      "countries": 28,
+      "total": 109,
       "poultry": 37,
-      "wild": 71,
-      "ongoing": 51,
+      "wild": 72,
+      "ongoing": 52,
       "name": "Europe",
       "top": [
         "Germany",
@@ -76,17 +76,6 @@
         "Heard and McDonald Islands",
         "New Zealand"
       ]
-    },
-    {
-      "countries": 1,
-      "total": 1,
-      "poultry": 0,
-      "wild": 1,
-      "ongoing": 1,
-      "name": "Middle East",
-      "top": [
-        "Cyprus"
-      ]
     }
   ],
   "flyway": {
@@ -109,7 +98,7 @@
         "latest": "2026-11-12",
         "first": "2025-12-09",
         "total": 9,
-        "days_since": 37,
+        "days_since": 38,
         "level": "ongoing"
       },
       {
@@ -123,7 +112,7 @@
         "latest": "2026-11-27",
         "first": "2025-03-16",
         "total": 9,
-        "days_since": 22,
+        "days_since": 23,
         "level": "ongoing"
       },
       {
@@ -137,7 +126,7 @@
         "latest": "2026-09-15",
         "first": "2022-01-06",
         "total": 7,
-        "days_since": 95,
+        "days_since": 96,
         "level": "ongoing"
       },
       {
@@ -151,7 +140,7 @@
         "latest": "2026-12-17",
         "first": "2021-12-30",
         "total": 5,
-        "days_since": 2,
+        "days_since": 3,
         "level": "ongoing"
       },
       {
@@ -165,7 +154,7 @@
         "latest": "2026-12-12",
         "first": "2026-11-02",
         "total": 3,
-        "days_since": 7,
+        "days_since": 8,
         "level": "ongoing"
       },
       {
@@ -179,7 +168,7 @@
         "latest": "2026-12-14",
         "first": "2026-10-28",
         "total": 2,
-        "days_since": 5,
+        "days_since": 6,
         "level": "recent"
       },
       {
@@ -193,7 +182,7 @@
         "latest": "2026-11-17",
         "first": "2025-07-10",
         "total": 2,
-        "days_since": 32,
+        "days_since": 33,
         "level": "ongoing"
       },
       {
@@ -207,7 +196,7 @@
         "latest": "2026-10-02",
         "first": "2026-06-15",
         "total": 1,
-        "days_since": 78,
+        "days_since": 79,
         "level": "recent"
       },
       {
@@ -221,7 +210,7 @@
         "latest": "2026-10-06",
         "first": "2026-09-21",
         "total": 1,
-        "days_since": 74,
+        "days_since": 75,
         "level": "recent"
       },
       {
@@ -235,7 +224,7 @@
         "latest": "2026-11-11",
         "first": "2026-05-07",
         "total": 1,
-        "days_since": 38,
+        "days_since": 39,
         "level": "recent"
       },
       {
@@ -249,7 +238,7 @@
         "latest": "2026-11-13",
         "first": "2026-07-08",
         "total": 1,
-        "days_since": 36,
+        "days_since": 37,
         "level": "recent"
       },
       {
@@ -263,7 +252,7 @@
         "latest": "2026-07-02",
         "first": "2025-12-21",
         "total": 1,
-        "days_since": 170,
+        "days_since": 171,
         "level": "quiet"
       }
     ]
@@ -279,7 +268,7 @@
     "latest": "2026-11-27",
     "first": "2025-03-16",
     "total": 9,
-    "days_since": 22,
+    "days_since": 23,
     "level": "ongoing"
   },
   "countries": [
@@ -294,7 +283,7 @@
       "latest": "2026-12-13",
       "first": "2024-11-04",
       "total": 24,
-      "days_since": 6,
+      "days_since": 7,
       "level": "ongoing"
     },
     {
@@ -308,7 +297,7 @@
       "latest": "2026-12-14",
       "first": "2025-09-16",
       "total": 24,
-      "days_since": 5,
+      "days_since": 6,
       "level": "ongoing"
     },
     {
@@ -322,7 +311,7 @@
       "latest": "2026-11-24",
       "first": "2026-03-04",
       "total": 12,
-      "days_since": 25,
+      "days_since": 26,
       "level": "ongoing"
     },
     {
@@ -336,7 +325,7 @@
       "latest": "2026-11-12",
       "first": "2025-12-09",
       "total": 9,
-      "days_since": 37,
+      "days_since": 38,
       "level": "ongoing"
     },
     {
@@ -350,7 +339,7 @@
       "latest": "2026-11-27",
       "first": "2025-03-16",
       "total": 9,
-      "days_since": 22,
+      "days_since": 23,
       "level": "ongoing"
     },
     {
@@ -364,7 +353,7 @@
       "latest": "2026-12-17",
       "first": "2025-01-16",
       "total": 8,
-      "days_since": 2,
+      "days_since": 3,
       "level": "ongoing"
     },
     {
@@ -378,7 +367,7 @@
       "latest": "2026-09-15",
       "first": "2022-01-06",
       "total": 7,
-      "days_since": 95,
+      "days_since": 96,
       "level": "ongoing"
     },
     {
@@ -392,7 +381,7 @@
       "latest": "2026-12-09",
       "first": "2025-09-09",
       "total": 6,
-      "days_since": 10,
+      "days_since": 11,
       "level": "ongoing"
     },
     {
@@ -406,7 +395,7 @@
       "latest": "2026-12-14",
       "first": "2025-03-03",
       "total": 5,
-      "days_since": 5,
+      "days_since": 6,
       "level": "ongoing"
     },
     {
@@ -420,7 +409,7 @@
       "latest": "2026-12-14",
       "first": "2026-03-03",
       "total": 5,
-      "days_since": 5,
+      "days_since": 6,
       "level": "ongoing"
     },
     {
@@ -434,7 +423,7 @@
       "latest": "2026-12-17",
       "first": "2021-12-30",
       "total": 5,
-      "days_since": 2,
+      "days_since": 3,
       "level": "ongoing"
     },
     {
@@ -448,7 +437,7 @@
       "latest": "2026-12-11",
       "first": "2025-09-29",
       "total": 4,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -462,7 +451,7 @@
       "latest": "2026-11-26",
       "first": "2025-07-16",
       "total": 4,
-      "days_since": 23,
+      "days_since": 24,
       "level": "ongoing"
     },
     {
@@ -476,7 +465,7 @@
       "latest": "2026-12-08",
       "first": "2026-06-03",
       "total": 4,
-      "days_since": 11,
+      "days_since": 12,
       "level": "ongoing"
     },
     {
@@ -490,7 +479,7 @@
       "latest": "2026-12-10",
       "first": "2023-03-07",
       "total": 4,
-      "days_since": 9,
+      "days_since": 10,
       "level": "ongoing"
     },
     {
@@ -504,7 +493,7 @@
       "latest": "2026-10-15",
       "first": "2022-04-06",
       "total": 3,
-      "days_since": 65,
+      "days_since": 66,
       "level": "ongoing"
     },
     {
@@ -518,7 +507,7 @@
       "latest": "2026-11-10",
       "first": "2026-03-14",
       "total": 3,
-      "days_since": 39,
+      "days_since": 40,
       "level": "recent"
     },
     {
@@ -532,7 +521,7 @@
       "latest": "2026-12-12",
       "first": "2026-11-02",
       "total": 3,
-      "days_since": 7,
+      "days_since": 8,
       "level": "ongoing"
     },
     {
@@ -546,7 +535,7 @@
       "latest": "2026-11-13",
       "first": "2026-02-02",
       "total": 3,
-      "days_since": 36,
+      "days_since": 37,
       "level": "ongoing"
     },
     {
@@ -560,7 +549,7 @@
       "latest": "2026-12-15",
       "first": "2025-07-03",
       "total": 3,
-      "days_since": 4,
+      "days_since": 5,
       "level": "ongoing"
     },
     {
@@ -574,7 +563,7 @@
       "latest": "2026-12-14",
       "first": "2026-10-28",
       "total": 2,
-      "days_since": 5,
+      "days_since": 6,
       "level": "recent"
     },
     {
@@ -588,7 +577,7 @@
       "latest": "2026-10-12",
       "first": "2025-02-26",
       "total": 2,
-      "days_since": 68,
+      "days_since": 69,
       "level": "recent"
     },
     {
@@ -602,7 +591,7 @@
       "latest": "2026-11-17",
       "first": "2025-07-10",
       "total": 2,
-      "days_since": 32,
+      "days_since": 33,
       "level": "ongoing"
     },
     {
@@ -616,7 +605,7 @@
       "latest": "2026-12-09",
       "first": "2026-06-12",
       "total": 2,
-      "days_since": 10,
+      "days_since": 11,
       "level": "ongoing"
     },
     {
@@ -630,7 +619,7 @@
       "latest": "2026-07-13",
       "first": "2025-05-08",
       "total": 2,
-      "days_since": 159,
+      "days_since": 160,
       "level": "quiet"
     },
     {
@@ -644,7 +633,7 @@
       "latest": "2026-12-14",
       "first": "2025-02-17",
       "total": 2,
-      "days_since": 5,
+      "days_since": 6,
       "level": "ongoing"
     },
     {
@@ -658,7 +647,7 @@
       "latest": "2026-12-07",
       "first": "2025-10-15",
       "total": 2,
-      "days_since": 12,
+      "days_since": 13,
       "level": "ongoing"
     },
     {
@@ -672,7 +661,7 @@
       "latest": "2026-12-16",
       "first": "2025-09-20",
       "total": 2,
-      "days_since": 3,
+      "days_since": 4,
       "level": "ongoing"
     },
     {
@@ -686,7 +675,7 @@
       "latest": "2026-10-27",
       "first": "2026-03-02",
       "total": 2,
-      "days_since": 53,
+      "days_since": 54,
       "level": "recent"
     },
     {
@@ -700,7 +689,7 @@
       "latest": "2026-11-21",
       "first": "2025-10-06",
       "total": 2,
-      "days_since": 28,
+      "days_since": 29,
       "level": "ongoing"
     },
     {
@@ -714,7 +703,7 @@
       "latest": "2026-10-29",
       "first": "2023-03-05",
       "total": 2,
-      "days_since": 51,
+      "days_since": 52,
       "level": "ongoing"
     },
     {
@@ -728,7 +717,7 @@
       "latest": "2026-11-26",
       "first": "2025-05-01",
       "total": 2,
-      "days_since": 23,
+      "days_since": 24,
       "level": "ongoing"
     },
     {
@@ -742,7 +731,7 @@
       "latest": "2026-10-20",
       "first": "2026-10-09",
       "total": 1,
-      "days_since": 60,
+      "days_since": 61,
       "level": "ongoing"
     },
     {
@@ -756,7 +745,7 @@
       "latest": "2026-10-02",
       "first": "2026-06-15",
       "total": 1,
-      "days_since": 78,
+      "days_since": 79,
       "level": "recent"
     },
     {
@@ -770,7 +759,7 @@
       "latest": "2026-09-15",
       "first": "2025-09-23",
       "total": 1,
-      "days_since": 95,
+      "days_since": 96,
       "level": "quiet"
     },
     {
@@ -784,7 +773,7 @@
       "latest": "2026-07-03",
       "first": "2026-06-12",
       "total": 1,
-      "days_since": 169,
+      "days_since": 170,
       "level": "quiet"
     },
     {
@@ -798,7 +787,7 @@
       "latest": "2026-12-04",
       "first": "2025-12-08",
       "total": 1,
-      "days_since": 15,
+      "days_since": 16,
       "level": "ongoing"
     },
     {
@@ -812,7 +801,7 @@
       "latest": "2026-11-19",
       "first": "2025-10-07",
       "total": 1,
-      "days_since": 30,
+      "days_since": 31,
       "level": "ongoing"
     },
     {
@@ -826,7 +815,7 @@
       "latest": "2026-10-06",
       "first": "2026-09-21",
       "total": 1,
-      "days_since": 74,
+      "days_since": 75,
       "level": "recent"
     },
     {
@@ -840,7 +829,7 @@
       "latest": "2026-11-11",
       "first": "2026-05-07",
       "total": 1,
-      "days_since": 38,
+      "days_since": 39,
       "level": "recent"
     },
     {
@@ -854,13 +843,13 @@
       "latest": "2026-08-11",
       "first": "2026-06-18",
       "total": 1,
-      "days_since": 130,
+      "days_since": 131,
       "level": "quiet"
     },
     {
       "name": "Cyprus",
       "iso": "CYP",
-      "region": "Middle East",
+      "region": "Europe",
       "eaaf": false,
       "poultry": 0,
       "wild": 1,
@@ -868,7 +857,7 @@
       "latest": "2026-10-06",
       "first": "2026-09-23",
       "total": 1,
-      "days_since": 74,
+      "days_since": 75,
       "level": "ongoing"
     },
     {
@@ -882,7 +871,7 @@
       "latest": "2026-07-23",
       "first": "2026-07-09",
       "total": 1,
-      "days_since": 149,
+      "days_since": 150,
       "level": "quiet"
     },
     {
@@ -896,7 +885,7 @@
       "latest": "2026-12-05",
       "first": "2025-12-02",
       "total": 1,
-      "days_since": 14,
+      "days_since": 15,
       "level": "ongoing"
     },
     {
@@ -910,7 +899,7 @@
       "latest": "2026-12-10",
       "first": "2024-10-24",
       "total": 1,
-      "days_since": 9,
+      "days_since": 10,
       "level": "ongoing"
     },
     {
@@ -924,7 +913,7 @@
       "latest": "2026-06-29",
       "first": "2026-01-03",
       "total": 1,
-      "days_since": 173,
+      "days_since": 174,
       "level": "quiet"
     },
     {
@@ -938,7 +927,7 @@
       "latest": "2026-12-10",
       "first": "2025-07-19",
       "total": 1,
-      "days_since": 9,
+      "days_since": 10,
       "level": "ongoing"
     },
     {
@@ -952,7 +941,7 @@
       "latest": "2026-12-18",
       "first": "2025-10-05",
       "total": 1,
-      "days_since": 1,
+      "days_since": 2,
       "level": "ongoing"
     },
     {
@@ -966,7 +955,7 @@
       "latest": "2026-12-08",
       "first": "2025-12-31",
       "total": 1,
-      "days_since": 11,
+      "days_since": 12,
       "level": "ongoing"
     },
     {
@@ -980,7 +969,7 @@
       "latest": "2026-07-01",
       "first": "2025-10-21",
       "total": 1,
-      "days_since": 171,
+      "days_since": 172,
       "level": "quiet"
     },
     {
@@ -994,7 +983,7 @@
       "latest": "2026-11-05",
       "first": "2026-01-14",
       "total": 1,
-      "days_since": 44,
+      "days_since": 45,
       "level": "ongoing"
     },
     {
@@ -1008,7 +997,7 @@
       "latest": "2026-10-09",
       "first": "2025-12-10",
       "total": 1,
-      "days_since": 71,
+      "days_since": 72,
       "level": "ongoing"
     },
     {
@@ -1022,7 +1011,7 @@
       "latest": "2026-11-13",
       "first": "2026-07-08",
       "total": 1,
-      "days_since": 36,
+      "days_since": 37,
       "level": "recent"
     },
     {
@@ -1036,7 +1025,7 @@
       "latest": "2026-09-22",
       "first": "2020-12-17",
       "total": 1,
-      "days_since": 88,
+      "days_since": 89,
       "level": "ongoing"
     },
     {
@@ -1050,7 +1039,7 @@
       "latest": "2026-10-24",
       "first": "2026-10-03",
       "total": 1,
-      "days_since": 56,
+      "days_since": 57,
       "level": "ongoing"
     },
     {
@@ -1064,7 +1053,7 @@
       "latest": "2026-10-23",
       "first": "2026-10-20",
       "total": 1,
-      "days_since": 57,
+      "days_since": 58,
       "level": "ongoing"
     },
     {
@@ -1078,7 +1067,7 @@
       "latest": "2026-12-09",
       "first": "2026-10-08",
       "total": 1,
-      "days_since": 10,
+      "days_since": 11,
       "level": "recent"
     },
     {
@@ -1092,7 +1081,7 @@
       "latest": "2026-12-07",
       "first": "2026-11-23",
       "total": 1,
-      "days_since": 12,
+      "days_since": 13,
       "level": "ongoing"
     },
     {
@@ -1106,7 +1095,7 @@
       "latest": "2026-12-04",
       "first": "2023-10-07",
       "total": 1,
-      "days_since": 15,
+      "days_since": 16,
       "level": "ongoing"
     },
     {
@@ -1120,7 +1109,7 @@
       "latest": "2026-12-09",
       "first": "2026-09-09",
       "total": 1,
-      "days_since": 10,
+      "days_since": 11,
       "level": "ongoing"
     },
     {
@@ -1134,7 +1123,7 @@
       "latest": "2026-07-19",
       "first": "2026-07-01",
       "total": 1,
-      "days_since": 153,
+      "days_since": 154,
       "level": "ongoing"
     },
     {
@@ -1148,7 +1137,7 @@
       "latest": "2026-10-02",
       "first": "2026-09-04",
       "total": 1,
-      "days_since": 78,
+      "days_since": 79,
       "level": "recent"
     },
     {
@@ -1162,7 +1151,7 @@
       "latest": "2026-07-02",
       "first": "2025-12-21",
       "total": 1,
-      "days_since": 170,
+      "days_since": 171,
       "level": "quiet"
     }
   ],
