@@ -1,6 +1,107 @@
 {
- "updated": "2026-12-14 18:48 KST",
+ "updated": "2026-12-21 09:52 KST",
  "weeks": [
+  {
+   "week": "2026-12-21",
+   "items": [
+    {
+     "id": "pmid:43212626",
+     "title": "ND genotype VII.1.1 공격접종 시험: 백신 병용요법 비교(육계)",
+     "species": "육계",
+     "topic": "백신·면역",
+     "cls": "paper",
+     "evidence": "백신 실험 감염(공격접종) 시험",
+     "new": [
+      "생독(Hitchner B1/LaSota)+불활화 백신 병용, 유전형매칭 백신(Penta-Pro/LaSota) 포함 프로그램(7일령 1차, 17일령 생독 부스터)이 15~17일령 velogenic genotype VII.1.1 공격접종 후 생존율 100%·임상증상 없음(비접종 대조군은 100% 폐사)",
+      "병용+유전형매칭군이 genotype VII 항원 대비 HI 항체가 7.5 log2로 가장 높았고 바이러스 배출도 유의하게 감소",
+      "병용군 최종 체중 2240g로 생산성 우수, 조직병리 병변도 최소 수준"
+     ],
+     "why": [
+      "현재 유행 중인 velogenic ND genotype VII.1.1에 대해 생독 단독·불활화 단독보다 병용+유전형매칭 프로그램이 임상·바이러스·조직학적으로 우월한 방어를 제공함을 시사"
+     ],
+     "caution": [
+      "7일령 1차접종-17일령 부스터-15/17일령 공격접종이라는 특정 스케줄에서의 결과이며 현장 접종일정과 다를 수 있음",
+      "유전형 매칭 백신(Penta-Pro 등)의 국내 허가·입수 가능 여부는 초록만으로는 확인할 수 없음"
+     ],
+     "limits": [
+      "실험실 통제조건 하 공격접종 시험으로, 군당 마리수가 적고(총 100~120마리를 5~6군 분할) 단일 연구에 불과",
+      "공격접종 후 관찰기간이 10일로 제한적"
+     ],
+     "origTitle": "Protective efficacy of vaccination regimens with live and/or inactivated vaccines against challenge with velogenic newcastle disease virus genotype VII.1.1 in commercial broilers.",
+     "publisher": "Irish veterinary journal",
+     "date": "2026-12-14",
+     "url": "https://doi.org/10.1186/s13620-026-00369-9",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43212626/"
+    },
+    {
+     "id": "pmid:43194964",
+     "title": "EU ND(뉴캐슬병) 2023~2026 역학현황 및 백신 평가(EFSA)",
+     "species": "공통",
+     "topic": "변이·역학",
+     "cls": "paper",
+     "evidence": "정부 감시 보고서(EFSA 역학평가)",
+     "new": [
+      "2023년 1월~2026년 8월 EU에서 ND 560건 발생, 이 중 528건이 genotype VII(가금 273건, 사육조류 255건)이며 주로 폴란드·체코·독일·스페인에서 보고",
+      "가금 발생은 대부분 백신접종 농장에서, 사육조류(전시·애완조류) 발생은 대부분 비접종 농가에서 보고됨",
+      "EU 승인 백신 중 genotype VII 매칭 백신은 없으며, 유전형 매칭 여부가 폐사 방어력에는 뚜렷한 차이를 주지 않았으나 매칭 백신이 바이러스 배출 감소에는 더 효과적이라는 제한적 근거 있음"
+     ],
+     "why": [
+      "백신접종 농장에서도 다수 발생이 보고되어, 접종만으로 임상검사에 의존할 경우 감염 간과 위험이 있음을 시사",
+      "조기·고수준·지속적 군면역 확보 및 접종 프로그램의 올바른 설계·실행이 방어력에 핵심임을 정부기관이 재확인"
+     ],
+     "caution": [
+      "백신접종 농장 발생 다수가 백신 무용론을 의미하지 않으며, 프로그램 설계·실행·감염압 등 복합요인으로 해석해야 함(원문 강조)",
+      "접종 농가 대비 비접종 농가의 모수가 불명확하여 특정 위험패턴은 도출되지 않았음이 명시됨"
+     ],
+     "limits": [
+      "EU 역내 감시자료로 국내 상황과 직접 비교는 어려움",
+      "야생조류 등의 역할은 불확실하다고 명시됨",
+      "지속적 전파(transmission) 차단에 대한 근거는 매우 제한적이라고 명시됨"
+     ],
+     "origTitle": "Newcastle disease - Epidemiological situation in the EU in 2023-2026 and available vaccines.",
+     "publisher": "EFSA journal. European Food Safety Authority",
+     "date": "2026-12-14",
+     "url": "https://doi.org/10.2903/j.efsa.2026.11362",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43194964/"
+    },
+    {
+     "id": "pmid:43192432",
+     "title": "중국 IBV 현장분리주 YC02(GI-22)·YC03(GI-19) 병원성 비교",
+     "species": "산란계",
+     "topic": "변이·역학",
+     "cls": "paper",
+     "evidence": "실험감염 기반 병원성 비교 연구",
+     "new": [
+      "백신접종 산란계 농장에서 분리된 YC02(GI-22), YC03(GI-19)를 1일령 SPF 병아리에 접종한 결과 두 균주 모두 호흡기 증상과 10% 폐사율 유발",
+      "YC03(GI-19)은 임상점수·기관섬모정체가 더 심하고 구인두 바이러스 배출량이 높았던 반면, YC02(GI-22)는 임상증상은 경미하나 7일째 호흡기 조직 내 바이러스 RNA가 더 오래 지속되고 파브리시우스낭에서도 지속 검출",
+      "신장 병변도 균주별로 상이(YC03군: 신장비대·창백, YC02군: 요산염 침착)"
+     ],
+     "why": [
+      "동일 지역·시기에 공존하는 IBV 계통 간에도 병원성·조직친화성이 크게 다르므로, 유전형만이 아닌 임상형 수준의 지속적 현장 모니터링이 필요함",
+      "GI-22 균주가 파브리시우스낭에서 검출된 점은 면역장기 영향 가능성을 시사하여 백신·진단 전략 수립 시 참고할 만함"
+     ],
+     "caution": [
+      "본 분리주는 '백신접종된' 산란계 농장 유래이므로 국내 유행주와 유전형·병원성이 다를 수 있어 직접 적용에 주의",
+      "SPF 병아리 실험 결과로 상업용 산란계·육계의 실제 면역·사양 조건과는 차이가 있을 수 있음"
+     ],
+     "limits": [
+      "단일 지역(중국 옌청 추정) 및 균주 각 1종씩만 비교한 소규모 실험으로 일반화에 제한이 있음",
+      "실험감염 연구로 현장 역학자료가 아님",
+      "백신 교차방어 효능에 대한 데이터는 초록만으로는 확인할 수 없음"
+     ],
+     "origTitle": "Phylogenetic characterization and comparative pathogenicity of infectious bronchitis virus field isolates YC02 (GI-22) and YC03 (GI-19) in China.",
+     "publisher": "Veterinary microbiology",
+     "date": "2026-12-13",
+     "url": "https://doi.org/10.1016/j.vetmic.2026.111336",
+     "pubmed": "https://pubmed.ncbi.nlm.nih.gov/43192432/"
+    }
+   ],
+   "checkpoints": [
+    "ND 백신 프로그램이 생독 단독 또는 불활화 단독인지 확인하고, 가능하면 병용(프라이밍+부스터)+유전형매칭 조합 여부를 검토한다.",
+    "백신접종 농장이라도 ND 의심 시 임상검사만으로 판단하지 말고 실험실 배출검사 등을 병행한다(EU 사례상 접종 농장 발생 다수).",
+    "IB 백신 프로그램이 현지 유행 중인 GI-19/GI-22 등 유전형을 커버하는지, 산란계군에서 파브리시우스낭·신장 병변 등 임상·병리 소견을 추가 모니터링한다."
+   ]
+  },
   {
    "week": "2026-12-14",
    "items": [
