@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20 12:01 KST",
+  "updated": "2026-12-21 12:25 KST",
   "stale": {},
   "egg": {
     "label": "계란 산지가격",
@@ -86,10 +86,6 @@
       },
       {
         "date": "2026-11-23",
-        "value": 1660
-      },
-      {
-        "date": "2026-11-20",
         "value": 1660
       }
     ]
@@ -180,10 +176,6 @@
       {
         "date": "2026-11-23",
         "value": 1638
-      },
-      {
-        "date": "2026-11-20",
-        "value": 1615
       }
     ]
   },
@@ -271,10 +263,6 @@
       {
         "date": "2026-11-23",
         "value": 1762
-      },
-      {
-        "date": "2026-11-20",
-        "value": 1100
       }
     ]
   },
@@ -420,12 +408,6 @@
         "large": null,
         "medium": 1100,
         "small": null
-      },
-      {
-        "date": "2026-11-20",
-        "large": 1100,
-        "medium": null,
-        "small": null
       }
     ]
   },
@@ -466,6 +448,12 @@
       }
     },
     "rows": [
+      {
+        "date": "2026-12-21",
+        "female_calf": null,
+        "male_calf": null,
+        "farm_receipt_600kg": null
+      },
       {
         "date": "2026-12-18",
         "female_calf": null,
@@ -585,12 +573,6 @@
         "female_calf": 3569,
         "male_calf": 5058,
         "farm_receipt_600kg": 6147
-      },
-      {
-        "date": "2026-11-20",
-        "female_calf": null,
-        "male_calf": null,
-        "farm_receipt_600kg": 8003
       }
     ]
   },
