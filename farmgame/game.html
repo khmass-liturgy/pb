@@ -493,20 +493,22 @@ const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
 const rnd=Math.random;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* ── 소리(산란계·육계 게임, 2026-12-23 소유자 요청) ──
-   assets/sound/ 의 짧은 mp3(소유자가 준 닭 소리 3개에서 잘라 냄, 모노 48kbps): 병아리 삐약 배경(1~7주령)·닭장 배경(8주령~),
+   assets/sound/ 의 짧은 mp3(소유자가 준 닭 소리 3개에서 잘라 냄, 모노 48kbps): 닭장 배경(산란계 8주령~),
    알 낳은 꼬꼬댁(산란 중 한 주 보내기), 꼬꼬(급이), 놀람(쥐·아픈 닭·질병). 브라우저는 사용자가 한 번 누른 뒤에만 소리를 내므로
    첫 터치에서 켠다. 🔊/🔇 버튼(localStorage kkokko-sound), 창을 닫거나 다른 앱으로 가면 멈춘다.
    육계는 다 커도 33일령의 어린 닭이라 알 낳은 소리·수탉 소리를 쓰지 않고 br-* 파일을 쓴다: br-chicks(1~14일령 육추 배경)·
-   br-barn(15일령~ 계사 배경)·br-peep(급이)·br-alarm(쥐·아픈 닭·질병). 출처는 assets/sound/SOURCES.txt. */
+   br-barn(15일령~ 계사 배경)·br-peep(급이)·br-alarm(쥐·아픈 닭·질병). 산란계 1~7주령 병아리도 br-* 를 쓴다(어미닭 소리가
+   섞인 옛 chicks.mp3 는 소유자 요청으로 뺌). 출처는 assets/sound/SOURCES.txt. */
 const SND_BASE=(/\/farmgame\//.test(location.pathname)?'../':'')+'assets/sound/';
 const SND={on:LS.get('kkokko-sound',true)!==false,a:{},amb:null,ambKey:'',unlocked:false,last:{}};
 function sndGet(k){if(!SND.a[k]){const a=new Audio(SND_BASE+k+'.mp3');a.preload='auto';SND.a[k]=a}return SND.a[k]}
 function sndActive(){return SND.on&&SND.unlocked&&!!S&&!$('#gameView').hidden&&!document.hidden}
-const SND_BR={cluck:'br-peep',alarm:'br-alarm'};      // 육계 게임에서는 같은 상황에 어린 닭 소리를 쓴다
-const sndBed=()=>S.mode==='layer'?(S.day<8?'chicks':'hens-barn'):(S.day<15?'br-chicks':'br-barn');
+const SND_BR={cluck:'br-peep',alarm:'br-alarm'};      // 어린 닭(육계 · 산란계 1~7주령)일 때 같은 상황에 쓰는 소리
+const sndYoung=()=>S.mode==='broiler'||S.day<8;
+const sndBed=()=>S.mode==='layer'?(sndYoung()?'br-chicks':'hens-barn'):(S.day<15?'br-chicks':'br-barn');
 function sndPlay(k,vol){
   if(!sndActive())return;
-  if(S.mode==='broiler')k=SND_BR[k]||k;
+  if(sndYoung())k=SND_BR[k]||k;
   const now=Date.now();if(now-(SND.last[k]||0)<1500)return;SND.last[k]=now;      // 같은 소리가 겹쳐 시끄럽지 않게
   try{const a=sndGet(k).cloneNode();a.volume=vol==null?.8:vol;a.play().catch(()=>{})}catch(e){}
 }
