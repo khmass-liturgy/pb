@@ -32003,6 +32003,7 @@ function renderHeaderSolarTerm(now){
 // go: {tab} 일반 탭으로 / {premium:"메뉴key"} 유료서비스의 그 화면으로(승인·로그인 안내는 그 화면이 처리) / {premium:"vaccine", vaccineView:"guide"} 처럼 보기까지 지정.
 const NEW_FEATURE_DAYS = 21;
 const NEW_FEATURES = [
+  { key:"fgreal3d", date:"2026-12-23", label:"🐔 닭 키우기 게임 3D 닭·계사를 사실적으로 새로 그렸어요 — 깃털·볏·걸음걸이, 왕겨 깔짚과 실내 조명", where:"유료서비스 · 산란계 키우기", go:{ premium:"farmgame_layer" } },
   { key:"fgsoundbr", date:"2026-12-23", label:"🔊 육계 키우기 게임에도 병아리 소리 — 1~14일령 삐약삐약, 15일령부터 계사 소리 (🔊 버튼으로 끄기)", where:"유료서비스 · 육계 키우기", go:{ premium:"farmgame_broiler" } },
   { key:"fgsound", date:"2026-12-23", label:"🔊 산란계 키우기 게임에 닭 소리 — 병아리 삐약·닭장 소리, 알 낳으면 꼬꼬댁 (🔊 버튼으로 끄기)", where:"유료서비스 · 산란계 키우기", go:{ premium:"farmgame_layer" } },
   { key:"humindex", date:"2026-11-22", label:"💧 습도 경고 지수표 — 매우 건조~매우 다습 6단계, 날씨·환기·사양관리 화면에 단계별 경고", where:"사양/복지/HACCP · 습구·이슬점", go:{ tab:"consult", consultSub:"air" } },

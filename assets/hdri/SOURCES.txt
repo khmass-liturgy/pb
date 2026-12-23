@@ -1,0 +1,4 @@
+barn-128.rgbe — 닭 키우기 게임 3D 계사의 실내 조명(이미지 기반 조명)
+  원본: Poly Haven 실내 창고 HDRI (CC0 1.0) — npm 패키지 @pmndrs/assets 1.7.0 의 hdri/warehouse.exr (CC0 1.0)
+        https://polyhaven.com/hdris · https://github.com/pmndrs/assets
+  변환: 512x256 EXR → 128x64 RGBE(픽셀당 4바이트, 아래 줄부터) 32KB. 화면에 그리지 않고 빛으로만 쓴다.
