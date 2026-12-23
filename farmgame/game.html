@@ -2127,18 +2127,34 @@ function g3Build(){
   R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   const sc=G3.sc=new T.Scene();sc.background=new T.Color('#FCEFD5');
   G3.cam=new T.PerspectiveCamera(38,4/3,.1,90);
-  const lam=G3.lam=(c,o)=>new T.MeshLambertMaterial(Object.assign({color:c},o||{}));
+  const lam=G3.lam=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.82},o||{}));
+  const flat=o=>new T.MeshBasicMaterial(Object.assign({toneMapped:false},o));
+  R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.8;G3.amb=1.7;
+  g3Env();
   // 빛: 하늘빛 + 해 + 계사 등
   G3.hemi=new T.HemisphereLight('#FFFDF5','#C9A877',1.85);sc.add(G3.hemi);
-  G3.sun=new T.DirectionalLight('#FFFFFF',1.45);G3.sun.position.set(-3,8,9);sc.add(G3.sun);
+  G3.sun=new T.DirectionalLight('#FFF1DC',1.45);G3.sun.position.set(-5,8,6.5);sc.add(G3.sun);
+  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;G3.sun.castShadow=true;G3.sun.shadow.mapSize.set(1024,1024);G3.sun.shadow.bias=-.0006;G3.sun.shadow.normalBias=.03;G3.slow=0;
   G3.lampL=new T.PointLight('#FFB060',6,18,1.2);G3.lampL.position.set(0,3.1,0);sc.add(G3.lampL);
   // 질감(깔짚 점무늬·나무 판자)
-  G3.litterTex=g3CanvasTex(256,256,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){const v=200+Math.floor(Math.random()*55);g.fillStyle=`rgb(${v},${v-8},${v-30})`;g.fillRect(Math.random()*w,Math.random()*h,2+Math.random()*5,1.5)}for(let i=0;i<260;i++){g.fillStyle='rgba(120,80,30,.18)';g.fillRect(Math.random()*w,Math.random()*h,1.5,4)}});
-  G3.woodTex=g3CanvasTex(256,256,(g,w,h)=>{g.fillStyle='#D9A066';g.fillRect(0,0,w,h);for(let x=0;x<w;x+=32){g.fillStyle=x%64?'#D39A5F':'#DFA86E';g.fillRect(x,0,30,h);g.fillStyle='#B98457';g.fillRect(x+30,0,2,h)}for(let i=0;i<60;i++){g.fillStyle='rgba(120,70,30,.12)';g.fillRect(Math.random()*w,Math.random()*h,1,10+Math.random()*30)}});
-  G3.floorM=lam('#F6D57E',{map:G3.litterTex});
-  G3.skyM=new T.MeshBasicMaterial({color:'#9FDCF1'});G3.sunM=new T.MeshBasicMaterial({color:'#FFD54A'});
-  G3.bulbM=new T.MeshBasicMaterial({color:'#FFB34D'});G3.poolM=new T.MeshBasicMaterial({color:'#FFB34D',transparent:true,opacity:.16,depthWrite:false});
-  G3.eggG=new T.SphereGeometry(.2,14,10);G3.eggM=lam('#F3D9B1');G3.eggBadM=lam('#B9A58C');
+  {const n=512,R0=g3Rng(5),hc=document.createElement('canvas');hc.width=hc.height=n;const hg=hc.getContext('2d');hg.fillStyle='#555';hg.fillRect(0,0,n,n);
+    G3.litterTex=g3CanvasTex(n,n,g=>{g.fillStyle='#8d7553';g.fillRect(0,0,n,n);
+      const chip=(x,y,l,w,a,c,hh,cu)=>{for(const [dx,dy] of [[0,0],[n,0],[-n,0],[0,n],[0,-n]]){const X=x+dx,Y=y+dy;if(X<-24||Y<-24||X>n+24||Y>n+24)continue;
+        for(const [k,f,o] of [[g,'rgba(52,34,14,.42)',1.3],[g,c,0],[hg,hh,0]]){k.save();k.translate(X+o*.6,Y+o);k.rotate(a);k.fillStyle=f;k.beginPath();k.moveTo(-l,0);k.quadraticCurveTo(0,-w-cu,l,0);k.quadraticCurveTo(0,w-cu,-l,0);k.fill();k.restore()}}};
+      for(let i=0;i<5200;i++){const q=i/5200,v=.52+.48*q,t=R0(),big=R0()<.16,c=t<.14?[158,120,78]:t<.55?[226,200,152]:[242,222,180];
+        chip(R0()*n,R0()*n,big?7+R0()*8:3+R0()*4.5,big?2+R0()*2.4:1+R0()*1.3,R0()*Math.PI,`rgb(${c.map(x=>Math.round(x*v*(.86+R0()*.2))).join()})`,`rgb(${[0,0,0].map(()=>Math.round(70+q*170))})`,(R0()-.5)*3)}});
+    G3.litterBump=new T.CanvasTexture(hc);G3.litterBump.wrapS=G3.litterBump.wrapT=T.RepeatWrapping;G3.litterTex.anisotropy=G3.litterBump.anisotropy=4}
+  {const n=512,R0=g3Rng(9);G3.woodTex=g3CanvasTex(n,n,g=>{const nb=6,bw=n/nb;for(let b=0;b<nb;b++){const x=b*bw,v=.82+R0()*.26,c=[186,146,104].map((k,i)=>k*v*(i===2?.94+R0()*.12:1));g.save();g.beginPath();g.rect(x,0,bw,n);g.clip();g.fillStyle=`rgb(${c.map(Math.round).join()})`;g.fillRect(x,0,bw,n);
+      const kn=R0()<.75?[x+bw*(.3+R0()*.4),n*(.15+R0()*.7),5+R0()*6]:null;
+      for(let i=0;i<46;i++){const gx=x+R0()*bw,a=.05+R0()*.17;g.strokeStyle=R0()<.7?`rgba(84,52,24,${a})`:`rgba(255,232,196,${a})`;g.lineWidth=.6+R0()*1.6;g.beginPath();const f=6.2832/n*(1+(R0()*2|0)),ph=R0()*6,am=1+R0()*3;for(let y=0;y<=n;y+=8){let X=gx+Math.sin(y*f+ph)*am;if(kn){const dy=(y-kn[1])/(kn[2]*3),dx=X-kn[0];X+=Math.sign(dx||1)*kn[2]*1.3*Math.exp(-dy*dy)*Math.exp(-Math.abs(dx)/(kn[2]*2.5))}y?g.lineTo(X,y):g.moveTo(X,y)}g.stroke()}
+      if(kn){const q=g.createRadialGradient(kn[0],kn[1],1,kn[0],kn[1],kn[2]);q.addColorStop(0,'rgba(58,32,12,.95)');q.addColorStop(.6,'rgba(96,58,26,.8)');q.addColorStop(1,'rgba(110,70,34,0)');g.fillStyle=q;g.beginPath();g.ellipse(kn[0],kn[1],kn[2]*.8,kn[2]*1.25,0,0,7);g.fill()}
+      g.fillStyle='rgba(34,18,6,.85)';g.fillRect(x,0,2.4,n);g.fillStyle='rgba(255,236,204,.28)';g.fillRect(x+2.4,0,1.6,n);g.fillStyle='rgba(60,36,14,.3)';g.fillRect(x+bw-3,0,3,n);
+      for(const y of [40,n-52])for(const k of [.24,.76]){g.fillStyle='rgba(48,40,34,.85)';g.beginPath();g.arc(x+bw*k,y,2.2,0,7);g.fill()}g.restore()}});G3.woodTex.anisotropy=4}
+  G3.floorM=lam('#F6D57E',{map:G3.litterTex,bumpMap:G3.litterBump,bumpScale:3,roughness:.97});G3.flakeM=lam('#FFFFFF',{side:T.DoubleSide,roughness:.9});
+  G3.skyM=flat({color:'#9FDCF1',map:g3CanvasTex(64,128,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#cfd8e4');q.addColorStop(.6,'#ffffff');q.addColorStop(.74,'#fffdf4');q.addColorStop(.82,'#b9c2a8');q.addColorStop(1,'#98a383');g.fillStyle=q;g.fillRect(0,0,w,h)})});
+  G3.sunM=flat({color:'#FFD54A',transparent:true,depthWrite:false,map:g3CanvasTex(64,64,(g,w,h)=>{const q=g.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.3,'rgba(255,255,255,.95)');q.addColorStop(.42,'rgba(255,255,255,.4)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,w,h)})});
+  G3.bulbM=flat({color:'#FFB34D'});G3.poolM=flat({color:'#FFB34D',transparent:true,opacity:.16,depthWrite:false,map:g3CanvasTex(128,128,(g,w,h)=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.5,'rgba(255,255,255,.55)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,w,h)})});
+  G3.eggG=new T.SphereGeometry(.2,14,10);G3.eggM=lam('#E3B58A',{roughness:.46});G3.eggBadM=lam('#B9A58C');
   G3.skyC=new T.Color('#9FDCF1');G3.nightC=new T.Color('#1F2350');
   // 쥐·쥐약
   const mesh=(g,m,x,y,z,p)=>{const o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);p.add(o);return o};
@@ -2162,6 +2178,17 @@ function g3Build(){
   const end=()=>{drag=null};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
   if(window.ResizeObserver)new ResizeObserver(()=>{if(G3.on)g3Resize()}).observe(scene);else window.addEventListener('resize',()=>{if(G3.on)g3Resize()});
 }
+/* 실내 조명 사진(Poly Haven 창고 HDRI, CC0)을 빛으로 쓴다: 깃털·금속·플라스틱에 실제 실내처럼 부드러운 빛과 비침이 생긴다. 못 받으면 하늘빛만으로 그린다. */
+function g3Env(){
+  const T=THREE,W=128,H=64;
+  fetch(G3_SRC.replace(/vendor\/.*$/,'hdri/barn-128.rgbe')).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{
+    const q=new Uint8Array(b);if(q.length!==W*H*4)return;const d=new Uint16Array(W*H*4),h=T.DataUtils.toHalfFloat,one=h(1);
+    for(let i=0;i<q.length;i+=4){const f=q[i+3]?Math.pow(2,q[i+3]-136):0;d[i]=h(Math.min(60,q[i]*f)*1.06);d[i+1]=h(Math.min(60,q[i+1]*f));d[i+2]=h(Math.min(60,q[i+2]*f)*.94);d[i+3]=one}
+    const t=new T.DataTexture(d,W,H,T.RGBAFormat,T.HalfFloatType);t.mapping=T.EquirectangularReflectionMapping;t.minFilter=t.magFilter=T.LinearFilter;t.wrapS=T.RepeatWrapping;t.needsUpdate=true;
+    const p=new T.PMREMGenerator(G3.r),e=p.fromEquirectangular(t);G3.env=e.texture;G3.sc.environment=e.texture;G3.amb=.28;t.dispose();p.dispose();g3EnvK(G3.envK||1);
+  }).catch(()=>{});
+}
+function g3EnvK(k){G3.envQ=k;G3.sc.traverse(o=>{if(o.material&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=k});for(const m of Object.values(G3.mat||{}))if(m.isMeshStandardMaterial)m.envMapIntensity=k}
 function g3Room(L){             // 계사 건물과 설비 — 화면 모양(L)이 바뀌면 다시 짓는다
   const T=THREE,sc=G3.sc,lam=G3.lam,darkM=G3.darkM;
   if(G3.room)sc.remove(G3.room);
@@ -2170,28 +2197,38 @@ function g3Room(L){             // 계사 건물과 설비 — 화면 모양(L)�
   const mesh=(g,m,x,y,z,p)=>{const o=new T.Mesh(g,m);o.position.set(x||0,y||0,z||0);(p||room).add(o);return o};
   const hw=L.hw,back=L.back,front=18,len=front-back,cz=(front+back)/2,Hh=5.6;
   // 바닥(깔짚)
-  G3.litterTex.repeat.set(hw*2/3,len/3);
-  const fl=mesh(new T.PlaneGeometry(hw*2,len),G3.floorM,0,0,cz);fl.rotation.x=-Math.PI/2;
+  for(const t of [G3.litterTex,G3.litterBump])t.repeat.set(hw*2/2.6,len/2.6);
+  const fl=mesh(new T.PlaneGeometry(hw*2,len),G3.floorM,0,0,cz);fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;
+  {const c=G3.sun.shadow.camera,w=L.ZX+1.6,h=L.ZZ+2.2;c.left=-w;c.right=w;c.top=h;c.bottom=-h;c.near=1;c.far=26;c.updateProjectionMatrix()}
+  {const N=L.p?1300:2200,R0=g3Rng(21),fg=new T.PlaneGeometry(.085,.02,2,1),fp=fg.attributes.position,fk=G3.flakes=new T.InstancedMesh(fg,G3.flakeM,N),m=new T.Object3D(),c=new T.Color();
+    for(let i=0;i<fp.count;i++)fp.setZ(i,(1-Math.abs(fp.getX(i))/.0425)*.014);fg.computeVertexNormals();
+    for(let i=0;i<N;i++){m.position.set((R0()*2-1)*hw*.98,.012+R0()*.012,back+.2+Math.pow(R0(),.8)*(L.ZZ-back+4));m.rotation.set(-Math.PI/2+(R0()-.5)*.6,(R0()-.5)*.5,R0()*6.28,'YXZ');m.rotation.z=0;m.rotation.y=R0()*6.28;m.scale.setScalar(.6+R0()*.9);m.updateMatrix();fk.setMatrixAt(i,m.matrix);const v=.62+R0()*.4;fk.setColorAt(i,c.setRGB(.62*v,.44*v,.22*v))}
+    fk.receiveShadow=true;room.add(fk)}
   // 벽·천장
-  const wt=G3.woodTex.clone();wt.needsUpdate=true;wt.repeat.set(hw*2/3,1);
-  mesh(new T.PlaneGeometry(hw*2,Hh),lam('#FFFFFF',{map:wt}),0,Hh/2,back);
-  const st=G3.woodTex.clone();st.needsUpdate=true;st.repeat.set(len/3,1);
-  const sideM=lam('#E4DACD',{map:st});
+  const wt=G3.woodTex.clone();wt.needsUpdate=true;wt.repeat.set(hw*2/3.1,1);
+  mesh(new T.PlaneGeometry(hw*2,Hh),lam('#FFFFFF',{map:wt,bumpMap:wt,bumpScale:2,roughness:.86}),0,Hh/2,back).receiveShadow=true;
+  const st=G3.woodTex.clone();st.needsUpdate=true;st.repeat.set(len/3.1,1);
+  const sideM=lam('#E8DED2',{map:st,bumpMap:st,bumpScale:2,roughness:.86});
+  // 벽 아래쪽 먼지·그늘(구석이 자연스럽게 어두워진다)
+  const aoT=g3CanvasTex(4,64,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'rgba(46,28,12,0)');q.addColorStop(.05,'rgba(46,28,12,0)');q.addColorStop(.6,'rgba(46,28,12,.2)');q.addColorStop(1,'rgba(46,28,12,.62)');g.fillStyle=q;g.fillRect(0,0,w,h)}),aoQ=(aoT.wrapS=aoT.wrapT=T.ClampToEdgeWrapping),aoM=new T.MeshBasicMaterial({map:aoT,transparent:true,depthWrite:false});
+  mesh(new T.PlaneGeometry(hw*2,1.3),aoM,0,.65,back+.02);{const f=mesh(new T.PlaneGeometry(hw*2,1.5),aoM,0,.03,back+.75);f.rotation.x=-Math.PI/2;f.scale.y=-1;f.material=aoM.clone();f.material.side=T.DoubleSide;f.material.opacity=.75}
+  for(const q of [1,-1]){const a=mesh(new T.PlaneGeometry(len,1.3),aoM,-q*(hw-.02),.65,cz);a.rotation.y=q*Math.PI/2}
   mesh(new T.PlaneGeometry(len,Hh),sideM,-hw,Hh/2,cz).rotation.y=Math.PI/2;
   mesh(new T.PlaneGeometry(len,Hh),sideM,hw,Hh/2,cz).rotation.y=-Math.PI/2;
-  mesh(new T.BoxGeometry(hw*2,.22,.12),lam('#B98457'),0,.11,back+.06);
-  const beamM=lam('#9C6B3F');
+  mesh(new T.BoxGeometry(hw*2,.22,.12),lam('#8E8578',{map:G3.woodTex,roughness:.9}),0,.11,back+.06);
+  const beamM=lam('#A87748',{map:G3.woodTex,roughness:.88});
   // 창문(바깥 날씨에 따라 하늘색이 바뀐다)
-  const frameM=lam('#FFF8EC');
+  const frameM=lam('#EFE9DC',{roughness:.6}),glassM=new T.MeshStandardMaterial({color:'#FFFFFF',transparent:true,opacity:.14,roughness:.06,metalness:.1});
   (L.p?[-1.75]:[-4.6,-.6]).forEach((x,i)=>{
     const w=L.p?2.1:2.4;
     mesh(new T.BoxGeometry(w+.3,1.9,.1),frameM,x,3.25,back+.05);
     mesh(new T.PlaneGeometry(w,1.6),G3.skyM,x,3.25,back+.12);
-    if(i===0)G3.sunO=mesh(new T.CircleGeometry(.3,20),G3.sunM,x+.55,3.6,back+.13);
+    if(i===0)G3.sunO=mesh(new T.PlaneGeometry(1.1,1.1),G3.sunM,x+.5,3.55,back+.13);
+    mesh(new T.PlaneGeometry(w,1.6),glassM,x,3.25,back+.165);
     mesh(new T.BoxGeometry(.07,1.6,.05),frameM,x,3.25,back+.15);mesh(new T.BoxGeometry(w,.07,.05),frameM,x,3.25,back+.15);
   });
   // 환기팬(환기 게이지만큼 빨리 돈다)
-  const fanBodyM=lam('#8FA3B0'),bladeM=lam('#E9EEF2');
+  const fanBodyM=lam('#B9C1C6',{metalness:.75,roughness:.42}),bladeM=lam('#DDE2E5',{metalness:.7,roughness:.36}),wireM=lam('#C9CFD3',{metalness:.8,roughness:.35});
   (L.p?[1.6]:[3.4,5.6]).forEach(x=>{
     mesh(new T.BoxGeometry(1.75,1.75,.16),fanBodyM,x,3.3,back+.08);
     mesh(new T.CircleGeometry(.76,24),darkM,x,3.3,back+.17);
@@ -2199,9 +2236,10 @@ function g3Room(L){             // 계사 건물과 설비 — 화면 모양(L)�
     for(let k=0;k<4;k++){const b=mesh(new T.BoxGeometry(.66,.2,.03),bladeM,0,0,0,rot);b.position.set(Math.cos(k*Math.PI/2)*.36,Math.sin(k*Math.PI/2)*.36,0);b.rotation.z=k*Math.PI/2}
     mesh(new T.CylinderGeometry(.1,.1,.08,12),fanBodyM,0,0,.02,rot).rotation.x=Math.PI/2;
     G3.fans.push(rot);
+    mesh(new T.TorusGeometry(.79,.045,8,40),fanBodyM,x,3.3,back+.2);[.2,.35,.5,.65].forEach(r=>mesh(new T.TorusGeometry(r,.008,4,32),wireM,x,3.3,back+.29));for(let k=0;k<4;k++)mesh(new T.BoxGeometry(1.56,.014,.014),wireM,x,3.3,back+.285).rotation.z=k*Math.PI/4;
   });
   // 모이통(팬 급이기) — 사료가 줄면 쌓인 사료가 낮아진다
-  const redM=lam('#E4572E'),yelM=lam('#F2B632'),feedM=lam('#C98F2E'),pipeM=lam('#C7CED6'),hopM=lam('#F4F0E6'),eqz=back+1.6;
+  const redM=lam('#C9371C',{roughness:.38}),yelM=lam('#D9A23A',{roughness:.6}),feedM=lam('#B98A45',{map:G3.litterTex,roughness:1}),pipeM=lam('#C3C9CE',{metalness:.85,roughness:.32}),hopM=lam('#EDE8DA',{roughness:.42}),eqz=back+1.6;
   (L.p?[-2.6]:[-5.3,-3.2]).forEach(x=>{
     const g=new T.Group();g.position.set(x,0,eqz);room.add(g);
     mesh(new T.CylinderGeometry(.62,.5,.16,24),redM,0,.09,0,g);
@@ -2210,7 +2248,7 @@ function g3Room(L){             // 계사 건물과 설비 — 화면 모양(L)�
     G3.feedMounds.push(mesh(new T.CylinderGeometry(.44,.54,.1,24),feedM,0,.2,0,g));
   });
   // 급수기(벨 급수기) — 물이 줄면 물이 낮아진다
-  const bellM=lam('#E94F4F'),waterM=new T.MeshLambertMaterial({color:'#5CC6F2',transparent:true,opacity:.85});
+  const bellM=lam('#C8202A',{roughness:.28}),waterM=new T.MeshStandardMaterial({color:'#9CC7D6',transparent:true,opacity:.8,roughness:.05,metalness:.15});
   (L.p?[-.9]:[-.9,1.1]).forEach(x=>{
     const g=new T.Group();g.position.set(x,0,eqz);room.add(g);
     mesh(new T.CylinderGeometry(.12,.46,.5,20),bellM,0,.6,0,g);
@@ -2224,23 +2262,33 @@ function g3Room(L){             // 계사 건물과 설비 — 화면 모양(L)�
   (L.p?[[0,-2.4]]:[[-3.4,-.6],[0,-.6],[3.4,-.6]]).forEach(([x,z])=>{
     const g=new T.Group();g.position.set(x,0,z);room.add(g);
     mesh(new T.CylinderGeometry(.02,.02,1.55,6),darkM,0,4.73,0,g);
-    mesh(new T.ConeGeometry(.36,.3,20,1,true),lam('#AEB6BF',{side:T.DoubleSide}),0,3.84,0,g);
+    mesh(new T.ConeGeometry(.36,.3,20,1,true),lam('#A8B0B5',{side:T.DoubleSide,metalness:.8,roughness:.38}),0,3.84,0,g);
     G3.bulbs.push(mesh(new T.SphereGeometry(.2,14,10),G3.bulbM,0,3.62,0,g));
     const pool=mesh(new T.CircleGeometry(1.9,28),G3.poolM,0,.015,0,g);pool.rotation.x=-Math.PI/2;
   });
   // 산란계: 알 모으는 판(앞쪽)과 뒤쪽 산란상
   const tl=G3.trayLen=L.p?5:8.6,tray=G3.tray=new T.Group();tray.position.set(L.p?0:-1,0,L.ZZ+(L.p?1:1.6));room.add(tray);
-  mesh(new T.BoxGeometry(tl,.16,.95),lam('#C98A55'),0,.08,0,tray);
+  mesh(new T.BoxGeometry(tl,.16,.95),lam('#C99A66',{map:G3.woodTex}),0,.08,0,tray);
   mesh(new T.BoxGeometry(tl,.2,.08),beamM,0,.2,.46,tray);mesh(new T.BoxGeometry(tl,.2,.08),beamM,0,.2,-.46,tray);
   const nestG=G3.nestG=new T.Group();room.add(nestG);
   const nx=L.p?[.9,1.95,3]:[2.9,3.95,5,6.05];
-  nx.forEach(x=>{mesh(new T.BoxGeometry(1,.9,.9),lam('#B9824F'),x,.75,back+.6,nestG);mesh(new T.BoxGeometry(.8,.62,.1),darkM,x,.72,back+1.06,nestG);mesh(new T.BoxGeometry(.8,.1,.5),yelM,x,.45,back+1.2,nestG)});
+  nx.forEach(x=>{mesh(new T.BoxGeometry(1,.9,.9),lam('#C99A66',{map:G3.woodTex}),x,.75,back+.6,nestG);mesh(new T.BoxGeometry(.8,.62,.1),darkM,x,.72,back+1.06,nestG);mesh(new T.BoxGeometry(.8,.1,.5),yelM,x,.45,back+1.2,nestG)});
   mesh(new T.BoxGeometry(nx.length*1.05+.2,.1,1),beamM,(nx[0]+nx[nx.length-1])/2,.25,back+.65,nestG);
   tray.visible=nestG.visible=false;
 }
 /* ── 3D 닭 모델 ──
-   병아리(솜털·큰 머리)와 자란 닭(물방울 모양 몸통, 굽은 목, 부채 꼬리깃, 접은 날개와 칼깃, 톱니 볏·육수·귓불, 발가락 3+1)을
-   기본 도형을 눌러 빚어 만든다. 깃털은 비늘무늬 질감, 병아리는 솜털 질감. 실제 품종을 정밀하게 본뜬 것은 아니다(교육용 그림). */
+   몸통·목·머리·허벅지를 부드럽게 이어 붙인 한 덩어리(거리 함수 → 표면 그물)로 빚고, 그 위에 깃털 조각 수백 장을 결 방향으로 덮는다.
+   육계(넓은 가슴·낮고 굵은 다리·짧은 꼬리·흰 깃)와 산란계(날씬한 몸·긴 목·선 꼬리·갈색 깃), 병아리(솜털)를 따로 빚는다.
+   뼈대(스킨 메시)로 움직여 목이 이음매 없이 굽고 무릎(뒷발목)이 접힌다. 한 마리 = 그리기 3번(깃털·피부·눈).
+   실제 품종의 치수를 정밀하게 본뜬 것은 아니다(교육용 그림). */
+const G3B={root:0,n1:1,n2:2,head:3,jaw:4,tail:5,wl:6,wr:7,t1:8,s1:9,f1:10,t2:11,s2:12,f2:13,comb:14,eye:15,wat:16};   // 뼈 번호
+const g3Rng=seed=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const g3Rgb=h=>[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});   // 꼭짓점 색은 선형 공간
+const g3Mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const g3St=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const g3N=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return [v[0]/l,v[1]/l,v[2]/l]};
+const g3Sh=(c,k)=>[c[0]*k,c[1]*k,c[2]*k];
+const g3X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 function g3Deform(geo,fn){     // 꼭짓점을 옮겨 모양을 빚고, 이음매가 보이지 않게 같은 자리의 법선을 평균한다
   const p=geo.attributes.position;
   for(let i=0;i<p.count;i++){const v=fn(p.getX(i),p.getY(i),p.getZ(i));p.setXYZ(i,v[0],v[1],v[2])}
@@ -2250,117 +2298,265 @@ function g3Deform(geo,fn){     // 꼭짓점을 옮겨 모양을 빚고, 이음�
   for(const k in map){const a=map[k];if(a.length<2)continue;let x=0,y=0,z=0;a.forEach(i=>{x+=n.getX(i);y+=n.getY(i);z+=n.getZ(i)});const l=Math.hypot(x,y,z)||1;a.forEach(i=>n.setXYZ(i,x/l,y/l,z/l))}
   n.needsUpdate=true;return geo;
 }
-function g3Merge(items){       // 같은 재질의 작은 조각들을 한 덩어리로 합친다(그리는 횟수를 줄여 휴대폰에서도 가볍게) — [모양,x,y,z,rx,ry,rz,배율]
-  const T=THREE,pos=[],nor=[],uv=[],idx=[],m=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),nm=new T.Matrix3(),v=new T.Vector3();let off=0;
-  items.forEach(([g,x,y,z,rx,ry,rz,sc])=>{
-    const k=Array.isArray(sc)?sc:[sc==null?1:sc,sc==null?1:sc,sc==null?1:sc];
-    m.compose(new T.Vector3(x||0,y||0,z||0),q.setFromEuler(e.set(rx||0,ry||0,rz||0)),new T.Vector3(k[0],k[1],k[2]));nm.getNormalMatrix(m);
-    const p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;
-    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);pos.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();nor.push(v.x,v.y,v.z);uv.push(u?u.getX(i):0,u?u.getY(i):0)}
-    if(g.index)for(let i=0;i<g.index.count;i++)idx.push(g.index.getX(i)+off);else for(let i=0;i<p.count;i++)idx.push(i+off);
-    off+=p.count;
-  });
-  const out=new T.BufferGeometry();
-  out.setAttribute('position',new T.Float32BufferAttribute(pos,3));out.setAttribute('normal',new T.Float32BufferAttribute(nor,3));out.setAttribute('uv',new T.Float32BufferAttribute(uv,2));out.setIndex(idx);
+/* 덩어리 하나: e 타원체 {c:[x,y,z],r:[rx,ry,rz],a:앞들림 각} · k 원뿔대 {p,q,r0,r1}. flow=깃털이 눕는 방향, bone=따라 움직일 뼈, k=이음 부드러움 */
+function g3Field(prims){
+  const all=[];prims.forEach(p=>{all.push(p);if(p.m){const f=v=>[v[0],v[1],-v[2]];all.push(Object.assign({},p,p.c?{c:f(p.c)}:{p:f(p.p),q:f(p.q)},{bone:p.mb==null?p.bone:p.mb,flow:p.flow&&f(p.flow)}))}});
+  all.forEach(p=>{p.ca=Math.cos(p.a||0);p.sa=Math.sin(p.a||0)});
+  all.forEach(p=>{p.R=p.c?Math.max(...p.r):Math.max(p.r0,p.r1)+Math.hypot(p.q[0]-p.p[0],p.q[1]-p.p[1],p.q[2]-p.p[2])/2;p.o=p.c||[0,1,2].map(i=>(p.p[i]+p.q[i])/2);p.k=p.k||.12});
+  const one=(p,x,y,z)=>{
+    if(p.c){const dx=x-p.c[0],dy=y-p.c[1],dz=z-p.c[2],u=dx*p.ca+dy*p.sa,v=-dx*p.sa+dy*p.ca,r=p.r;
+      const k0=Math.hypot(u/r[0],v/r[1],dz/r[2]),k1=Math.hypot(u/r[0]/r[0],v/r[1]/r[1],dz/r[2]/r[2]);return k1<1e-6?-Math.min(r[0],r[1],r[2]):k0*(k0-1)/k1}
+    const a=p.p,b=p.q,bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2],h=clamp(((x-a[0])*bx+(y-a[1])*by+(z-a[2])*bz)/(bx*bx+by*by+bz*bz),0,1);
+    return Math.hypot(x-a[0]-bx*h,y-a[1]-by*h,z-a[2]-bz*h)-(p.r0+(p.r1-p.r0)*h)};
+  const d=(x,y,z)=>{let r=9;for(let i=0;i<all.length;i++){const p=all[i],k=p.k,ex=x-p.o[0],ey=y-p.o[1],ez=z-p.o[2],m=r+k+p.R;if(r<8&&m>0&&ex*ex+ey*ey+ez*ez>m*m)continue;const v=one(p,x,y,z),h=Math.max(k-Math.abs(r-v),0)/k;r=Math.min(r,v)-h*h*k*.25}return r};
+  const g=(x,y,z)=>{const e=.004,a=d(x+e,y-e,z-e),b=d(x-e,y-e,z+e),c=d(x-e,y+e,z-e),f=d(x+e,y+e,z+e);return g3N([a-b-c+f,-a-b+c+f,-a+b-c+f])};
+  const near=(x,y,z,s)=>{const w=all.map(p=>one(p,x,y,z)),m=Math.min(...w);return w.map(v=>Math.exp(-(v-m)/(s||.06)))};
+  return {all,d,g,near,
+    snap(v,off){let [x,y,z]=v;for(let i=0;i<2;i++){const e=d(x,y,z)-(off||0),n=g(x,y,z);x-=n[0]*e;y-=n[1]*e;z-=n[2]*e}return [x,y,z]},
+    skin(x,y,z){const w=near(x,y,z,.05),b={};all.forEach((p,i)=>{b[p.bone]=(b[p.bone]||0)+w[i]});return Object.entries(b).map(([k,v])=>[+k,v]).sort((p,q)=>q[1]-p[1]).slice(0,4)},
+    flow(x,y,z,n){const w=near(x,y,z,.09),f=[0,0,0];all.forEach((p,i)=>{if(p.flow)for(let k=0;k<3;k++)f[k]+=p.flow[k]*w[i]});const q=f[0]*n[0]+f[1]*n[1]+f[2]*n[2];return g3N([f[0]-n[0]*q,f[1]-n[1]*q,f[2]-n[2]*q])},
+    tag(x,y,z){let m=9,t='';for(const p of all){const v=one(p,x,y,z);if(v<m){m=v;t=p.t}}return t}};
+}
+function g3Net(F,lo,hi,s){        // 거리 함수의 표면을 그물로 뜬다(surface nets)
+  const N=[0,1,2].map(i=>Math.ceil((hi[i]-lo[i])/s)+1),[nx,ny,nz]=N,id=(i,j,k)=>i+nx*(j+ny*k),V=new Float32Array(nx*ny*nz);
+  for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;){const v=F.d(lo[0]+i*s,lo[1]+j*s,lo[2]+k*s),n=v>0?Math.max(1,Math.floor(v*.55/s)):1;for(let q=0;q<n&&i<nx;q++,i++)V[id(i,j,k)]=v}
+  const at=new Int32Array(nx*ny*nz).fill(-1),P=[],I=[];
+  const E=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+  for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+    const c=[];for(let q=0;q<8;q++)c.push(V[id(i+(q&1),j+(q>>1&1),k+(q>>2))]);
+    let n=0,x=0,y=0,z=0;for(const [a,b] of E)if((c[a]<0)!==(c[b]<0)){const t=c[a]/(c[a]-c[b]);n++;x+=(a&1)+((b&1)-(a&1))*t;y+=(a>>1&1)+((b>>1&1)-(a>>1&1))*t;z+=(a>>2)+((b>>2)-(a>>2))*t}
+    if(n){at[id(i,j,k)]=P.length;P.push(F.snap([lo[0]+(i+x/n)*s,lo[1]+(j+y/n)*s,lo[2]+(k+z/n)*s]))}}
+  const quad=(a,b,c,d,f)=>{if(a<0||b<0||c<0||d<0)return;f?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+  for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const v=V[id(i,j,k)]<0;
+    if(v!==(V[id(i+1,j,k)]<0))quad(at[id(i,j-1,k-1)],at[id(i,j,k-1)],at[id(i,j,k)],at[id(i,j-1,k)],v);
+    if(v!==(V[id(i,j+1,k)]<0))quad(at[id(i-1,j,k-1)],at[id(i-1,j,k)],at[id(i,j,k)],at[id(i,j,k-1)],v);
+    if(v!==(V[id(i,j,k+1)]<0))quad(at[id(i-1,j-1,k)],at[id(i,j-1,k)],at[id(i,j,k)],at[id(i-1,j,k)],v)}
+  return {P,I};
+}
+function g3Bag(){                 // 꼭짓점 모음 → 스킨 메시용 모양
+  const T=THREE,p=[],n=[],u=[],c=[],si=[],sw=[],ix=[];
+  const B={get n(){return p.length/3},
+    v(a,nn,uv,col,sk){p.push(a[0],a[1],a[2]);n.push(nn[0],nn[1],nn[2]);u.push(uv[0],uv[1]);c.push(col[0],col[1],col[2]);
+      let s=0;for(const q of sk)s+=q[1];for(let i=0;i<4;i++){si.push(sk[i]?sk[i][0]:0);sw.push(sk[i]?sk[i][1]/s:0)}return p.length/3-1},
+    f(...a){ix.push(...a)},
+    geo(g,m,col,sk,uv){           // three 기본 도형을 옮겨 붙인다. col=색 또는 (지역좌표)=>색
+      const v=new T.Vector3(),w=new T.Vector3(),nm=new T.Matrix3().getNormalMatrix(m),P=g.attributes.position,Q=g.attributes.normal,U=g.attributes.uv,o=B.n,flip=m.determinant()<0;
+      for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);const cc=typeof col==='function'?col(v.x,v.y,v.z):col;v.applyMatrix4(m);w.fromBufferAttribute(Q,i).applyMatrix3(nm).normalize();
+        B.v([v.x,v.y,v.z],[w.x,w.y,w.z],uv?uv(U?U.getX(i):0,U?U.getY(i):0):[.94,.5],cc,typeof sk==='function'?sk(v.x,v.y,v.z):sk)}
+      const I=g.index?Array.from(g.index.array):Array.from({length:P.count},(_,i)=>i);for(let i=0;i<I.length;i+=3)flip?ix.push(I[i]+o,I[i+2]+o,I[i+1]+o):ix.push(I[i]+o,I[i+1]+o,I[i+2]+o)},
+    out(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setAttribute('uv',new T.Float32BufferAttribute(u,2));g.setAttribute('color',new T.Float32BufferAttribute(c,3));
+      g.setAttribute('skinIndex',new T.Uint16BufferAttribute(si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(sw,4));g.setIndex(ix);return g}};
+  return B;
+}
+const G3_ROW=[[0,.42],[.3,.86],[.62,1],[.86,.74],[1,.0]];        // 깃털 한 장의 폭(뿌리→끝)
+/* 깃털 한 장. at(s,q)=길이 s·폭 q(-1~1) 자리의 [위치,법선], col=색, o={tip:끝을 밝히는 정도, root:뿌리 어둡기, sharp:뾰족함} */
+function g3Feather(B,at,col,o,sk){
+  const id=G3_ROW.map(([s,w],r)=>{const wd=o.sharp?(s<.62?w:w*(1-.35*o.sharp)):w;
+    return (r===4?[0]:[-1,0,1]).map(q=>{const [p,n]=at(s,q*wd);const e=Math.abs(q)*.5+s*s*.6,k=o.root+(1-o.root)*g3St(0,.8,s),c=g3Mix(col,o.edge||col,clamp(e*(o.tip||0),0,1));
+      return B.v(p,n,[.44+q*wd*.4,.02+s*.96],[c[0]*k,c[1]*k,c[2]*k],sk||o.F.skin(p[0],p[1],p[2]))})});
+  const t=o.flip?(a,b,c)=>B.f(a,c,b):(a,b,c)=>B.f(a,b,c);
+  for(let r=0;r<3;r++)for(let q=0;q<2;q++){t(id[r][q],id[r+1][q+1],id[r+1][q]);t(id[r][q],id[r][q+1],id[r+1][q+1])}
+  t(id[3][0],id[3][1],id[4][0]);t(id[3][1],id[3][2],id[4][0]);
+}
+function g3Scatter(F,P,R,rad){    // 표면 꼭짓점 가운데 서로 rad 이상 떨어진 자리만 고른다
+  const a=P.map((p,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  const H=new Map(),c=.05,out=[];
+  for(const i of a){const p=P[i],r=rad(p);if(!r)continue;const g=p.map(v=>Math.floor(v/c)),m=Math.ceil(r/c);let ok=true;
+    for(let x=-m;x<=m&&ok;x++)for(let y=-m;y<=m&&ok;y++)for(let z=-m;z<=m&&ok;z++){const l=H.get((g[0]+x+99)*40000+(g[1]+y+99)*200+g[2]+z+99);if(l)for(const q of l)if(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<r){ok=false;break}}
+    if(ok){out.push(p);const k=(g[0]+99)*40000+(g[1]+99)*200+g[2]+99,l=H.get(k);l?l.push(p):H.set(k,[p])}}
   return out;
 }
-function g3BirdKit(){          // 닭이 함께 쓰는 모양·재질(한 번만 만든다)
-  const T=THREE,up=x=>Math.max(0,x);
-  const std=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.92,metalness:0},o||{}));
-  // 깃털 비늘무늬(밝은 바탕에 옅은 반달 줄) · 솜털(자잘한 얼룩)
-  const feather=g3CanvasTex(256,256,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);
-    for(let r=0;r<13;r++)for(let c=-1;c<9;c++){const x=c*32+(r%2?16:0),y=r*20;const gr=g.createRadialGradient(x+16,y+2,2,x+16,y+2,22);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.8,'rgba(0,0,0,.05)');gr.addColorStop(1,'rgba(0,0,0,.2)');
-      g.fillStyle=gr;g.beginPath();g.arc(x+16,y+2,21,0,Math.PI);g.fill();g.strokeStyle='rgba(60,30,10,.22)';g.lineWidth=1.2;g.beginPath();g.arc(x+16,y+2,21,.15,Math.PI-.15);g.stroke();
-      g.strokeStyle='rgba(60,30,10,.1)';g.beginPath();g.moveTo(x+16,y+2);g.lineTo(x+16,y+22);g.stroke()}},5,3);
-  const fluff=g3CanvasTex(128,128,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let i=0;i<700;i++){g.strokeStyle=`rgba(${Math.random()<.5?'255,255,255':'120,80,0'},${.05+Math.random()*.12})`;g.lineWidth=1;const x=Math.random()*w,y=Math.random()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(Math.random()-.5)*7,y+3+Math.random()*6);g.stroke()}},3,2);
-  const M=G3.mat={feather,fluff,body:std('#FFD84D',{map:fluff}),wing:std('#FFC22E',{map:fluff}),tail:std('#FFC22E',{map:feather}),hackle:std('#FFD84D',{map:feather}),
-    pale:std('#D9D4C8',{map:feather}),skin:std('#D92B2B',{roughness:.7}),lobe:std('#F4EDE4',{roughness:.7}),beak:std('#F2A93B',{roughness:.6}),leg:std('#F2B02E',{roughness:.75}),
-    eye:new T.MeshBasicMaterial({color:'#1B1830'}),iris:std('#E0862A',{roughness:.5}),ice:std('#7EC8F2',{roughness:.5}),
-    shadow:new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false})};
-  void M;
-  const G=G3.geo={};
-  // 자란 닭 몸통: 앞가슴은 둥글고 낮게, 등은 꼬리 쪽으로 올라가며 좁아진다
-  G.body=g3Deform(new T.SphereGeometry(.5,26,18),(x,y,z)=>{const b=up(-x/.5),f=up(x/.5);
-    return [x*1.32+.02,(y<0?y*.86:y*(1-.12*f))+.2*Math.pow(b,1.6)-.07*f,z*(.96-.3*Math.pow(b,1.5)-.06*f)]});
-  G.thigh=g3Deform(new T.SphereGeometry(.2,12,10),(x,y,z)=>[x*.9,y*1.25-(y<0?0:.0),z*.8]);
-  G.neck=g3Deform(new T.CylinderGeometry(.115,.25,.56,14,4),(x,y,z)=>{const k=(y+.28)/.56;return [x+.2*k*k,y,z*(1-.12*k)]});   // 위로 갈수록 앞으로 굽는다
-  G.head=g3Deform(new T.SphereGeometry(.175,18,14),(x,y,z)=>[x*1.18+(x>0?.02:0),y*(x>0?.92:1),z*.92]);
-  G.beakU=g3Deform(new T.ConeGeometry(.075,.24,10,3),(x,y,z)=>{const k=(y+.12)/.24;return [(x>0?x*.45:x)+.05*k*k,y,z*.85]});    // 윗부리: 끝이 살짝 굽는다
-  G.beakL=new T.ConeGeometry(.055,.17,8);
-  G.eye=new T.SphereGeometry(.038,10,8);G.iris=new T.SphereGeometry(.052,10,8);
-  G.combPt=new T.ConeGeometry(.055,.16,8);G.combBase=g3Deform(new T.SphereGeometry(.1,10,8),(x,y,z)=>[x*1.9,y*.7,z*.35]);
-  G.wattle=g3Deform(new T.SphereGeometry(.07,10,8),(x,y,z)=>[x*.8,y*1.6-(y<0?.02:0),z*.45]);
-  G.lobe=g3Deform(new T.SphereGeometry(.05,8,8),(x,y,z)=>[x,y*1.3,z*.4]);
-  // 날개: 어깨는 둥글고 뒤로 갈수록 가늘어지며 끝이 아래로
-  G.wing=g3Deform(new T.SphereGeometry(.34,18,12),(x,y,z)=>{const b=up(-x/.34);return [x*1.38-.05,y*(.9-.5*b)-.1*b*b,z*.3]});
-  G.primary=g3Deform(new T.SphereGeometry(.2,10,6),(x,y,z)=>[x*1.5,y*.3,z*.12]);
-  G.tailF=g3Deform(new T.SphereGeometry(.25,10,8),(x,y,z)=>[x*.42,y*1.25+.28,z*.1]);        // 꼬리깃 한 장(아래가 뿌리)
-  G.shank=new T.CylinderGeometry(.028,.034,.4,7);
-  G.toe=new T.CylinderGeometry(.012,.026,.2,6);G.toe.translate(0,.1,0);G.toe.rotateZ(-Math.PI/2);    // +X로 뻗는 발가락
-  G.shadow=new T.CircleGeometry(.62,22);G.ice=new T.BoxGeometry(.3,.12,.26);
-  // 병아리: 솜털 공 두 개
-  G.cBody=g3Deform(new T.SphereGeometry(.4,20,14),(x,y,z)=>[x*1.08,y*(y<0?.9:1),z]);
-  G.cHead=new T.SphereGeometry(.27,18,14);G.cWing=g3Deform(new T.SphereGeometry(.2,12,8),(x,y,z)=>[x*1.2,y*.75,z*.3]);
-  G.cBeak=new T.ConeGeometry(.06,.14,8);G.cShank=new T.CylinderGeometry(.024,.028,.22,6);
-  // 합친 덩어리: 발(정강이+발가락 3+1), 꼬리깃 두 겹, 칼깃, 볏, 육수, 눈·홍채·귓불
-  const foot=(shank,sy,len,sc)=>g3Merge([[shank,.02*sc,sy,0],[G.toe,0,-len,0,0,0,0,sc],[G.toe,0,-len,0,0,.5,0,sc],[G.toe,0,-len,0,0,-.5,0,sc],[G.toe,0,-len,0,0,Math.PI,0,sc*.6]]);
-  G.footA=foot(G.shank,-.3,.5,1);G.footC=foot(G.cShank,-.13,.24,.75);
-  const fan=[-.75,-.4,-.05,.3,.62],tf=odd=>g3Merge([].concat(...fan.map((a,i)=>i%2===odd?[.05,-.05].map(z=>[G.tailF,0,0,z*(1.6-i*.2),z*3,0,.95+a*.62,1-.1*Math.abs(i-2)]):[])));
-  G.tailA=tf(0);G.tailB=tf(1);
-  G.prim=sd=>g3Merge([0,1,2].map(k=>[G.primary,-.5-k*.06,-.13-k*.045,sd*.02,0,0,.1+k*.1]));G.primL=G.prim(1);G.primR=G.prim(-1);
-  G.combAll=g3Merge([[G.combBase,0,0,0]].concat([[.17,.1,-.5],[.09,.15,-.2],[0,.17,0],[-.09,.15,.2],[-.17,.1,.5]].map(([x,y,r])=>[G.combPt,x,y*.6,0,0,0,r,[1,y/.13,.5]])));
-  G.wattles=g3Merge([[G.wattle,0,0,.045],[G.wattle,0,0,-.045]]);
-  G.eyesA=g3Merge([.14,-.14].map(z=>[G.eye,.345,.6,z*1.04]));G.irisA=g3Merge([.14,-.14].map(z=>[G.iris,.33,.6,z*.93]));G.lobesA=g3Merge([.14,-.14].map(z=>[G.lobe,.2,.48,z*1.12]));
-  G.eyesC=g3Merge([.19,-.19].map(z=>[G.eye,.29,.27,z,0,0,0,1.25]));
+/* 종류별 치수와 색 */
+function g3Spec(kind){
+  const C=g3Rgb,B=G3B;
+  if(kind==='broiler')return {seed:11,lo:[-.95,.1,-.62],hi:[.85,1.6,.62],
+    hip:[-.04,.6],hipZ:.2,hock:[-.15,.33],ank:[-.02,.05],leg:1.35,n1:[.28,.9],n2:[.43,1.1],hd:[.5,1.27],tailP:[-.6,.9],wing:[.16,.93,.36],wingR:[.33,.15,.055],wingA:.12,
+    prims:[{t:'body',c:[-.1,.74,0],r:[.52,.33,.38],a:.16,bone:B.root,flow:[-1,-.12,0],k:.1},{t:'breast',c:[.21,.7,0],r:[.3,.31,.35],a:.35,bone:B.root,flow:[-.55,-.8,0],k:.16},
+      {t:'breast',c:[.24,.66,.13],r:[.2,.24,.19],a:.3,bone:B.root,m:1,flow:[-.6,-.75,.05],k:.12},
+      {t:'belly',c:[-.36,.62,0],r:[.27,.25,.29],a:0,bone:B.root,flow:[-.7,-.6,0],k:.14},{t:'back',c:[-.46,.86,0],r:[.24,.15,.2],a:-.25,bone:B.root,flow:[-1,.02,0],k:.16},
+      {t:'neck',p:[.26,.88,0],q:[.42,1.09,0],r0:.235,r1:.14,bone:B.n1,flow:[-.5,-.85,0],k:.2},{t:'neck',p:[.42,1.09,0],q:[.49,1.25,0],r0:.135,r1:.095,bone:B.n2,flow:[-.32,-.95,0],k:.1},
+      {t:'head',c:[.512,1.335,0],r:[.104,.083,.072],a:-.2,bone:B.head,flow:[-1,-.4,0],k:.07},{t:'head',p:[.52,1.313,0],q:[.634,1.301,0],r0:.061,r1:.022,bone:B.head,flow:[-1,-.3,0],k:.05},
+      {t:'thigh',p:[-.02,.6,.23],q:[-.13,.4,.23],r0:.19,r1:.085,bone:B.t1,m:1,mb:B.t2,flow:[-.35,-.95,.05],k:.1}],
+    col:{body:C('#F3F0EA'),breast:C('#F6F3EE'),belly:C('#EFEBE2'),back:C('#F1EEE8'),neck:C('#F7F4EE'),head:C('#F5F0E8'),thigh:C('#F1EDE5'),wing:C('#F6F3EE'),flight:C('#E9E4DA'),tail:C('#F0ECE4')},edge:C('#FFFFFF'),
+    root:.74,tip:.7,skin:C('#D5392F'),beak:C('#E3B45C'),beakD:C('#B98638'),legC:C('#E9B83E'),claw:C('#B79A6A'),iris:C('#B8692A'),
+    tailN:4,tailL:.26,tailA:[.25,.95],flightL:.3,comb:.8,combFlop:0};
+  if(kind==='layer')return {seed:23,lo:[-.95,.12,-.52],hi:[.78,1.92,.52],
+    hip:[-.02,.72],hipZ:.15,hock:[-.15,.41],ank:[-.01,.05],leg:1,n1:[.27,1.08],n2:[.4,1.36],hd:[.45,1.58],tailP:[-.56,1.13],wing:[.15,1.06,.265],wingR:[.35,.16,.05],wingA:.02,
+    prims:[{t:'body',c:[-.1,.9,0],r:[.5,.29,.27],a:.1,bone:B.root,flow:[-1,-.1,0],k:.1},{t:'breast',c:[.2,.9,0],r:[.25,.29,.235],a:.4,bone:B.root,flow:[-.5,-.85,0],k:.16},
+      {t:'belly',c:[-.32,.78,0],r:[.27,.27,.235],a:0,bone:B.root,flow:[-.65,-.65,0],k:.14},{t:'back',c:[-.44,1.07,0],r:[.25,.13,.15],a:-.5,bone:B.root,flow:[-1,.2,0],k:.18},
+      {t:'neck',p:[.24,1.06,0],q:[.385,1.35,0],r0:.2,r1:.118,bone:B.n1,flow:[-.42,-.9,0],k:.22},{t:'neck',p:[.385,1.35,0],q:[.44,1.57,0],r0:.116,r1:.082,bone:B.n2,flow:[-.24,-.97,0],k:.1},
+      {t:'head',c:[.462,1.655,0],r:[.1,.077,.066],a:-.2,bone:B.head,flow:[-1,-.42,0],k:.07},{t:'head',p:[.47,1.635,0],q:[.578,1.624,0],r0:.056,r1:.021,bone:B.head,flow:[-1,-.3,0],k:.05},
+      {t:'thigh',p:[0,.72,.16],q:[-.135,.45,.155],r0:.16,r1:.07,bone:B.t1,m:1,mb:B.t2,flow:[-.35,-.95,.05],k:.1}],
+    col:{body:C('#A2561F'),breast:C('#B66C32'),belly:C('#C08A56'),back:C('#97491A'),neck:C('#B4682A'),head:C('#A85A24'),thigh:C('#B06A34'),wing:C('#9A4F1E'),flight:C('#7C3813'),tail:C('#74360F')},edge:C('#D99A5C'),
+    root:.52,tip:.55,skin:C('#C81E1C'),beak:C('#C9A064'),beakD:C('#8A5F30'),legC:C('#DDB35A'),claw:C('#A98D64'),iris:C('#D9772A'),
+    tailN:6,tailL:.5,tailA:[.3,1.12],flightL:.36,comb:1,combFlop:1};
+  const br=kind==='chickB';       // 산란계 갈색 품종의 암병아리는 등에 짙은 줄이 있는 황갈색이다
+  return {chick:1,seed:br?41:31,lo:[-.62,.06,-.45],hi:[.72,1.24,.45],
+    hip:[-.02,.36],hipZ:.13,hock:[-.09,.2],ank:[0,.035],leg:.72,n1:[.16,.58],n2:[.22,.7],hd:[.26,.82],tailP:[-.36,.5],wing:[.08,.56,.3],wingR:[.19,.1,.05],wingA:-.15,
+    prims:[{t:'body',c:[-.05,.5,0],r:[.36,.28,.3],a:.2,bone:B.root,flow:[-1,-.25,0],k:.1},{t:'breast',c:[.12,.48,0],r:[.24,.25,.265],a:.2,bone:B.root,flow:[-.6,-.8,0],k:.14},{t:'back',c:[-.33,.5,0],r:[.14,.12,.13],a:-.2,bone:B.root,flow:[-1,-.05,0],k:.16},
+      {t:'neck',p:[.12,.6,0],q:[.25,.8,0],r0:.19,r1:.13,bone:B.n1,flow:[-.5,-.8,0],k:.12},{t:'head',c:[.3,.9,0],r:[.205,.19,.18],a:0,bone:B.head,flow:[-1,-.5,0],k:.07},
+      {t:'thigh',p:[-.02,.36,.14],q:[-.07,.24,.13],r0:.11,r1:.045,bone:B.t1,m:1,mb:B.t2,flow:[-.3,-.95,0],k:.08}],
+    col:br?{body:C('#D9A565'),breast:C('#EBC48C'),belly:C('#EBC48C'),back:C('#B97A40'),neck:C('#DDA968'),head:C('#D79E5C'),thigh:C('#E6BD84'),wing:C('#CF9450'),stripe:C('#8C5226')}
+      :{body:C('#F7D560'),breast:C('#FBE48D'),belly:C('#FBE48D'),back:C('#EFC23F'),neck:C('#F8D868'),head:C('#F6D155'),thigh:C('#FAE08A'),wing:C('#F2C94B')},edge:C(br?'#F3D8AC':'#FFF3B8'),
+    root:.62,tip:.5,skin:C('#E8A070'),beak:C('#F0BE7C'),beakD:C('#DDA05C'),legC:C('#EFA94A'),claw:C('#C99A62'),iris:C('#2A1A14')};
 }
-function g3Bird(kind){         // kind: 'c' 병아리, 'a' 자란 닭 — 움직일 마디를 담은 묶음을 돌려준다
-  const T=THREE,g=G3.geo,m=G3.mat,o=new T.Group(),b={o,parts:[]};
-  const add=(geo,mat,x,y,z,p)=>{const k=new T.Mesh(geo,mat);k.position.set(x,y,z);(p||o).add(k);return k};
-  if(kind==='c'){
-    b.hip=.34;b.top=1.18;b.sitDy=-.2;
-    b.up=new T.Group();b.up.position.y=b.hip;o.add(b.up);
-    b.body=add(g.cBody,m.body,0,.16,0,b.up);
-    b.wl=add(g.cWing,m.wing,-.06,.2,.39,b.up);b.wr=add(g.cWing,m.wing,-.06,.2,-.39,b.up);
-    add(g.cWing,m.wing,-.42,.24,0,b.up).scale.set(.5,.7,1.3);                 // 꽁지 솜털
-    b.neck=new T.Group();b.neck.position.set(.2,.36,0);b.up.add(b.neck);
-    b.head=add(g.cHead,m.body,.1,.2,0,b.neck);
-    b.beak=add(g.cBeak,m.beak,.39,.17,0,b.neck);b.beak.rotation.z=-Math.PI/2;
-    b.jaw=new T.Group();b.jaw.position.set(.3,.13,0);b.neck.add(b.jaw);const j=add(g.cBeak,m.beak,.07,0,0,b.jaw);j.rotation.z=-Math.PI/2;j.scale.setScalar(.75);
-    add(g.eyesC,m.eye,0,0,0,b.neck);
-    b.ice=add(g.ice,m.ice,.08,.5,0,b.neck);
-    [.13,-.13].forEach((z,i)=>{const l=new T.Group();l.position.set(.02,b.hip-.06,z);o.add(l);add(g.footC,m.leg,0,0,0,l);b[i?'l2':'l1']=l});
-    b.parts=[b.body,b.head];
-  } else {
-    b.hip=.5;b.top=1.82;b.sitDy=-.34;
-    b.up=new T.Group();b.up.position.y=b.hip;o.add(b.up);                    // 엉덩이를 축으로 숙이고 앉는다
-    b.body=add(g.body,m.body,0,.36,0,b.up);
-    b.wl=new T.Group();b.wl.position.set(.12,.5,.45);b.up.add(b.wl);b.wr=new T.Group();b.wr.position.set(.12,.5,-.45);b.up.add(b.wr);
-    add(g.wing,m.wing,-.2,-.1,0,b.wl);add(g.primL,m.tail,0,0,0,b.wl);add(g.wing,m.wing,-.2,-.1,0,b.wr);add(g.primR,m.tail,0,0,0,b.wr);
-    b.tail=new T.Group();b.tail.position.set(-.6,.62,0);b.up.add(b.tail);add(g.tailA,m.tail,0,0,0,b.tail);add(g.tailB,m.wing,0,0,0,b.tail);
-    b.neck=new T.Group();b.neck.position.set(.44,.46,0);b.up.add(b.neck);   // 목 뿌리가 축
-    b.neckM=add(g.neck,m.hackle,0,.22,0,b.neck);
-    b.head=add(g.head,m.hackle,.27,.55,0,b.neck);
-    b.beak=add(g.beakU,m.beak,.52,.55,0,b.neck);b.beak.rotation.z=-Math.PI/2-.12;
-    b.jaw=new T.Group();b.jaw.position.set(.4,.5,0);b.neck.add(b.jaw);add(g.beakL,m.beak,.09,-.005,0,b.jaw).rotation.z=-Math.PI/2;
-    add(g.irisA,m.iris,0,0,0,b.neck);add(g.eyesA,m.eye,0,0,0,b.neck);add(g.lobesA,m.lobe,0,0,0,b.neck);
-    b.comb=add(g.combAll,m.skin,.27,.7,0,b.neck);
-    b.wattles=add(g.wattles,m.skin,.4,.42,0,b.neck);
-    b.ice=add(g.ice,m.ice,.25,.82,0,b.neck);
-    [.17,-.17].forEach((z,i)=>{const l=new T.Group();l.position.set(-.02,b.hip,z);o.add(l);add(g.thigh,m.body,0,-.02,0,l);add(g.footA,m.leg,0,0,0,l);b[i?'l2':'l1']=l});
-    b.parts=[b.body,b.neckM,b.head];
+function g3Make(kind){            // 한 종류의 모양을 한 번만 빚어 모든 닭이 함께 쓴다
+  if(G3.kit[kind])return G3.kit[kind];
+  const T=THREE,K=g3Spec(kind),R=g3Rng(K.seed),F=g3Field(K.prims),A=g3Bag(),Q=g3Bag(),E=g3Bag(),PL=[.94,.5],M4=(x,y,z,rx,ry,rz,sx,sy,sz)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx||0,ry||0,rz||0)),new T.Vector3(sx||1,sy||sx||1,sz||sx||1));
+  const hd=K.prims.find(p=>p.t==='head'),hc=hd.c,hr=hd.r,eyeX=hc[0]+hr[0]*(K.chick?.34:.27),eyeY=hc[1]+hr[1]*(K.chick?.1:.08);
+  // 얼굴도 몸과 같은 색 깃털로 덮는다(소유자 요청: 붉은 맨살 얼룩 없음). 눈과 부리 뿌리 자리만 비운다
+  const sn=K.prims.find(p=>p.t==='head'&&p.q);
+  let by=sn?sn.q[1]-.004:hc[1]-hr[1]*.12,xf=hc[0]+.3;while(F.d(xf,by,0)>0)xf-=.002;
+  const bx=xf-(K.chick?.012:.03),span=f=>{let v=0;while(v<.12&&f(v)<0)v+=.0015;return v},bh=span(v=>F.d(bx,by+v,0))+.0025,bl=span(v=>F.d(bx,by-v,0))+.002,bw=span(v=>F.d(bx,by,v))+.002;
+  const bare=p=>Math.hypot(p[0]-eyeX,p[1]-eyeY)<.024||p[0]>bx+.001;
+  const tone=(p,n)=>{const w=F.near(p[0],p[1],p[2],.07);let s=0,c=[0,0,0];F.all.forEach((q,i)=>{const k=K.col[q.t]||K.col.body;s+=w[i];for(let j=0;j<3;j++)c[j]+=k[j]*w[i]});c=c.map(v=>v/s);
+    if(K.col.stripe){const top=g3St(.35,.85,n[1]),z=Math.abs(p[2]);c=g3Mix(c,K.col.stripe,top*Math.max(1-g3St(.02,.055,z),.75*(1-g3St(.02,.045,Math.abs(z-.13)))))}
+    if(!K.chick&&p[0]>K.hd[0]-.12&&p[1]>K.hd[1]){const e=Math.hypot((p[0]-eyeX+.052)/.034,(p[1]-eyeY+.03)/.026),f=Math.hypot((p[0]-eyeX-.034)/.03,(p[1]-eyeY+.004)/.02);c=g3Mix(c,K.edge,.42*(1-g3St(.5,1.1,e)));c=g3Sh(c,1-.16*(1-g3St(.4,1.1,f)))}
+    const ao=.72+.28*g3St(-.85,.35,n[1]);return c.map(v=>v*ao)};       // 배 쪽은 그늘
+  // 1) 몸 거죽
+  const net=g3Net(F,K.lo,K.hi,K.chick?.036:.034),nn=net.P.map(p=>F.g(p[0],p[1],p[2]));
+  if(!K.chick)net.P.forEach(p=>{if(p[0]>bx+.006&&p[1]>K.hd[1]-.06){p[0]=bx+.006;p[1]=by+(p[1]-by)*.8;p[2]*=.8}});
+  net.P.forEach((p,i)=>{const hd0=!K.chick&&F.tag(...p)==='head',c=g3Sh(tone(p,nn[i]),K.chick?.94:hd0?.82:.62);A.v(p,nn[i],PL,c,F.skin(p[0],p[1],p[2]))});
+  A.f(...net.I);
+  if(K.chick){                    // 2-가) 병아리 솜털: 가는 털 뭉치
+    g3Scatter(F,net.P.concat(net.P.map((p,i)=>F.snap([p[0]+(R()-.5)*.03,p[1]+(R()-.5)*.03,p[2]+(R()-.5)*.03]))),R,()=>.0125).forEach(p=>{
+      if(Math.hypot(p[0]-eyeX-.012,p[1]-eyeY)<.036&&Math.abs(p[2])>.08||Math.hypot(p[0]-hc[0]-hr[0],p[1]-hc[1]+.02,p[2])<.06)return;
+      const n=F.g(...p),f=F.flow(...p,n),s=g3X(n,f),j=(R()-.5)*1.3,L=(.055+R()*.04)*(F.tag(...p)==='head'?.7:1),lift=.3+R()*.45,c=tone(p,n),b=.93+R()*.12,sk=F.skin(...p),w=.0075;
+      const dir=g3N([0,1,2].map(k=>f[k]+s[k]*j+n[k]*lift)),tip=p.map((v,k)=>v+dir[k]*L),nt=g3N(n.map((v,k)=>v+dir[k]*.35));
+      const a=A.v(p.map((v,k)=>v-s[k]*w-n[k]*.004),n,PL,c.map(v=>v*.93*b),sk),d=A.v(p.map((v,k)=>v+s[k]*w-n[k]*.004),n,PL,c.map(v=>v*.93*b),sk),e=A.v(tip,nt,PL,g3Mix(c,K.edge,.45).map(v=>v*b),sk);A.f(a,e,d)});
+  } else {                        // 2-나) 몸 깃털: 결을 따라 겹쳐 눕는다
+    const size={head:[.033,.0095,.0102],neck:[.15,.027,.0295],breast:[.135,.046,.056],belly:[.15,.055,.066],body:[.16,.05,.062],back:[.19,.04,.05],thigh:[.11,.036,.046]};
+    const wing=(p)=>{const u=(p[0]-(K.wing[0]-.24))/.3,v=(p[1]-(K.wing[1]-.03))/.11;return Math.abs(p[2])>.15&&u*u+v*v<.6};     // 날개에 가려지는 자리는 비운다
+    const more=[];net.P.forEach(p=>{if(p[1]>K.hd[1]-.05)for(let q=0;q<14;q++)more.push(F.snap([p[0]+(R()-.5)*.045,p[1]+(R()-.5)*.045,p[2]+(R()-.5)*.045]))});
+    g3Scatter(F,net.P.concat(more),R,p=>{const t=F.tag(...p);if(wing(p)||t==='head'&&bare(p))return 0;if(t==='neck'&&p[1]>K.hd[1]-.05)return .02;if(t==='thigh'&&p[1]<K.hock[1]+.05)return .03;return size[t][2]}).forEach(p=>{
+      const t=F.tag(...p),n0=F.g(...p),f=F.flow(...p,n0),j=(R()-.5)*.28,s=g3X(n0,f),dir=g3N(f.map((v,k)=>v+s[k]*j)),side=g3X(n0,dir),q=size[t],hk=t==='neck'?g3St(K.hd[1]+.03,K.n1[1],p[1]):1;
+      const L=q[0]*(.85+R()*.3)*(t==='neck'?.5+.75*hk:t==='head'?(p[0]>eyeX-.01?.62:.8)+.5*g3St(eyeX-.03,eyeX-.1,p[0]):1),W=q[1]*(.9+R()*.25)*(t==='neck'?.75+.4*hk:1),lift=(t==='head'?.0035:.012)+R()*(t==='head'?.0035:.007),cl=tone(p,n0),b=.9+R()*.17,c=cl.map(v=>v*b);
+      const row={};
+      g3Feather(A,(a,w)=>{let r=row[a];if(!r){const c0=F.snap(p.map((v,k)=>v+dir[k]*L*(a-.12)),-.004+lift*Math.pow(a,.8)*1.6);const n=F.g(...c0);r=row[a]={c0,n,sd:g3N(g3X(n,dir))}}
+        const k=1-Math.abs(w)*Math.abs(w)*.35;return [r.c0.map((v,i)=>v+r.sd[i]*w*W-r.n[i]*(1-k)*.018),g3N(r.n.map((v,i)=>v+r.sd[i]*w*.34+dir[i]*.1*a))]},c,{F,edge:K.edge.map((v,i)=>v*(.5+.5*Math.min(1,cl[i]/K.col[t][i]))),tip:K.tip*(t==='neck'?1.25:1),root:K.root,sharp:t==='neck'||t==='back'?1:0});
+    });
+    // 3) 꼬리깃: 좌우 두 장씩 천막처럼 세운다
+    const tp=K.tailP;
+    for(let i=0;i<K.tailN;i++)for(const sd of [1,-1]){const u=i/(K.tailN-1),an=K.tailA[0]+(K.tailA[1]-K.tailA[0])*u+(R()-.5)*.04,L=K.tailL*(.84+.22*Math.sin(.5+u*2))*(.96+R()*.08),d=[-Math.cos(an),Math.sin(an)],q=[-d[1],d[0]],wd=K.tailL*.17,out=.062*(1-u*.8);
+      g3Feather(A,(a,w)=>{const bow=a*a*L*.13;return [[tp[0]+.12+d[0]*L*a-q[0]*(w*wd+bow),tp[1]-.06+d[1]*L*a-q[1]*(w*wd+bow),sd*(.018+.004*i+out*(.55+a*.75)-Math.abs(w)*.014-Math.max(0,-w)*.02)],g3N([-q[0]*w*.35,-q[1]*w*.35+.12,sd])]},
+        g3Sh(g3Mix(K.col.tail,K.edge,kind==='layer'?[.3,.12,.22,.05,.16,.02][i%6]:0),.92+R()*.16),{edge:K.edge,tip:K.tip*.6,root:.6},[[G3B.tail,1]])}
+    // 꼬리 덮깃
+    for(let i=0;i<16;i++){const sd=i%2?1:-1,u=(i>>1)/7,an=.1+u*1.05,L=K.tailL*(.42+.16*R())+.06,d0=[-Math.cos(an),Math.sin(an)*.9,sd*.12];
+      g3Feather(A,(a,w)=>[[tp[0]+.15+d0[0]*L*a+Math.sin(an)*w*.045,tp[1]-.07+u*.05+d0[1]*L*a+Math.cos(an)*w*.045-a*a*.03,sd*(.105-.055*u)+d0[2]*L*a*.3-sd*Math.abs(w)*.012],g3N([Math.sin(an)*w*.3,.25+.2*w,sd])],g3Sh(K.col.back,.92+R()*.16),{edge:K.edge,tip:K.tip,root:.62,flip:sd<0},[[G3B.tail,.8],[G3B.root,.2]])}
   }
-  b.ice.visible=false;
+  const zx0=-1.05,zy0=K.hip[1]-.25,zs=.04,zw=38,zh=26,zm=new Float32Array(zw*zh);      // 옆에서 본 몸 곡면의 튀어나온 정도(z)
+  if(!K.chick){for(let j=0;j<zh;j++)for(let i=0;i<zw;i++){let z=.52;while(z>.05&&F.d(zx0+i*zs,zy0+j*zs,z)>0)z-=.012;zm[i+j*zw]=z}
+    for(let q=0;q<3;q++){const o=zm.slice();for(let j=1;j<zh-1;j++)for(let i=1;i<zw-1;i++){const k=i+j*zw;zm[k]=(o[k]*2+o[k-1]+o[k+1]+o[k-zw]+o[k+zw])/6}}}
+  const zAt=(x,y)=>{const a=clamp((x-zx0)/zs,0,zw-1.01),b=clamp((y-zy0)/zs,0,zh-1.01),i=a|0,j=b|0,u=a-i,v=b-j,k=i+j*zw;return (zm[k]*(1-u)+zm[k+1]*u)*(1-v)+(zm[k+zw]*(1-u)+zm[k+zw+1]*u)*v};
+  // 4) 접은 날개: 어깨 덮깃 → 큰덮깃 → 둘째날개깃 → 첫째날개깃(뒤로 뾰족)
+  for(const sd of [1,-1]){const bone=[[sd>0?G3B.wl:G3B.wr,1]],w0=K.wing,wr=K.wingR,ca=Math.cos(K.wingA),sa=Math.sin(K.wingA);
+    const W=(u,v,o)=>{const x=-u*ca+v*sa,y=u*sa*-1+v*ca;return [w0[0]+x,w0[1]+y,sd*((K.chick?w0[2]:zAt(w0[0]+x,w0[1]+y))+o)]};
+    const WN=(p,a,w)=>{const zx=(zAt(p[0]+.03,p[1])-zAt(p[0]-.03,p[1]))/.06,zy=(zAt(p[0],p[1]+.03)-zAt(p[0],p[1]-.03))/.06;return g3N([-zx*.8-.12*a,-zy*.8+.12+w*.3,sd])};          // u 뒤로, v 위로, o 바깥
+    const bulge=K.chick?(u,v)=>{const a=(u-wr[0]*.62)/(wr[0]*1.15),b=v/(wr[1]*1.5);return wr[2]*(1.05-.9*(a*a)-.75*b*b)}:(u,v)=>{const a=(u-wr[0]*.7)/(wr[0]*.95),b=(v+.02)/(wr[1]*1.05);return .012+wr[2]*Math.max(0,1-a*a-b*b)};
+    if(K.chick){for(let i=0;i<150;i++){const u=R()*wr[0]*1.5,v=(R()-.5)*wr[1]*1.7*(1-u/wr[0]/2.2),o=bulge(u,v),p=W(u,v,o-.012),L=.05+R()*.04,n=[0,.25,sd],c=g3Sh(K.col.wing,.82+R()*.25);
+      const t=W(u+L,v-.02+(R()-.5)*.03,o+.008+R()*.014),a=A.v(W(u,v-.011,o-.012),n,PL,c.map(x=>x*.9),bone),b=A.v(W(u,v+.011,o-.012),n,PL,c.map(x=>x*.9),bone),e=A.v(t,n,PL,g3Mix(c,K.edge,.35),bone);A.f(a,e,b)}
+      continue}
+    const fe=(u0,v0,L,wd,ang,o0,o1,col,op)=>g3Feather(A,(a,w)=>{const cu=Math.cos(ang),su=Math.sin(ang),u=u0+cu*L*a-su*w*wd,v=v0-su*L*a-cu*w*wd*-1-a*a*L*.05;const p=W(u,v,o0+(o1-o0)*a-Math.abs(w)*.007);return [p,WN(p,a,w)]},col,Object.assign({edge:K.edge,flip:sd>0},op),bone);
+    const n1=7,fl=K.flightL;
+    for(let i=0;i<5;i++)fe(wr[0]*.95+i*.02,-.075+i*.022,fl*(1.02+i*.05),.036,.0-.045*i,.036-.003*i,.03,g3Sh(g3Mix(K.col.flight,K.edge,kind==='layer'&&i<2?.35:.05),.9+R()*.12),{tip:K.tip*.7,root:.6,sharp:.5});      // 첫째날개깃
+    for(let i=0;i<n1;i++)fe(wr[0]*(.3+.1*i),-.115+i*.012,fl*(.98+.03*i),.05,.16-.05*i,.05,.046,g3Sh(K.col.flight,.92+R()*.14),{tip:K.tip*.8,root:.55});                                             // 둘째날개깃
+    for(let i=0;i<8;i++)fe(wr[0]*(.14+.1*i),-.055+i*.01,fl*.58,.046,.2-.06*i,bulge(wr[0]*(.2+.1*i),-.04)+.002,.046,g3Sh(K.col.wing,.92+R()*.15),{tip:K.tip,root:.6});                                 // 큰덮깃
+    for(let r=0;r<6;r++)for(let i=0;i<10-r;i++){const u=wr[0]*(-.06+.125*i+r*.04)+(R()-.5)*.014,v=(-.1+r*.043)*(wr[1]/.155)+(R()-.5)*.012-Math.max(0,i-5)*.005*r,o=Math.max(.0,bulge(u,v));
+      fe(u-.03,v,.105+.02*R(),.034,.14-.05*r+(R()-.5)*.12,o,bulge(u+.07,v)+.024,g3Sh(K.col.wing,.9+R()*.2),{tip:K.tip,root:.8})}                                                // 작은덮깃
+  }
+  // 5) 부리·볏·육수·귓불·눈
+  const bs=K.chick?.68:.9,H1=[[G3B.head,1]],J=[[G3B.jaw,1]];
+  const eyeZ=(()=>{let z=.3;while(z>.02&&F.d(eyeX,eyeY,z)>0)z-=.002;return z})();
+  const beak=(len,r,hook,lower,w)=>{const g=new T.CylinderGeometry(.002,1,1,12,7);const P=g.attributes.position;for(let i=0;i<P.count;i++){const s=P.getY(i)+.5,x=P.getX(i),z=P.getZ(i),k=Math.hypot(x,z)>.0001?Math.sqrt(Math.max(0,1-Math.pow(s,1.7))):0,l=Math.hypot(x,z)||1;
+      P.setXYZ(i,s*len,(x/l)*k*r*(lower?(x>0?.25:w?1:.62):(x>0?1:.28))-hook*s*s*s,-(z/l)*k*(w||r*.72))}g.computeVertexNormals();return g};
+  const bc=(x)=>g3Mix(K.beak,K.beakD,g3St(.02,.1*bs,x)*.55);
+  Q.geo(K.chick?beak(.125*bs,.05*bs,.034*bs,false):beak(.105,bh,.02,false,bw),M4(bx,by+(K.chick?.006:0),0),x=>bc(x),H1);Q.geo(K.chick?beak(.092*bs,.042*bs,-.004,true):beak(.082,bl,-.008,true,bw*.93),M4(bx,by-(K.chick?.004:0),0),x=>g3Mix(K.beak,K.beakD,.25),J);
+  for(const sd of [1,-1])Q.geo(new T.SphereGeometry(.0065*bs,6,5),M4(bx+(K.chick?.026:.034),by+(K.chick?.015:bh*.45),sd*(K.chick?.017:bw*.83),0,sd*.2,-.2,K.chick?1.1:1.5,.7,.4),K.beakD.map(v=>v*.35),H1);     // 콧구멍
+  if(!K.chick){
+    const nu=60,nv=8,cg=new T.BufferGeometry(),cp=[],ci=[],pk=[[.11,.26,.085],[.28,.52,.095],[.47,.74,.1],[.67,.7,.1],[.86,.42,.09]];     // 봉우리 [자리,높이,폭]
+    const x0=bx-.012,x1=hc[0]-hr[0]*1.08,ridge=x=>{let y=hc[1]+hr[1]*1.4;for(let i=0;i<24;i++){if(F.d(x,y,0)<.004)break;y-=.006}return y};
+    for(const sd of [1,-1])for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,h=j/nv;let H=.5*g3St(-.02,.14,u)*(1-g3St(.84,1,u)*.5),m=0;for(const [c,q,w] of pk){m=Math.max(m,q*.74*Math.pow(g3St(0,1,1-Math.abs(u-c)/w/1.18),.7))}H+=m;
+      const x=x0+(x1-x0)*u,y=(u>.74?ridge(x1+(x0-x1)*.26)-(u-.74)*.035:ridge(x))-.012+h*H*.108,th=(.021-.007*h)*Math.sqrt(Math.max(0,1-Math.pow(h,4)))*g3St(-.02,.07,u)*(1-.9*g3St(.95,1,u));
+      const bend=K.combFlop?h*h*H*(.022+.02*Math.sin(u*9)):h*H*.006*Math.sin(u*14);cp.push(x-h*H*.03+(u>.86?-h*.01:0),y,sd*th+bend)}
+    for(let q=0;q<2;q++)for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const o=q*(nu+1)*(nv+1),a=o+i*(nv+1)+j,b=a+nv+1;q?ci.push(a,a+1,b,b,a+1,b+1):ci.push(a,b,a+1,b,b+1,a+1)}
+    cg.setAttribute('position',new T.Float32BufferAttribute(cp,3));cg.setAttribute('normal',new T.Float32BufferAttribute(cp.map(()=>0),3));cg.setAttribute('uv',new T.Float32BufferAttribute(cp.flatMap((_,i)=>i%3?[]:[(i/3|0)/(nv+1)/nu%1,(i/3%(nv+1))/nv]),2));cg.setIndex(ci);g3Deform(cg,(x,y,z)=>[x,y,z]);
+    Q.geo(cg,M4(0,0,0),(x,y)=>g3Sh(K.skin,.72+.36*g3St(hc[1]+hr[1]*.8,hc[1]+hr[1]*.8+.1,y)),[[G3B.comb,1]],(u,v)=>[.85+.13*(u*4%1),.05+.6*v]);
+    for(const sd of [1,-1]){
+      const w=g3Deform(new T.SphereGeometry(1,12,12),(x,y,z)=>{const d=g3St(1,-1,y);return [x*(.026+.018*d),y*.062-.055,z*.0125]});
+      Q.geo(w,M4(hc[0]+hr[0]*.52,hc[1]-hr[1]*.62,sd*hr[2]*.42,sd*-.14,sd*.25,-.12),(x,y)=>K.skin.map(v=>v*(.85+.2*g3St(0,-.1,y))),[[G3B.wat,1]]);
+    }}
+  for(const sd of [1,-1]){const z=sd*(eyeZ-(K.chick?.012:.0065)),r=K.chick?.031:.0205,sk=[[G3B.eye,1]];
+    if(!K.chick){Q.geo(new T.TorusGeometry(r*.98,r*.13,7,22),M4(eyeX,eyeY,z+sd*r*.3,0,sd*.2,0,1.14,.94,1),g3Sh(K.col.head,.62),H1);      // 눈꺼풀 테
+      Q.geo(new T.SphereGeometry(r*1.09,18,8,0,Math.PI*2,0,Math.PI*.27),M4(eyeX,eyeY,z,sd*.3,sd*.2,.06,1.1,1,.72),g3Sh(K.col.head,.78),H1)}          // 위 눈꺼풀
+    E.geo(new T.SphereGeometry(r,18,14),M4(eyeX,eyeY,z,0,sd*.2,0,1.06,1,.62),(x,y)=>g3Mix(K.iris,g3Sh(K.iris,.35),g3St(.55,.98,Math.hypot(x,y)/r)),sk);
+    E.geo(new T.SphereGeometry(r*(K.chick?.86:.66),16,10),M4(eyeX+r*.02,eyeY,z+sd*r*(K.chick?.14:.36),0,sd*.2,0,1,1,K.chick?.62:.5),[.004,.004,.006],sk);
+    E.geo(new T.SphereGeometry(r*.16,6,5),M4(eyeX+r*.3,eyeY+r*.36,z+sd*r*.6),[2.4,2.4,2.4],sk)}
+  // 6) 다리: 비늘 정강이, 마디 진 발가락(앞 셋·뒤 하나)과 발톱
+  for(const sd of [1,-1]){const S=sd>0?[G3B.s1,G3B.f1,G3B.t1]:[G3B.s2,G3B.f2,G3B.t2],z=sd*K.hipZ,h=K.hock,a=K.ank,t=K.leg,dx=a[0]-h[0],dy=a[1]-h[1],L=Math.hypot(dx,dy),rz=Math.atan2(dx,-dy);
+    const g=new T.CylinderGeometry(1,1,1,10,18,true);g3Deform(g,(x,y,zz)=>{const s=.5-y,k=(.031+.014*Math.pow(1-s,5)+.012*Math.pow(s,6))*t*(1+.05*Math.sin(s*L*170));return [x*k*(x>0?1.05:1.12),y*L,zz*k*.86]});
+    Q.geo(g,M4((h[0]+a[0])/2,(h[1]+a[1])/2,z,0,0,rz),(x,y,zz)=>K.legC.map(v=>v*(.84+.16*g3St(-.03,.02,x))),(x,y)=>{const k=g3St(h[1]-.02,h[1]+.03,y);return [[S[0],1-k*.5],[S[2],k*.5+.001]]},(u,v)=>[u*.8,v*2]);
+    Q.geo(new T.SphereGeometry(.043*t,10,8),M4(h[0],h[1],z,0,0,0,1,1.1,.86),K.legC.map(v=>v*.86),[[S[0],.5],[S[2],.5]]);
+    const toe=(ang,len,r)=>{let px=a[0]+Math.cos(ang)*.012,pz=z-Math.sin(ang)*.012,py=a[1]-.01;const sg=3;for(let i=0;i<sg;i++){const l=len/sg,r0=r*(1-.2*i),r1=r*(1-.2*(i+1)),y1=i===sg-1?r1*.7:r1*.95,nx=px+Math.cos(ang)*l,nzz=pz-Math.sin(ang)*l,cy=new T.CylinderGeometry(r1,r0,l*1.08,8,1,true);
+        const m=new T.Matrix4().compose(new T.Vector3((px+nx)/2,(py+y1)/2,(pz+nzz)/2),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(nx-px,y1-py,nzz-pz).normalize()),new T.Vector3(1,1,1));
+        Q.geo(cy,m,K.legC,[[S[1],1]],(u,v)=>[u*.8,v*.5]);Q.geo(new T.SphereGeometry(r1*1.1,8,6),M4(nx,y1,nzz),K.legC.map(v=>v*.94),[[S[1],1]]);px=nx;py=y1;pz=nzz}
+      const cl=new T.ConeGeometry(r*.4,len*.24,7),m=new T.Matrix4().compose(new T.Vector3(px+Math.cos(ang)*len*.1,py*.72,pz-Math.sin(ang)*len*.1),new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(Math.cos(ang),-.22,-Math.sin(ang)).normalize()),new T.Vector3(1,1,1));Q.geo(cl,m,K.claw,[[S[1],1]])};
+    const tl=.215*(K.chick?.62:K.leg>1?1.02:1),tr=.021*t*(K.chick?1.05:1);toe(0,tl,tr);toe(.52,tl*.82,tr*.95);toe(-.52,tl*.82,tr*.95);toe(Math.PI+sd*-.35,tl*.42,tr*.8);
+    Q.geo(new T.SphereGeometry(.034*t,10,7),M4(a[0]+.004,a[1]-.008,z,0,0,0,1.15,.8,1),K.legC.map(v=>v*.92),[[S[1],1]]);
+  }
+  const eyeP=[eyeX,eyeY];
+  return G3.kit[kind]={K,A:A.out(),Q:Q.out(),E:E.out(),hc,hr,eyeP,jaw:[bx-.02,by],comb:[hc[0]-.01,hc[1]+hr[1]*.8],wat:[hc[0]+hr[0]*.5,hc[1]-hr[1]*.6]};
+}
+function g3BirdKit(){             // 닭이 함께 쓰는 재질(한 번만 만든다). 모양은 g3Make가 필요할 때 빚는다
+  const T=THREE;G3.kit={};
+  const plume=g3CanvasTex(256,256,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);const c=w*.44;
+    for(let y=-90;y<h+20;y+=3.2)for(const d of [1,-1]){g.strokeStyle=`rgba(70,45,25,${.07+Math.random()*.13})`;g.lineWidth=1+Math.random()*.8;g.beginPath();g.moveTo(c,y);g.quadraticCurveTo(c+d*46,y+22,c+d*104,y+70);g.stroke()}     // 깃가지
+    g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=4;g.beginPath();g.moveTo(c,0);g.lineTo(c,h);g.stroke();g.strokeStyle='rgba(80,50,30,.3)';g.lineWidth=1.4;g.beginPath();g.moveTo(c+2.6,0);g.lineTo(c+2.6,h);g.stroke();   // 깃축
+    g.fillStyle='#fff';g.fillRect(w*.87,0,w*.13,h)});
+  plume.flipY=true;plume.anisotropy=4;
+  const scute=g3CanvasTex(128,128,(g,w,h)=>{g.fillStyle='#fff';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16){g.fillStyle='rgba(90,50,10,.32)';g.fillRect(0,y,w*.8,2.2);g.fillStyle='rgba(255,255,255,.5)';g.fillRect(0,y+2.2,w*.8,3)}for(let x=0;x<w*.8;x+=34){g.fillStyle='rgba(90,50,10,.16)';g.fillRect(x,0,1.6,h)}
+    for(let i=0;i<260;i++){g.fillStyle=`rgba(${Math.random()<.5?'90,0,0':'255,200,190'},.13)`;g.beginPath();g.arc(w*(.84+Math.random()*.16),Math.random()*h*.9,1+Math.random()*1.6,0,7);g.fill()}});
+  // 얇은 깃털은 뒤집힌 면이라도 겉면과 같은 빛을 받게 한다(안 그러면 깃털마다 검게 얼룩진다)
+  const std=o=>{const m=new T.MeshStandardMaterial(Object.assign({vertexColors:true,metalness:0},o));if(o.side===T.DoubleSide)m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <normal_fragment_begin>',T.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0','1.0'))};return m};
+  G3.mat={plume:std({map:plume,roughness:.88,side:T.DoubleSide}),pale:std({map:plume,roughness:.95,side:T.DoubleSide,color:'#CDC9C0'}),skin:std({map:scute,roughness:.55}),skinPale:std({map:scute,roughness:.7,color:'#D8B8B4'}),eye:std({roughness:.12}),
+    ice:new T.MeshStandardMaterial({color:'#7EC8F2',roughness:.4}),shadow:new T.MeshBasicMaterial({color:'#2A1608',transparent:true,opacity:.24,depthWrite:false,map:g3CanvasTex(64,64,(g,w,h)=>{const r=g.createRadialGradient(32,32,4,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.55,'rgba(255,255,255,.7)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,w,h)})})};
+  G3.geo={shadow:new T.CircleGeometry(.62,22),ice:new T.BoxGeometry(.2,.09,.17)};
+}
+function g3Bird(kind){            // 뼈대를 세우고 공용 모양을 입힌다 — 움직일 마디를 담은 묶음을 돌려준다
+  const T=THREE,D=g3Make(kind),K=D.K,o=new T.Group(),b={o,kind,K};
+  const bone=(par,x,y,z)=>{const q=new T.Bone();par.add(q);q.position.set(x,y,z||0);return q};
+  const rel=(a,c)=>[a[0]-c[0],a[1]-c[1]],hip=K.hip;
+  b.up=bone(o,hip[0],hip[1]);
+  b.n1=bone(b.up,...rel(K.n1,hip));b.n2=bone(b.n1,...rel(K.n2,K.n1));b.head=bone(b.n2,...rel(K.hd,K.n2));
+  b.jaw=bone(b.head,...rel(D.jaw,K.hd));b.tail=bone(b.up,...rel(K.tailP,hip));
+  b.wl=bone(b.up,...rel(K.wing,hip),K.wing[2]);b.wr=bone(b.up,...rel(K.wing,hip),-K.wing[2]);
+  b.comb=bone(b.head,...rel(D.comb,K.hd));b.eye=bone(b.head,...rel(D.eyeP,K.hd));b.wat=bone(b.head,...rel(D.wat,K.hd));
+  b.legs=[1,-1].map(sd=>{const t=bone(o,hip[0],hip[1],sd*K.hipZ),s=bone(t,...rel(K.hock,hip)),f=bone(s,...rel(K.ank,K.hock));return {t,s,f,z:sd*K.hipZ}});
+  const L=b.legs,list=[b.up,b.n1,b.n2,b.head,b.jaw,b.tail,b.wl,b.wr,L[0].t,L[0].s,L[0].f,L[1].t,L[1].s,L[1].f,b.comb,b.eye,b.wat];
+  o.updateMatrixWorld(true);
+  const sk=new T.Skeleton(list);
+  const mesh=(g,m)=>{const q=new T.SkinnedMesh(g,m);q.frustumCulled=false;q.castShadow=true;o.add(q);q.bind(sk,q.matrixWorld);return q};
+  b.plume=mesh(D.A,G3.mat.plume);b.skin=mesh(D.Q,G3.mat.skin);b.eyes=mesh(D.E,G3.mat.eye);b.eyes.castShadow=false;b.plume.receiveShadow=true;
+  b.ice=new T.Mesh(G3.geo.ice,G3.mat.ice);b.ice.position.set(D.hc[0]-K.hd[0]-.03,D.hc[1]-K.hd[1]+D.hr[1]+.06,0);b.head.add(b.ice);b.ice.visible=false;
+  // 다리 길이(두 마디 역운동): 엉덩이→뒷발목→발
+  b.l1=Math.hypot(K.hock[0]-hip[0],K.hock[1]-hip[1]);b.l2=Math.hypot(K.ank[0]-K.hock[0],K.ank[1]-K.hock[1]);
+  b.a1=Math.atan2(K.hock[1]-hip[1],K.hock[0]-hip[0]);b.a2=Math.atan2(K.ank[1]-K.hock[1],K.ank[0]-K.hock[0]);
+  b.foot=[K.ank[0]-hip[0],K.ank[1]-hip[1]];b.top=D.hc[1]+D.hr[1]+(K.chick?.08:.2);b.sitDy=-(K.hip[1]-(K.chick?.24:kind==='broiler'?.36:.4));
   return b;
+}
+function g3Leg(b,i,fx,fy,curl){   // 발을 (엉덩이 기준) fx,fy에 두도록 뒷발목을 접는다. 발은 바닥과 나란히
+  const l=b.legs[i],r=clamp(Math.hypot(fx,fy),Math.abs(b.l1-b.l2)+.01,b.l1+b.l2-.002),base=Math.atan2(fy,fx),c=Math.acos(clamp((b.l1*b.l1+r*r-b.l2*b.l2)/(2*b.l1*r),-1,1));
+  const t=base-c,kx=Math.cos(t)*b.l1,ky=Math.sin(t)*b.l1,px=Math.cos(base)*r,py=Math.sin(base)*r,s=Math.atan2(py-ky,px-kx);
+  l.t.rotation.z=t-b.a1;l.s.rotation.z=(s-b.a2)-(t-b.a1);l.f.rotation.z=-(s-b.a2)+(curl||0);
 }
 function g3Hen(){
   const T=THREE,o=new T.Group(),h={o};
   h.shadow=new T.Mesh(G3.geo.shadow,G3.mat.shadow);h.shadow.position.y=.02;h.shadow.rotation.x=-Math.PI/2;o.add(h.shadow);
-  h.c=g3Bird('c');h.a=g3Bird('a');o.add(h.c.o);o.add(h.a.o);
-  h.ry=Math.random()*6.28;h.ph=Math.random()*6.28;h.px=null;h.pz=null;h.look=0;
+  h.b=null;       // 닭 모양은 종류(육계·산란계)와 자란 정도에 맞춰 g3Sync가 입힌다
+  h.ry=Math.random()*6.28;h.ph=Math.random()*6.28;h.px=null;h.pz=null;h.look=h.w=h.lt=h.lg=h.tilt=h.bt=0;
   G3.sc.add(o);return h;
 }
 const G3_TEEN=.3;               // 이때부터 자란 닭 모양(볏·꼬리깃은 그 뒤로 계속 자란다)
-function g3Scale(t){return t<G3_TEEN?.6+.95*t:.52+.58*t}                 // 모델 배율
+function g3Scale(t){return t<G3_TEEN?.74+1.2*t:.7+.6*t}                 // 모델 배율
 function g3Girth(t){return (t<G3_TEEN?.92:1.3)*g3Scale(t)}               // 서로 떨어져 있을 거리(몸길이쯤)
 function g3Fit(){               // 화면 비율·오른쪽 버튼 줄에 맞춰 카메라 거리와 중심을 정한다
   const W=scene.clientWidth,H=scene.clientHeight,rc=scene.querySelector('.rcol'),L=G3.L;
@@ -2403,11 +2599,9 @@ function g3Sync(){              // 게임 상태(깔짚·사료·물·등·날�
   const sky=/wx-storm/.test(wc)?'#5A6478':/wx-rain/.test(wc)?'#8497A8':/wx-snow/.test(wc)?'#E6EEF5':/wx-fog/.test(wc)?'#C9D2D6':/wx-cloudy/.test(wc)?'#B4C4CF':hot?'#FFC08A':'#9FDCF1';
   G3.skyC.set(sky);
   G3.sunO.visible=!/wx-(storm|rain|snow|fog|cloudy)/.test(wc);G3.sunM.color.set(hot?'#FF6B4A':'#FFD54A');
-  // 닭 색(병아리 노랑 → 육계 흰색 / 산란계 갈색)과 볏
-  const M=G3.mat,teen=t>=G3_TEEN,legC=mixHex('#F39A2B',lay?'#E3B446':'#F0C22E',t);
-  M.body.color.set(col.b);M.wing.color.set(col.w);M.leg.color.set(legC);M.beak.color.set(mixHex('#F2A93B',lay?'#D9A650':'#EBC56A',t));
-  M.hackle.color.set(lay?mixHex(col.b,'#E2A259',.45*t):col.b);M.tail.color.set(lay?mixHex(col.w,'#F1E2CC',.4*t):col.w);
-  M.body.map=M.wing.map=teen?M.feather:M.fluff;
+  // 닭 종류(병아리 ↔ 자란 닭). 육계는 열흘 무렵 남은 노란 솜털빛이 옅게 돌다가 흰 깃으로 바뀐다
+  const teen=t>=G3_TEEN,kind=teen?S.mode:lay?'chickB':'chick';
+  G3.mat.plume.color.set(teen&&!lay?mixHex('#FFE9A6','#F3F1EC',clamp((t-G3_TEEN)/.22,0,1)):teen?'#EBDCD0':lay?'#F0D8B8':'#FFE39A');
   G3.tray.visible=G3.nestG.visible=lay&&S.day>=18&&S.rate>0;
   // 계란
   const n=G3.tray.visible?Math.round(S.rate*12):0,br=Math.round(n*(S.brokenR||0)*4);
@@ -2415,16 +2609,17 @@ function g3Sync(){              // 게임 상태(깔짚·사료·물·등·날�
   const tl=G3.trayLen;G3.eggs.forEach((e,i)=>{e.visible=i<n;e.material=i<br?G3.eggBadM:G3.eggM;e.position.set(-tl/2+.45+i*(tl-.9)/11,.33,(i%2?.12:-.12));e.rotation.z=i<br?.9:0});
   // 닭 수
   while(G3.hens.length<sprites.length)G3.hens.push(g3Hen());
-  G3.hens.forEach((h,i)=>{h.o.visible=i<sprites.length});
+  G3.hens.forEach((h,i)=>{h.o.visible=i<sprites.length;
+    if(h.o.visible&&(!h.b||h.b.kind!==kind)){if(h.b){h.o.remove(h.b.o);h.b.plume.skeleton.dispose()}h.b=g3Bird(kind);h.o.add(h.b.o)}});
 }
 function g3Frame(dt){            // 매 프레임: 닭·쥐·팬을 움직이고 그린다
   if(!G3.on||!S||!G3.room)return;
-  const T=THREE,L=G3.L,kx=L.ZX/.41,kz=L.ZZ/.15,t=growthT(),col=colors(S.mode,t),m=mood(),night=scene.classList.contains('night');
+  const T=THREE,L=G3.L,kx=L.ZX/.41,kz=L.ZZ/.15,t=growthT(),m=mood(),night=scene.classList.contains('night');
   G3.t+=dt;
-  const now=G3.t/1000,sizeK=g3Scale(t),teen=t>=G3_TEEN,cg=.01+col.comb,lay=S.mode==='layer';
+  const now=G3.t/1000,sizeK=g3Scale(t),teen=t>=G3_TEEN,cg=.16+.84*g3St(.28,.95,t);      // cg: 볏·육수가 자란 정도
   // 밤 연출·더위에 따라 조명
   const dim=night?.22:1;
-  G3.hemi.intensity+=(1.85*dim-G3.hemi.intensity)*.15;G3.sun.intensity+=(1.45*dim-G3.sun.intensity)*.15;
+  G3.hemi.intensity+=(G3.amb*dim-G3.hemi.intensity)*.15;G3.sun.intensity+=((G3.env?3.1:2.3)*dim-G3.sun.intensity)*.15;G3.envK=(G3.envK===undefined?1:G3.envK)+((night?.16:1)-(G3.envK===undefined?1:G3.envK))*.15;if(Math.abs(G3.envK-(G3.envQ||0))>.01)g3EnvK(G3.envK);
   G3.lampL.intensity+=((G3.lampPw||1)*8*(night?.6:1)-G3.lampL.intensity)*.15;G3.poolM.opacity=(night?.3:.16)*Math.min(1.4,G3.lampPw||1);
   G3.skyM.color.lerp(night?G3.nightC:G3.skyC,.12);
   // 환기팬
@@ -2445,36 +2640,41 @@ function g3Frame(dt){            // 매 프레임: 닭·쥐·팬을 움직이고
     if(h.px!=null){const dx=x-h.px,dz=z-h.pz;if(Math.hypot(dx,dz)>.0015){const ta=Math.atan2(-dz,dx);let d=ta-h.ry;d=Math.atan2(Math.sin(d),Math.cos(d));h.ry+=d*.18}}
     h.px=x;h.pz=z;
     h.o.position.set(x,0,z);h.o.rotation.y=h.ry;h.o.scale.setScalar(sizeK);
-    const b=teen?h.a:h.c;h.a.o.visible=teen;h.c.o.visible=!teen;
-    const sit=night||sick,peck=s.mode==='peck'&&!sit,hot=m==='hot'&&!sit,ph=now*(S.rat?19:10)+h.ph,sw=walking?Math.sin(ph):0;
+    const b=h.b;if(!b)continue;
+    const K=b.K,sit=night||sick,peck=s.mode==='peck'&&!sit,hot=m==='hot'&&!sit,fast=S.rat?1.9:1,ph=now*(teen?7.5:11)*fast+h.ph,step=K.hip[1]*(teen?.3:.36);
     const lerp=(o,k,v,r)=>{o[k]+=(v-o[k])*(r||.25)};
-    // 몸: 걸으면 들썩이고 좌우로 뒤뚱, 쪼면 엉덩이를 축으로 숙이고, 밤·아플 때는 앉는다
-    lerp(b.up.position,'y',b.hip+(sit?b.sitDy:0)+(walking?Math.abs(sw)*.035:Math.sin(now*2+h.ph)*.008));
-    lerp(b.up.rotation,'z',peck?-.5-Math.sin(now*9+h.ph)*.12:sick?-.1:0,.2);
-    b.up.rotation.x=sw*.07;
-    b.l1.rotation.z=sw*.65;b.l2.rotation.z=-sw*.65;b.l1.visible=b.l2.visible=!sit;
-    // 목·머리: 걸을 때 앞뒤로 까딱, 쪼기, 두리번, 아프면 숙임, 밤에는 움츠림
-    let nz=0;
-    if(sick)nz=-.55;else if(night)nz=.3;else if(peck)nz=-1.05-Math.sin(now*9+h.ph)*.3;else if(hot)nz=.1;else if(walking)nz=Math.sin(ph*2)*.09;
-    lerp(b.neck.rotation,'z',nz,.3);
-    h.look+=((walking||peck||sit?0:Math.sin(now*.8+h.ph*3)*.55)-h.look)*.06;b.neck.rotation.y=h.look;
-    if(b.jaw)lerp(b.jaw.rotation,'z',hot?-.32-Math.sin(now*9+h.ph)*.1:0,.3);          // 더우면 부리를 벌리고 헐떡인다
-    // 날개: 더우면 몸에서 벌린다
-    const wo=hot?.38+Math.sin(now*5+h.ph)*.06:0;
-    if(teen){lerp(b.wl.rotation,'x',wo);lerp(b.wr.rotation,'x',-wo);b.tail.scale.setScalar((.3+.7*t)*(lay?1:.62));
-      if(!lay){b.body.scale.set(1.03,1.07,1.2);b.wl.position.z=.54;b.wr.position.z=-.54}else{b.body.scale.set(1,1,1);b.wl.position.z=.45;b.wr.position.z=-.45}b.tail.rotation.z=(walking?Math.sin(ph*2)*.04:0)+(sit?-.25:0);
-      b.comb.scale.setScalar(cg);b.wattles.scale.setScalar(cg)}
-    else{b.wl.position.z=.39+wo*.2;b.wr.position.z=-.39-wo*.2}
+    h.w+=((walking?1:0)-h.w)*.18;const w=h.w,sw=Math.sin(ph)*w,pk=peck?.5+.5*Math.sin(now*8+h.ph):0;
+    // 몸: 디딘 발 쪽으로 기울며 걷고, 쪼면 엉덩이를 축으로 숙이고, 밤·아플 때는 배를 깔고 앉는다
+    lerp(b.up.position,'y',K.hip[1]+(sit?b.sitDy:peck?-K.hip[1]*.1:0)-Math.abs(sw)*.018+Math.sin(now*2+h.ph)*.004);
+    lerp(b.up.rotation,'z',peck?(teen?-.44:-.4)-pk*.08:sick?-.08:0,.16);b.up.rotation.x=sw*.05;b.up.rotation.y=Math.cos(ph)*w*.05;
+    // 다리: 딛는 동안 발은 바닥에 붙어 뒤로 밀리고, 드는 동안 뒷발목을 접어 앞으로 옮긴다(좌우 교대)
+    for(let q=0;q<2;q++){const l=b.legs[q];if(sit){g3Leg(b,q,b.foot[0]+.1,b.foot[1]-b.sitDy,0);l.t.position.y=K.hip[1]+b.sitDy;l.t.scale.setScalar(.72);continue}
+      l.t.scale.setScalar(1);const c=((ph/6.2832+q*.5)%1+1)%1,st=c<.6,u=st?c/.6:(c-.6)/.4,fx=st?1-2*u:-1+2*u*u*(3-2*u),up=st?0:Math.sin(u*Math.PI);
+      l.t.position.y=b.up.position.y;g3Leg(b,q,b.foot[0]+fx*step*w,K.ank[1]+up*K.hip[1]*.24*w-l.t.position.y,-up*.9*w)}
+    // 목·머리: 걸을 때 머리를 앞으로 내밀었다 멈추는 닭 걸음, 쪼기, 두리번, 아프면 늘어뜨리고, 밤에는 움츠린다
+    const bob=Math.sin(ph*2)*w;let n1=bob*.1,n2=-bob*.16,hz=bob*.07;
+    if(sick){n1=-.55;n2=-.3;hz=.25}else if(night){n1=.42;n2=-.55;hz=-.1}else if(peck){const d=teen?1:.62;n1=(-.95-pk*.28)*d;n2=(-.62-pk*.2)*d;hz=.28}else if(hot){n1=.12;n2=.08;hz=.1}
+    lerp(b.n1.rotation,'z',n1,.22);lerp(b.n2.rotation,'z',n2,.22);lerp(b.head.rotation,'z',hz,.25);
+    if(now>h.lt){h.lt=now+.7+Math.random()*2.2;h.lg=(Math.random()-.5)*1.5;h.tilt=(Math.random()-.5)*.35}            // 고개를 톡톡 끊어 돌린다
+    const calm=walking||peck||sit;h.look+=((calm?0:h.lg)-h.look)*.2;b.n1.rotation.y=h.look*.25;b.n2.rotation.y=h.look*.35;b.head.rotation.y=h.look*.5;lerp(b.head.rotation,'x',calm?0:h.tilt,.15);
+    lerp(b.jaw.rotation,'z',hot?-.34-Math.sin(now*11+h.ph)*.1:peck?-.12*pk:0,.35);          // 더우면 부리를 벌리고 헐떡인다
+    // 눈: 이따금 깜박이고, 밤에는 감고, 아프면 반쯤 감는다
+    if(now>h.bt)h.bt=now+1.8+Math.random()*4;b.eye.scale.y=night?.08:sick?.4:h.bt-now<.11?.1:1;
+    // 날개: 더우면 몸에서 벌린다 · 꼬리는 걸을 때 까딱
+    const wo=hot?(teen?.42:.5)+Math.sin(now*6+h.ph)*.05:0;lerp(b.wl.rotation,'x',-wo);lerp(b.wr.rotation,'x',wo);
+    b.tail.rotation.z=bob*.05+(sit?.18:0);
+    if(!K.chick){const c=cg*K.comb;b.comb.scale.setScalar(c);b.wat.scale.setScalar(Math.max(.2,c));b.tail.scale.setScalar(.55+.45*g3St(.3,.8,t))}
     if(m==='cold'&&!sit)h.o.position.x+=Math.sin(now*40+h.ph)*.01;
-    b.ice.visible=sick;
-    if(b.sick!==sick){b.sick=sick;b.parts.forEach(q=>{q.userData.m=q.userData.m||q.material;q.material=sick?G3.mat.pale:q.userData.m})}
-    h.shadow.scale.setScalar(teen?1.05:.7);
+    if(b.sick!==sick){b.sick=sick;b.ice.visible=sick;b.plume.material=sick?G3.mat.pale:G3.mat.plume;b.skin.material=sick?G3.mat.skinPale:G3.mat.skin}
+    h.shadow.scale.set(teen?1:.72,teen?.72:.6,1);
     // 말풍선 자리(머리 위)를 화면 좌표로
     v.set(x,sizeK*(b.top+(sit?b.sitDy:0)+.12),z).project(G3.cam);
     const el=s.el,px=(v.x*.5+.5)*W,py=(-v.y*.5+.5)*H;
     el.style.width='10px';el.style.height='0px';el.style.left=(px-5)+'px';el.style.top=py+'px';el.style.zIndex=Math.round(100+z*5);
   }
   G3.r.render(G3.sc,G3.cam);
+  // 느린 휴대폰: 오래 버벅이면 그림자 → 선명도 순으로 줄인다
+  if(dt<400&&G3.slow<999){G3.slow=dt>42?G3.slow+1:Math.max(0,G3.slow-1);if(G3.slow>70){G3.slow=0;if(G3.sun.castShadow){G3.sun.castShadow=false}else{G3.r.setPixelRatio(1);g3Resize();G3.slow=999}}}
 }
 $('#g3Toggle').addEventListener('click',()=>{G3.want=!G3.on;LS.set('kkokko-3d',G3.want);if(G3.want&&G3.state==='fail'){toast('이 기기에서는 3D를 쓸 수 없어요');return}g3Apply();if(S)render()});
 $('#g3View').addEventListener('click',()=>{G3.view=(G3.view+1)%G3_VIEWS.length;G3.az=0;G3.el=0;LS.set('kkokko-3d-view',G3.view);g3Ui();g3Cam()});
