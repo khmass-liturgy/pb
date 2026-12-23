@@ -1,7 +1,7 @@
-# Graph Report - pb  (2026-12-19)
+# Graph Report - pb  (2026-12-23)
 
 ## Corpus Check
-- 132 files · ~985,438 words
+- 132 files · ~989,128 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 4, .glb 1, .rules 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6f1ca13a`
+- Built from commit: `c1f6ae01`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -168,16 +168,16 @@
 10. `ibTag()` - 50 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `graphify (토큰 절약용 코드 지식 그래프)` --references--> `renderHpaiKrLiveStrip()`  [INFERRED]
+  CLAUDE.md → graphify-src/index.inline.js
 - `Architecture: the fetch-script → JSON → dashboard pipeline` --references--> `fetchWeatherData()`  [INFERRED]
   CLAUDE.md → functions/index.js
 - `Conventions shared across all fetch scripts` --references--> `apply_glossary()`  [INFERRED]
   CLAUDE.md → scripts/translation_glossary.py
-- `graphify (토큰 절약용 코드 지식 그래프)` --references--> `renderHpaiKrLiveStrip()`  [INFERRED]
+- `Working in index.html` --references--> `fetchPoultryPrices()`  [INFERRED]
   CLAUDE.md → graphify-src/index.inline.js
-- `Architecture: the fetch-script → JSON → dashboard pipeline` --references--> `unwanted()`  [INFERRED]
-  CLAUDE.md → scripts/post_hpai_news_daily.py
-- `What this is` --references--> `callClaude()`  [INFERRED]
-  CLAUDE.md → functions/index.js
+- `Architecture: the fetch-script → JSON → dashboard pipeline` --references--> `premiumMenuItemsFull()`  [INFERRED]
+  CLAUDE.md → graphify-src/index.inline.js
 
 ## Import Cycles
 - None detected.
@@ -733,7 +733,7 @@ Nodes (23): dsBind(), gmBind(), gmDilBox(), gmDilOut(), gmFig(), gmFinal(), gmHo
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Architecture: the fetch-script → JSON → dashboard pipeline` connect `Architecture: the fetch-script → JSON → dashboard pipeline` to `ibTag`, `attachEvents`, `index.js`, `fetch_industry_news.py`, `renderPremiumTab`, `esc`, `send_sms_subscriptions.py`, `attachDiseaseEvents`, `renderConsultTab`, `re`, `coliFigFor`, `renderHusbandryPointsCard`, `renderHpaiTab`, `json`, `pfTabSpecies`, `isBoardAdmin`, `renderFeedGrainFlow`, `renderIbTeamPanel`, `renderFeedPotentialPanel`, `fetch_grain_price.py`, `renderLightClock`, `pfForecast`, `renderVentTab`, `renderDiseaseResults`, `pfBuildModel`, `render`, `gmR`, `tradeItem`, `dispatch.js`, `What this is`, `renderDzStatsPanel`, `vcBind`, `renderVentFinderPanel`, `switchTab`, `gmT`, `drugUseBind`, `renderSeasonalPanel`, `dryWarnBox`, `renderHpaiKrCard`, `renderStandstillStrip`, `isPremiumApproved`, `callClaude`, `renderDisinfectPanel`, `CLAUDE.md`, `renderWetBulbPanel`, `metConvert`, `dsFigBirds`, `gmFig`?**
-  _High betweenness centrality (0.210) - this node is a cross-community bridge._
+  _High betweenness centrality (0.203) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `esc()` (e.g. with `dzFigTiles()` and `renderBizFooterLine()`) actually correct?**
   _`esc()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-822` to the rest of the system?**
@@ -741,7 +741,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `index.inline.js` be split into smaller, more focused modules?**
   _Cohesion score 0.004513734224201931 - nodes in this community are weakly interconnected._
 - **Why does `decode_google_url()` connect `fetch_industry_news.py` to `re`, `Architecture: the fetch-script → JSON → dashboard pipeline`, `json`, `fetch_poultry_disease_brief.py`, `requests`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
 - **Are the 191 inferred relationships involving `Architecture: the fetch-script → JSON → dashboard pipeline` (e.g. with `wfDue()` and `analyzeNecropsyPhotos()`) actually correct?**
   _`Architecture: the fetch-script → JSON → dashboard pipeline` has 191 INFERRED edges - model-reasoned connections that need verification._
 - **Should `attachEvents` be split into smaller, more focused modules?**
