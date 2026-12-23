@@ -32003,6 +32003,7 @@ function renderHeaderSolarTerm(now){
 // go: {tab} 일반 탭으로 / {premium:"메뉴key"} 유료서비스의 그 화면으로(승인·로그인 안내는 그 화면이 처리) / {premium:"vaccine", vaccineView:"guide"} 처럼 보기까지 지정.
 const NEW_FEATURE_DAYS = 21;
 const NEW_FEATURES = [
+  { key:"fgsound", date:"2026-12-23", label:"🔊 산란계 키우기 게임에 닭 소리 — 병아리 삐약·닭장 소리, 알 낳으면 꼬꼬댁 (🔊 버튼으로 끄기)", where:"유료서비스 · 산란계 키우기", go:{ premium:"farmgame_layer" } },
   { key:"humindex", date:"2026-11-22", label:"💧 습도 경고 지수표 — 매우 건조~매우 다습 6단계, 날씨·환기·사양관리 화면에 단계별 경고", where:"사양/복지/HACCP · 습구·이슬점", go:{ tab:"consult", consultSub:"air" } },
   { key:"lgclock", date:"2026-11-21", label:"산란계 점등 시계표 — 내 농장 일출·일몰로 켜고 끌 시각을 시계 그림으로, 직접 조정도", where:"유료서비스 · 점등 프로그램", go:{ premium:"lightguide", lgTab:"clock" } },
   { key:"dzstats", date:"2026-11-19", label:"질병 탭 「발생 통계」 — 양계질병 월별 발생현황(가금티푸스·AI·F낭병·IB·마렉병, 농림축산검역본부)", where:"질병 탭 · 발생 통계", go:{ tab:"disease" } },
