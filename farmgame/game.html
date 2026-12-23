@@ -492,32 +492,37 @@ const fmt=v=>Math.round(v).toLocaleString('ko-KR');
 const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
 const rnd=Math.random;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-/* ── 소리(산란계 게임, 2026-12-23 소유자 요청) ──
+/* ── 소리(산란계·육계 게임, 2026-12-23 소유자 요청) ──
    assets/sound/ 의 짧은 mp3(소유자가 준 닭 소리 3개에서 잘라 냄, 모노 48kbps): 병아리 삐약 배경(1~7주령)·닭장 배경(8주령~),
    알 낳은 꼬꼬댁(산란 중 한 주 보내기), 꼬꼬(급이), 놀람(쥐·아픈 닭·질병). 브라우저는 사용자가 한 번 누른 뒤에만 소리를 내므로
-   첫 터치에서 켠다. 🔊/🔇 버튼(localStorage kkokko-sound), 창을 닫거나 다른 앱으로 가면 멈춘다. 육계 게임에는 넣지 않았다. */
+   첫 터치에서 켠다. 🔊/🔇 버튼(localStorage kkokko-sound), 창을 닫거나 다른 앱으로 가면 멈춘다.
+   육계는 다 커도 33일령의 어린 닭이라 알 낳은 소리·수탉 소리를 쓰지 않고 br-* 파일을 쓴다: br-chicks(1~14일령 육추 배경)·
+   br-barn(15일령~ 계사 배경)·br-peep(급이)·br-alarm(쥐·아픈 닭·질병). 출처는 assets/sound/SOURCES.txt. */
 const SND_BASE=(/\/farmgame\//.test(location.pathname)?'../':'')+'assets/sound/';
 const SND={on:LS.get('kkokko-sound',true)!==false,a:{},amb:null,ambKey:'',unlocked:false,last:{}};
 function sndGet(k){if(!SND.a[k]){const a=new Audio(SND_BASE+k+'.mp3');a.preload='auto';SND.a[k]=a}return SND.a[k]}
-function sndActive(){return SND.on&&SND.unlocked&&!!S&&S.mode==='layer'&&!$('#gameView').hidden&&!document.hidden}
+function sndActive(){return SND.on&&SND.unlocked&&!!S&&!$('#gameView').hidden&&!document.hidden}
+const SND_BR={cluck:'br-peep',alarm:'br-alarm'};      // 육계 게임에서는 같은 상황에 어린 닭 소리를 쓴다
+const sndBed=()=>S.mode==='layer'?(S.day<8?'chicks':'hens-barn'):(S.day<15?'br-chicks':'br-barn');
 function sndPlay(k,vol){
   if(!sndActive())return;
+  if(S.mode==='broiler')k=SND_BR[k]||k;
   const now=Date.now();if(now-(SND.last[k]||0)<1500)return;SND.last[k]=now;      // 같은 소리가 겹쳐 시끄럽지 않게
   try{const a=sndGet(k).cloneNode();a.volume=vol==null?.8:vol;a.play().catch(()=>{})}catch(e){}
 }
 function sndAmbient(){
-  const want=sndActive()&&!S.done?(S.day<8?'chicks':'hens-barn'):'';
+  const want=sndActive()&&!S.done?sndBed():'';
   if(want===SND.ambKey)return;
   if(SND.amb)try{SND.amb.pause()}catch(e){}
   SND.amb=null;SND.ambKey=want;
   if(!want)return;
-  const a=sndGet(want);a.loop=true;a.volume=want==='chicks'?.35:.3;
+  const a=sndGet(want);a.loop=true;a.volume=want==='hens-barn'?.3:.35;
   try{a.currentTime=0}catch(e){}
   a.play().then(()=>{},()=>{if(SND.ambKey===want)SND.ambKey=''});
   SND.amb=a;
 }
 function sndStop(){if(SND.amb)try{SND.amb.pause()}catch(e){}SND.amb=null;SND.ambKey=''}
-function sndUi(){const b=$('#sndToggle');if(!b)return;const lay=!!S&&S.mode==='layer';b.hidden=!lay;b.textContent=SND.on?'🔊 소리':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',SND.on?'true':'false')}
+function sndUi(){const b=$('#sndToggle');if(!b)return;b.hidden=!S;b.textContent=SND.on?'🔊 소리':'🔇 소리 꺼짐';b.setAttribute('aria-pressed',SND.on?'true':'false')}
 $('#sndToggle').addEventListener('click',()=>{SND.on=!SND.on;LS.set('kkokko-sound',SND.on);SND.unlocked=true;sndUi();if(SND.on){sndAmbient();toast('🔊 닭 소리를 켰어요')}else{sndStop();toast('🔇 소리를 껐어요')}});
 document.addEventListener('pointerdown',()=>{if(!SND.unlocked){SND.unlocked=true;sndAmbient()}},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)sndStop();else sndAmbient()});
@@ -1557,7 +1562,7 @@ function doAct(k){
   if(k==='rat'){if(!S.rat){toast('지금은 쥐가 없어요');return}S.money-=cost;S.tot.other+=cost;killRat();burst('🐭',3);toast('쥐약을 놓았어요! 쥐를 퇴치했어요 🐭💨');addLog(`🐭 쥐약으로 쥐를 퇴치했어요 (${won(cost)})`);render();autosave();return}
   if(k==='supp'){if(S.suppOn){toast('이번 차례에는 이미 영양제를 줬어요');return}S.suppOn=true;S.health=clamp(S.health+5,0,100);S.money-=cost;S.tot.other+=cost;burst('💊',3);toast('영양제를 줬어요 · 스트레스를 덜 받아요');render();autosave();return}
   if(k==='litter'){if(S.litter>=98){toast('깔짚이 이미 보송해요');return}S.litter=clamp(S.litter+35,0,100);S.ammonia=clamp(S.ammonia-10,0,60);burst('✨',3);toast('새 깔짚을 깔았어요')}
-  else if(k==='feed'){if(S.feedLv>=98){toast('사료통이 이미 가득해요');return}S.feedLv=100;burst('🌾',3);toast('급이했어요');if(S.day>=8)sndPlay('cluck',.7)}
+  else if(k==='feed'){if(S.feedLv>=98){toast('사료통이 이미 가득해요');return}S.feedLv=100;burst('🌾',3);toast('급이했어요');if(S.mode==='broiler'||S.day>=8)sndPlay('cluck',.7)}
   else if(k==='water'){if(S.waterLv>=98){toast('물통이 이미 가득해요');return}S.waterLv=100;burst('💧',3);toast('급수했어요')}
   else{const n=ventNeedLv();   // 환기 ＋: 팬을 1만수당 5,000㎥/h 더 돌린다(누를 때마다 비용). 넘치면 − 로 줄여 적정(필요량 +10% 이내)을 맞춘다
     if(S.ventLv>=100){toast('환기팬이 최대예요');return}
