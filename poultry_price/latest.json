@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 14:00 KST",
+  "updated": "2026-12-23 13:16 KST",
   "stale": {},
   "egg": {
     "label": "계란 산지가격",
@@ -198,8 +198,12 @@
   "chicken": {
     "label": "생계유통(대)",
     "unit": "원/kg",
-    "latest": 1100,
+    "latest": 1200,
     "rows": [
+      {
+        "date": "2026-12-23",
+        "value": 1200
+      },
       {
         "date": "2026-12-22",
         "value": 1100
@@ -296,8 +300,8 @@
       "large": {
         "label": "대",
         "spec": "1.6kg 이상",
-        "value": 1100,
-        "date": "2026-12-22"
+        "value": 1200,
+        "date": "2026-12-23"
       },
       "medium": {
         "label": "중",
@@ -313,6 +317,12 @@
       }
     },
     "rows": [
+      {
+        "date": "2026-12-23",
+        "large": 1200,
+        "medium": null,
+        "small": null
+      },
       {
         "date": "2026-12-22",
         "large": 1100,
@@ -450,15 +460,15 @@
   "pig": {
     "label": "농가수취 평균",
     "unit": "원/kg",
-    "latest": 5689,
+    "latest": 5704,
     "rows": [
+      {
+        "date": "2026-12-22",
+        "value": 5704
+      },
       {
         "date": "2026-12-21",
         "value": 5689
-      },
-      {
-        "date": "2026-12-18",
-        "value": 5582
       }
     ]
   },
@@ -467,33 +477,39 @@
       "female_calf": {
         "label": "암송아지(6~7개월)",
         "unit": "천원/마리",
-        "value": 3477,
-        "date": "2026-12-15"
+        "value": 3444,
+        "date": "2026-12-21"
       },
       "male_calf": {
         "label": "수송아지(6~7개월)",
         "unit": "천원/마리",
-        "value": 5056,
-        "date": "2026-12-15"
+        "value": 4940,
+        "date": "2026-12-21"
       },
       "farm_receipt_600kg": {
         "label": "농가수취가격(600kg)",
         "unit": "천원/마리",
-        "value": 6594,
-        "date": "2026-12-21"
+        "value": 8332,
+        "date": "2026-12-22"
       }
     },
     "rows": [
       {
-        "date": "2026-12-22",
+        "date": "2026-12-23",
         "female_calf": null,
         "male_calf": null,
         "farm_receipt_600kg": null
       },
       {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "female_calf": null,
         "male_calf": null,
+        "farm_receipt_600kg": 8332
+      },
+      {
+        "date": "2026-12-21",
+        "female_calf": 3444,
+        "male_calf": 4940,
         "farm_receipt_600kg": 6594
       },
       {
