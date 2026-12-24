@@ -53,6 +53,16 @@
     .hd-left .hd-sub { display: none; }
     .hd-mini button { padding: 3px 8px; font-size: 10.5px; }
   }
+  /* 상단 날씨(renderHeaderWeather): 제목과 날짜 사이 */
+  .hd-wx { display: flex; align-items: center; gap: 8px; min-width: 0; background: none; border: none; padding: 0; color: #fff; font-family: inherit; text-align: left; cursor: pointer; }
+  .hd-wx[hidden] { display: none; }
+  .hd-wx-ic { font-size: 30px; line-height: 1; }
+  .hd-wx-t { font-size: 24px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .hd-wx-d { display: flex; flex-direction: column; min-width: 0; font-size: 11px; line-height: 1.45; }
+  .hd-wx-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; color: rgba(255,255,255,.8); }
+  .hd-wx-l .hi { color: #FFB59E; font-weight: 700; }
+  .hd-wx-l .lo { color: #9CCBFF; font-weight: 700; }
+  @media (min-width: 641px) and (max-width: 860px) { .hd-left .hd-sub, .hd-wx-ds { display: none; } .hd-left { gap: 8px !important; } .hd-wx { gap: 6px; } .hd-wx-ic { font-size: 22px; } .hd-wx-t { font-size: 19px; } .hd-wx-l { max-width: 84px; } }
   .hd-mini { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .hd-mini button { border: 1px solid #F9C74F; background: #F9C74F; color: #1a2744; border-radius: 12px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer; line-height: 1.5; white-space: nowrap; }
   .hd-mini button.hd-share { border: 1px solid rgba(255,255,255,.75); background: transparent; color: #fff; }
@@ -168,21 +178,22 @@
     flex: 0 0 auto; white-space: nowrap;
   }
   .tab.active { background: rgba(255,255,255,0.15); font-weight: 700; border-bottom: 3px solid #F9C74F; }
-  /* 메인 메뉴: 메뉴마다 색을 달리하고 테두리를 둘러 한눈에 구분한다(--tc 테두리색 · --tb 바탕 · --ta 선택됐을 때 바탕 · --tt 선택됐을 때 글자색). */
+  /* 메인 메뉴: 메뉴마다 바탕색을 달리해 구분하고, 테두리·밑줄은 같은 색을 옅게만 깐다(2026-12-24 소유자 요청: 테두리 선 연하게).
+     --tr 메뉴 색(r,g,b) · --tb 바탕 진하기 · --ta 선택됐을 때 바탕 · --tt 선택됐을 때 글자색. */
   .tabs { gap: 5px; padding-top: 3px; }
-  .tab { --tc:#ffffff80; --tb:rgba(255,255,255,0.08); --ta:#455A64; --tt:#fff;
-    border: 1px solid var(--tc); border-bottom-width: 4px; background: var(--tb); font-weight: 600; }
+  .tab { --tr:255,255,255; --tb:.2; --ta:#455A64; --tt:#fff;
+    border: 1px solid rgba(var(--tr),.16); border-bottom: 3px solid rgba(var(--tr),.34); background: rgba(var(--tr),var(--tb)); font-weight: 600; }
   .tab:hover { filter: brightness(1.15); }
-  .tab.active { border-color: var(--tc); border-bottom-width: 5px; border-bottom-color: #F9C74F; background: var(--ta); color: var(--tt); font-weight: 800; box-shadow: 0 -2px 8px rgba(0,0,0,0.25); }
-  .tab[data-tab="price"]     { --tc:#FFA726; --tb:rgba(255,167,38,0.20);  --ta:#E65100; }
-  .tab[data-tab="weather"]   { --tc:#42A5F5; --tb:rgba(66,165,245,0.20);  --ta:#1565C0; }
-  .tab[data-tab="vent"]      { --tc:#26C6DA; --tb:rgba(38,198,218,0.20);  --ta:#00838F; }
-  .tab[data-tab="consult"]   { --tc:#BA68C8; --tb:rgba(186,104,200,0.22); --ta:#7B1FA2; }
-  .tab[data-tab="disease"]   { --tc:#EF5350; --tb:rgba(239,83,80,0.22);   --ta:#C62828; }
-  .tab[data-tab="hpai"]      { --tc:#66BB6A; --tb:rgba(102,187,106,0.20); --ta:#2E7D32; }
-  .tab[data-tab="briefing"]  { --tc:#BCAAA4; --tb:rgba(188,170,164,0.20); --ta:#5D4037; }
-  .tab[data-tab="kkoko"]     { --tc:#FFD54F; --tb:rgba(255,213,79,0.22);  --ta:#FFC107; --tt:#3E2723; }
-  .tab[data-tab="premium"]   { --tc:#F06292; --tb:rgba(240,98,146,0.22);  --ta:#AD1457; }
+  .tab.active { border-color: rgba(255,255,255,.14); border-bottom-color: #F9C74F; background: var(--ta); color: var(--tt); font-weight: 800; box-shadow: 0 -2px 8px rgba(0,0,0,0.18); }
+  .tab[data-tab="price"]     { --tr:255,167,38; --ta:#E65100; }
+  .tab[data-tab="weather"]   { --tr:66,165,245; --ta:#1565C0; }
+  .tab[data-tab="vent"]      { --tr:38,198,218; --ta:#00838F; }
+  .tab[data-tab="consult"]   { --tr:186,104,200; --tb:.22; --ta:#7B1FA2; }
+  .tab[data-tab="disease"]   { --tr:239,83,80; --tb:.22; --ta:#C62828; }
+  .tab[data-tab="hpai"]      { --tr:102,187,106; --ta:#2E7D32; }
+  .tab[data-tab="briefing"]  { --tr:188,170,164; --ta:#5D4037; }
+  .tab[data-tab="kkoko"]     { --tr:255,213,79; --tb:.22; --ta:#FFC107; --tt:#3E2723; }
+  .tab[data-tab="premium"]   { --tr:240,98,146; --tb:.22; --ta:#AD1457; }
   main { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
   .card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.07); }
   .price-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
@@ -275,6 +286,9 @@
     .header-top > div:first-child .display { font-size: 17px !important; line-height: 1.15 !important; overflow-wrap: anywhere; }
     .header-top > div:first-child img { width: 30px !important; height: 30px !important; }
     .hd-right { margin-left: auto; gap: 10px !important; }
+    .header-top > div:first-child { flex-basis: 100%; }   /* 날씨는 둘째 줄, 날짜 왼쪽에 */
+    .header-top > .hd-wx { flex: 1 1 110px; gap: 6px; }
+    .hd-wx-ic { font-size: 24px; } .hd-wx-t { font-size: 19px; } .hd-wx-d { font-size: 10.5px; }
     .hd-date { font-size: 19px !important; }
     .hd-term-name { font-size: 15px !important; }
     .header-top > div:last-child { flex: 0 0 auto; font-size: 11px !important; }
@@ -310,6 +324,7 @@
   }
 
   @media (max-width: 380px) {
+    .header-top > .hd-wx { gap: 4px; } .hd-wx-ic { font-size: 20px; } .hd-wx-h { display: none; }   /* 좁은 폰: 배지가 있으면 「습도」 글자와 배지 그림을 뺀다 */
     .header-top > div:first-child .display { font-size: 15px !important; }
     .tab { padding-left: 9px; padding-right: 9px; font-size: 11px; }
     main { padding-left: 6px; padding-right: 6px; }
@@ -319,6 +334,7 @@
     .livestock-price-card__value { font-size: 17px !important; }
     [style*="grid-template-columns:1fr 1fr 1fr"] { grid-template-columns: 1fr !important; }
   }
+  @media (max-width: 345px) { .hd-wx-ic, .hd-wx-ds { display: none; } .hd-wx-d { font-size: 10px; } }
   /* ── 브리핑 마크다운 스타일 ── */
 /* 약품조회 결과 표 — 열 폭을 고정 비율(colgroup)로 두므로 긴 낱말·영문명은 칸 안에서 줄바꿈 */
 .drug-result-table td{overflow-wrap:anywhere;vertical-align:top}
@@ -31980,6 +31996,64 @@ function isEmbedded(){
   try { return window.self !== window.top; } catch(e){ return true; }
 }
 
+// ── 상단 날씨(제목과 날짜 사이, 2026-12-24 소유자 요청) ──────────────────────────
+// 지금 기온·날씨·최고/최저·습도. 날씨 탭 등에서 예보를 이미 받았으면(weatherState) 그것을, 아니면 여기서 가볍게 따로 받는다:
+// 저장된 위치 → 3시간 안에 받은 내 예보(weather_cache_v1) → met.no 한 번 → 서버가 받아 둔 가까운 지점. 위치를 정하지 않았으면 서울 지점.
+// fetchWeather를 부르지 않는 이유: 부르면 서울이 「내 농장 위치」로 저장되고, 첫 화면마다 프록시·작년 비교 요청까지 나간다.
+const HD_WX_TTL = 3 * 3600e3;
+let hdWx = { key:"", at:0, busy:false, data:null };      // data: { name, forecast, hourly } — weatherState와 같은 모양
+function hdWxPack(name, j){
+  const d = j.daily, h = j.hourly || {}, hourly = {};
+  (h.time || []).forEach((t, i) => { (hourly[t.slice(0, 10)] = hourly[t.slice(0, 10)] || []).push({ hour:parseInt(t.slice(11, 13), 10), code:h.weather_code[i], temp:h.temperature_2m[i], humidity:h.relative_humidity_2m[i] }); });
+  return { name, hourly, forecast:d.time.map((t, i) => ({ date:t, tMax:d.temperature_2m_max[i], tMin:d.temperature_2m_min[i] })) };
+}
+async function hdWxLoad(){
+  if(isEmbedded() || hdWx.busy || weatherState.status === "loading" || weatherState.status === "done") return;
+  const sv = loadWeatherLocation(), key = sv ? sv.lat + "," + sv.lng : "-";
+  if(hdWx.data && hdWx.key === key && Date.now() - hdWx.at < HD_WX_TTL) return;
+  hdWx.busy = true;
+  let data = null, at = Date.now();
+  const cache = sv ? loadWeatherCache() : null, mine = cache && cache.lat === sv.lat && cache.lng === sv.lng && Array.isArray(cache.forecast) ? cache : null;
+  if(mine && Date.now() - (mine.savedAt || 0) < HD_WX_TTL){ data = mine; at = mine.savedAt; }
+  if(!data && sv){
+    try {
+      const res = await fetchWithTimeout(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${(+sv.lat).toFixed(4)}&lon=${(+sv.lng).toFixed(4)}`, 9000);
+      const j = res.ok ? metConvert(await res.json()) : null;
+      if(j && j.daily && j.daily.time) data = hdWxPack(sv.name, j);
+    } catch(_){}
+  }
+  if(!data){
+    try {
+      const res = await fetchWithTimeout(WEATHER_CITIES_JSON_URL, 9000);
+      const near = res.ok ? pickNearestCity((await res.json()).cities, sv ? +sv.lat : 37.5665, sv ? +sv.lng : 126.978) : null;
+      if(near && near.daily && near.daily.time) data = hdWxPack(near.name, near);
+    } catch(_){}
+  }
+  hdWx.busy = false;
+  if(!data) data = mine;                                  // 모두 실패 — 전에 받아 둔 내 예보(오늘 시간대가 있을 때만 화면에 나온다)
+  if(data){ hdWx.data = data; hdWx.key = key; hdWx.at = at; hdWxPaint(); }
+}
+function hdWxInner(){
+  const src = weatherState.status === "done" && (weatherState.forecast || []).length
+    ? { name:weatherState.fallbackNote || weatherState.locationName, forecast:weatherState.forecast, hourly:weatherState.hourly } : hdWx.data;
+  if(!src) return "";
+  const kst = new Date(Date.now() + 9 * 3600e3), day = k => new Date(kst.getTime() + k * 86400e3).toISOString().slice(0, 10), H = kst.getUTCHours();
+  const near = ((src.hourly || {})[day(0)] || []).filter(x => x.temp != null).sort((a, b) => Math.abs(a.hour - H) - Math.abs(b.hour - H))[0];
+  if(!near || Math.abs(near.hour - H) > 3) return "";
+  // 예보 자료는 '지금부터'라 저녁에는 오늘 최고기온이 남은 시간만의 값이 된다 → 17시부터는 내일 최고/최저를 보인다.
+  const tm = H >= 17, d = (src.forecast || []).find(x => x.date === day(tm ? 1 : 0)), n = v => Math.round(v) + "°";
+  const night = H < 6 || H >= 18, ic = night && near.code <= 1 ? "🌙" : (WX_ICONS[near.code] || "🌡️"), rh = near.humidity;
+  return `<span class="hd-wx-ic" aria-hidden="true">${ic}</span><span class="hd-wx-t">${n(near.temp)}</span>
+          <span class="hd-wx-d"><span class="hd-wx-l">${esc(src.name || "")}<span class="hd-wx-ds"> · ${WX_DESC[near.code] || ""}</span></span>${d && d.tMax != null && d.tMin != null ? `
+          <span class="hd-wx-l">${tm ? "내일" : "오늘"} <b class="hi">${n(d.tMax)}</b> / <b class="lo">${n(d.tMin)}</b></span>` : ""}${rh != null ? `
+          <span class="hd-wx-l">${rh <= DRY_RH ? `<span class="hd-wx-h">습도 </span>${Math.round(rh)}%${humBadge(rh, true).replace(/>(🚨|🏜️) /u, '><span class="hd-wx-h">$1 </span>')}` : `습도 ${Math.round(rh)}%`}</span>` : ""}</span>`;
+}
+function renderHeaderWeather(){
+  const h = hdWxInner();
+  return `<button id="header-weather" class="hd-wx" type="button" title="${loadWeatherLocation() ? "지금 날씨(예보) — 누르면 주간 날씨" : "서울 기준 날씨(예보) — 누르면 날씨 탭에서 내 농장 위치를 정할 수 있어요"}"${h ? "" : " hidden"}>${h}</button>`;
+}
+function hdWxPaint(){ const el = document.getElementById("header-weather"), h = hdWxInner(); if(el){ el.innerHTML = h; el.hidden = !h; } }
+
 // 헤더 날짜 오른쪽의 오늘 절기 — 날씨 탭 절기 안내와 같은 계산(solarTermInfo)을
 // 쓰고, 누르면 날씨 탭으로 가서 유래·가축사육 안내까지 볼 수 있다.
 function renderHeaderSolarTerm(now){
@@ -32003,6 +32077,7 @@ function renderHeaderSolarTerm(now){
 // go: {tab} 일반 탭으로 / {premium:"메뉴key"} 유료서비스의 그 화면으로(승인·로그인 안내는 그 화면이 처리) / {premium:"vaccine", vaccineView:"guide"} 처럼 보기까지 지정.
 const NEW_FEATURE_DAYS = 21;
 const NEW_FEATURES = [
+  { key:"hdweather", date:"2026-12-24", label:"🌤️ 화면 맨 위 날짜 옆에 지금 날씨 — 기온·최고/최저·습도 (누르면 주간 날씨)", where:"모든 화면 상단", go:{ tab:"weather" } },
   { key:"fgreal3d", date:"2026-12-23", label:"🐔 닭 키우기 게임 3D 닭·계사를 사실적으로 새로 그렸어요 — 깃털·볏·걸음걸이, 왕겨 깔짚과 실내 조명", where:"유료서비스 · 산란계 키우기", go:{ premium:"farmgame_layer" } },
   { key:"fgsoundbr", date:"2026-12-23", label:"🔊 육계 키우기 게임에도 병아리 소리 — 1~14일령 삐약삐약, 15일령부터 계사 소리 (🔊 버튼으로 끄기)", where:"유료서비스 · 육계 키우기", go:{ premium:"farmgame_broiler" } },
   { key:"fgsound", date:"2026-12-23", label:"🔊 산란계 키우기 게임에 닭 소리 — 병아리 삐약·닭장 소리, 알 낳으면 꼬꼬댁 (🔊 버튼으로 끄기)", where:"유료서비스 · 산란계 키우기", go:{ premium:"farmgame_layer" } },
@@ -32088,7 +32163,7 @@ function renderHeaderSubBar(embedded){
   }
   else return "";
   if(!items.some(x => x[0] === cur)) cur = items[0][0];
-  return `<div class="subbar-wrap"><button class="tabs-arrow left" type="button" aria-label="앞쪽 하위 메뉴 보기" tabindex="-1"><span>‹</span></button><div id="${id}" class="hd-subbar" role="tablist" aria-label="하위 메뉴" style="display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none">${items.map(([k, ic, l]) => `<button type="button" role="tab" aria-selected="${cur === k}" class="${cls}" data-sub="${esc(k)}" style="flex:none;border:1.5px solid ${cur === k ? "#F9C74F" : "rgba(255,255,255,.28)"};background:${cur === k ? "#F9C74F" : "rgba(255,255,255,.1)"};color:${cur === k ? "#1a2744" : "#fff"};border-radius:16px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">${ic ? ic + " " : ""}${esc(l)}</button>`).join("")}</div><button class="tabs-arrow right" type="button" aria-label="뒤쪽 하위 메뉴 보기" tabindex="-1"><span>›</span></button></div>`;
+  return `<div class="subbar-wrap"><button class="tabs-arrow left" type="button" aria-label="앞쪽 하위 메뉴 보기" tabindex="-1"><span>‹</span></button><div id="${id}" class="hd-subbar" role="tablist" aria-label="하위 메뉴" style="display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none">${items.map(([k, ic, l]) => `<button type="button" role="tab" aria-selected="${cur === k}" class="${cls}" data-sub="${esc(k)}" style="flex:none;border:1px solid ${cur === k ? "#F9C74F" : "rgba(255,255,255,.12)"};background:${cur === k ? "#F9C74F" : "rgba(255,255,255,.1)"};color:${cur === k ? "#1a2744" : "#fff"};border-radius:16px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap">${ic ? ic + " " : ""}${esc(l)}</button>`).join("")}</div><button class="tabs-arrow right" type="button" aria-label="뒤쪽 하위 메뉴 보기" tabindex="-1"><span>›</span></button></div>`;
 }
 function renderHeader(){
   const now=new Date();
@@ -32106,6 +32181,7 @@ function renderHeader(){
       </div>
       ${renderPwaInstall(embedded)}
       </div>
+      ${renderHeaderWeather()}
       <div class="hd-right" style="display:flex;align-items:center;gap:14px">
         <div id="header-date-link" role="button" tabindex="0" title="시세,통계로 이동" style="text-align:right;cursor:pointer">
           <div class="hd-date" style="font-size:24px;font-weight:800;color:#F9C74F;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap">${fmtDate(now)}</div>
@@ -39359,6 +39435,8 @@ function attachEvents(){
   const nfClose = document.getElementById("nf-close");
   if(nfClose) nfClose.onclick = () => { nfMarkSeen(nfActive().map(f => f.key)); render(); };
   // 상단 제목·날짜를 누르면 시세·통계(첫 탭)로 이동 — 마우스·터치·키보드(Enter/Space) 모두
+  const headerWx = document.getElementById("header-weather");
+  if(headerWx) headerWx.onclick = () => { wxSub = "week"; switchTab("weather"); window.scrollTo(0, 0); };
   ["header-title-link", "header-date-link"].forEach(id => {
     const el = document.getElementById(id); if(!el) return;
     el.onclick = ()=>{ switchTab("price"); window.scrollTo(0, 0); };
@@ -42192,6 +42270,9 @@ fetchHpaiGuide();
 fetchHpaiKrLive();
 fetchMonthlyPicks();
 fetchPremiumMenuItems();
+// 상단 날씨 — 화면을 켜 둔 채로도 시간이 지나면 지금 기온으로 바뀐다
+hdWxLoad();
+setInterval(() => { hdWxPaint(); hdWxLoad(); }, 10 * 60e3);
 
 </script>
 </body>
