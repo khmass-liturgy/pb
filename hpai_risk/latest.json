@@ -1155,5 +1155,8 @@
       "level": "quiet"
     }
   ],
-  "stale": false
+  "stale": true,
+  "stale_reason": "FetchError: WAHIS 이벤트 page 1: HTTP 504",
+  "stale_key": "WAHIS 이벤트 page 1|504",
+  "stale_since": "2026-12-26 12:16 KST"
 }
