@@ -20,6 +20,8 @@ const chat=async()=>{ const out=[]; const ms=[]; const qs=["겨울에 환기를 
   for(const [m,c] of [["claude-sonnet-5-5",{}],["claude-haiku-5-5",{fallbacks:undefined,betas:undefined}]]) try{ const x=await call({model:m,system:[{type:"text",text:P,cache_control:{type:"ephemeral"}}],messages:slid,max_tokens:1500,output_config:{effort:"low"},...c}); out.push(`[첫 줄이 닭의 답] 됨 ${x.info}`); }catch(e){ out.push(`[첫 줄이 닭의 답] ${m} 오류 ${e.status} ${e.message}`); }
   return out.join("\n"); };
 const gout=[["간/비장","assets/dz/visceral-gout.jpg"]];
-const jobs=[nec(gout,{...old,max_tokens:3000},"Opus5 지금 설정"),nec(gout,{max_tokens:3000},"5.6 기본(medium) 3000"),nec(gout,{output_config:{effort:"high"}},"5.6 high"),nec([["기타","assets/dz/darkling.jpg"]],{},"5.6 부검 사진 아님"),ocr(old,"Opus5"),ocr({},"5.6"),pick(old,"Opus5"),pick({},"5.6"),chat];
+const ai=[["기타","assets/dz/hpai-signs.jpg"],["소장","assets/dz/hpai-pancreas.jpg"],["간/비장","assets/dz/hpai-fat.jpg"]];
+const four=[["간/비장","assets/dz/spotty-liver.jpg"],["신장","assets/dz/visceral-gout.jpg"],["소장","assets/dz/gizzard-erosion.jpg"],["기타","assets/dz/hhs.jpg"]];
+const jobs=[nec(ai,{...old,max_tokens:3000},"AI사진 3장 Opus5 3000"),nec(ai,{max_tokens:8000},"AI사진 3장 5.6 8000"),nec(ai.slice(0,1),{max_tokens:8000},"AI 겉모습 1장 5.6"),nec(four,{...old,max_tokens:3000},"4장 Opus5 3000"),nec(four,{max_tokens:8000},"4장 5.6 8000")];
 for(const r of await Promise.allSettled(jobs.map(f=>f()))) console.log(r.status==="fulfilled"?r.value:"실패 "+(r.reason.status||"")+" "+r.reason.message);
 console.log("CLAUDE_USAGE "+Object.entries(used).map(([m,a])=>`${m}=${a.join(",")}`).join(" "));
