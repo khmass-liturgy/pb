@@ -3743,7 +3743,7 @@ function buildSmsDigestText(menuKey){
     return lines.join("\n");
   }
   if(menuKey === "briefing"){
-    const groups = [["chuksan","축산신문"], ["econ","경제"], ["policy","정책"]];
+    const groups = [["chuksan","축산신문"], ["econ","경제"]];
     const lines = ["[📋 뉴스정보 브리핑]"];
     let found = false;
     groups.forEach(([key,label]) => {
@@ -5026,8 +5026,8 @@ const NEWS_EXTRA = [
 ];
 let noticesState = {
   status:"idle",
-  chuksan:[], aflnews:[], handon:[], dailyvet:[], econ:[], policy:[], global:[],
-  fallback:{ chuksan:false, aflnews:false, handon:false, dailyvet:false, econ:false, policy:false, global:false },
+  chuksan:[], aflnews:[], handon:[], dailyvet:[], econ:[], global:[],
+  fallback:{ chuksan:false, aflnews:false, handon:false, dailyvet:false, econ:false, global:false },
   extra:{},         // 새로 늘린 소스(NEWS_EXTRA)별 기사 목록 — 서버 수집 파일이 채운다
   meta:{},          // 서버 수집 파일의 소스별 메타(name/home/stale)
   srcUpdated:"",    // 서버 수집 시각
@@ -5222,38 +5222,6 @@ function saveNoticeCache(o){
   try { localStorage.setItem("notice_cache", JSON.stringify(o)); } catch(e){}
 }
 
-// 농식품부 보도자료 — 공식 RSS (구글 뉴스 검색 대체)
-// 사이트 자체는 robots.txt로 크롤러를 막아두지만, 이는 검색엔진용 권고일 뿐
-// RSS는 애초에 기계가 읽도록 만든 공개 피드라 일반 fetch/requests로 정상 수집된다.
-const POLICY_RSS = "https://www.mafra.go.kr/bbs/home/792/rssList.do?row=50";
-const POLICY_HOME = "https://www.mafra.go.kr/home/5109/subview.do";
-
-async function fetchPolicyNews(){
-  try {
-    const resp = await fetchWithTimeout(RSS2JSON + "?rss_url=" + encodeURIComponent(POLICY_RSS) + "&count=8", 10000);
-    if(!resp.ok) throw new Error("HTTP "+resp.status);
-    const d = await resp.json();
-    if(d.status!=="ok" || !Array.isArray(d.items)) throw new Error(d.message||"RSS 오류");
-    const items = d.items.slice(0,5).map(it=>({
-      title: (it.title||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(),
-      url:   it.link || "",
-      date:  fmtKST(it.pubDate),
-    })).filter(x=>x.title && x.url);
-    if(items.length>=2) return {items, fallback:false};
-    throw new Error("항목 부족");
-  } catch(e){
-    console.warn("농식품부 rss2json 실패:", e.message);
-  }
-  // 폴백: 프록시 경유 XML 직접 파싱 (링크가 상대경로면 도메인 보정)
-  const res = await fetchOneSite(POLICY_RSS, (xml)=>{
-    return parseGenericRSS(xml).map(it=>({
-      ...it,
-      url: it.url && !it.url.startsWith("http") ? "https://www.mafra.go.kr"+it.url : it.url,
-    }));
-  }, "농식품부");
-  return res;
-}
-
 async function fetchNotices(force){
   // TTL 내 캐시가 있으면 네트워크 호출 없이 재사용
   if(!force){
@@ -5264,11 +5232,10 @@ async function fetchNotices(force){
       noticesState.handon  = c.handon  || NOTICE_FALLBACK.handon;
       noticesState.dailyvet= c.dailyvet|| [];
       noticesState.econ    = c.econ    || [];
-      noticesState.policy  = c.policy  || [];
       noticesState.global  = c.global  || [];
       noticesState.meta    = c.meta    || {};
       noticesState.extra   = c.extra   || {};
-      noticesState.fallback = c.fallback || {chuksan:false,aflnews:false,handon:false,dailyvet:false,econ:false,policy:false,global:false};
+      noticesState.fallback = c.fallback || {chuksan:false,aflnews:false,handon:false,dailyvet:false,econ:false,global:false};
       noticesState.updatedAt = c.updatedAt || "";
       noticesState.status = "done";
       console.log("뉴스: 캐시 사용 (프록시 호출 0회)");
@@ -5286,14 +5253,13 @@ async function fetchNotices(force){
       const d = await resp.json();
       const S = d.sources || {};
       const pick = (id)=> (S[id] && Array.isArray(S[id].items)) ? S[id].items : null;
-      const ch = pick("chuksan"), af = pick("aflnews"), hd = pick("handon"), dv = pick("dailyvet"), ec = pick("econ"), po = pick("policy"), gl = pick("global");
-      if((ch&&ch.length) || (af&&af.length) || (hd&&hd.length) || (dv&&dv.length) || (ec&&ec.length) || (po&&po.length) || (gl&&gl.length)){
+      const ch = pick("chuksan"), af = pick("aflnews"), hd = pick("handon"), dv = pick("dailyvet"), ec = pick("econ"), gl = pick("global");
+      if((ch&&ch.length) || (af&&af.length) || (hd&&hd.length) || (dv&&dv.length) || (ec&&ec.length) || (gl&&gl.length)){
         noticesState.chuksan = ch && ch.length ? ch : NOTICE_FALLBACK.chuksan;
         noticesState.aflnews = af || [];
         noticesState.handon  = hd && hd.length ? hd : NOTICE_FALLBACK.handon;
         noticesState.dailyvet= dv || [];
         noticesState.econ    = ec || [];
-        noticesState.policy  = po || [];
         noticesState.global  = gl || [];
         noticesState.fallback = {
           chuksan: !(ch&&ch.length) || !!(S.chuksan&&S.chuksan.stale),
@@ -5301,7 +5267,6 @@ async function fetchNotices(force){
           handon:  !(hd&&hd.length) || !!(S.handon &&S.handon.stale),
           dailyvet:!(dv&&dv.length) || !!(S.dailyvet&&S.dailyvet.stale),
           econ:    !!(S.econ  &&S.econ.stale),
-          policy:  !!(S.policy&&S.policy.stale),
           global:  !(gl&&gl.length) || !!(S.global &&S.global.stale),
         };
         noticesState.meta = S;
@@ -5313,7 +5278,7 @@ async function fetchNotices(force){
         saveNoticeCache({
           ts: Date.now(), chuksan:noticesState.chuksan, aflnews:noticesState.aflnews,
           handon:noticesState.handon, dailyvet:noticesState.dailyvet,
-          econ:noticesState.econ, policy:noticesState.policy, global:noticesState.global,
+          econ:noticesState.econ, global:noticesState.global,
           fallback:noticesState.fallback, meta:S, extra:noticesState.extra, updatedAt:noticesState.updatedAt,
         });
         console.log(`뉴스: 서버 수집 사용 (${d.ok}/${d.total} 소스, 프록시 0회)`);
@@ -5326,20 +5291,18 @@ async function fetchNotices(force){
   // ── ② 폴백: 브라우저에서 직접 수집 (프록시 사용) ────────────────────────
   console.log("뉴스: 서버 파일 없음 → 브라우저 직접 수집으로 전환");
   if(state.tab==="briefing") render();
-  const [pr,ar,cr,dr,er,or_]=await Promise.allSettled([
+  const [pr,ar,cr,dr,er]=await Promise.allSettled([
     fetchOneSite("https://www.chuksannews.co.kr/mobile/section_list_all.html?sec_no=84", parseChuksanHTML, "축산신문"),
     fetchOneSite(AFL_HOME, h=>parseHandonHTML(h,"https://www.aflnews.co.kr"), AFL_NAME),
     fetchOneSite("https://www.pignpork.com/news/articleList.html?sc_section_code=S1N1&view_type=sm", parseHandonHTML, "한돈뉴스"),
     fetchOneSite(DAILYVET_RSS, parseGenericRSS, DAILYVET_NAME),
     fetchEconNews(),
-    fetchPolicyNews(),
   ]);
   const pv=pr.status==="fulfilled"?pr.value:{items:null,fallback:true};
   const av=ar.status==="fulfilled"?ar.value:{items:null,fallback:true};
   const cv=cr.status==="fulfilled"?cr.value:{items:null,fallback:true};
   const dv=dr.status==="fulfilled"?dr.value:{items:null,fallback:true};
   const ev=er.status==="fulfilled"?er.value:{items:null,fallback:true};
-  const ov=or_.status==="fulfilled"?or_.value:{items:null,fallback:true};
   noticesState.chuksan  = pv.items||NOTICE_FALLBACK.chuksan;
   noticesState.fallback.chuksan = pv.fallback;
   noticesState.aflnews  = av.items||[];
@@ -5350,8 +5313,6 @@ async function fetchNotices(force){
   noticesState.fallback.dailyvet = dv.fallback;
   noticesState.econ     = ev.items||[];
   noticesState.fallback.econ = ev.fallback;
-  noticesState.policy   = ov.items||[];
-  noticesState.fallback.policy = ov.fallback;
   // 해외 양계질병은 서버(Actions)에서 번역까지 마친 결과만 쓴다 — 브라우저 폴백 경로에는 없음
   noticesState.global   = [];
   noticesState.fallback.global = true;
@@ -5361,7 +5322,7 @@ async function fetchNotices(force){
     ts: Date.now(),
     chuksan: noticesState.chuksan, aflnews: noticesState.aflnews, handon: noticesState.handon,
     dailyvet: noticesState.dailyvet,
-    econ: noticesState.econ, policy: noticesState.policy, global: noticesState.global,
+    econ: noticesState.econ, global: noticesState.global,
     fallback: noticesState.fallback, updatedAt: noticesState.updatedAt,
   });
   if(state.tab==="briefing") render();
@@ -13134,12 +13095,12 @@ function renderHpaiTab(){
 }
 
 // 뉴스 탭 하위 메뉴(고정 머리글의 가로 칩)
-const NEWS_SUBS = [["news", "📰", "축산 신문"], ["global", "🌍", "해외 양계 소식"], ["econ", "💹", "경제동향"], ["policy", "🏛️", "농식품부 축산정책"]];   // 농식품부 정책뉴스는 경제동향 오른쪽
+const NEWS_SUBS = [["news", "📰", "축산 신문"], ["global", "🌍", "해외 양계 소식"], ["econ", "💹", "경제동향"]];
 let newsSub = (function(){ try { return localStorage.getItem("news_sub") || "news"; } catch(e){ return "news"; } })();
 function renderBriefingTab(){
   const sub = NEWS_SUBS.some(x => x[0] === newsSub) ? newsSub : "news";
   const extraIds = g => NEWS_EXTRA.filter(x => x.group === g).map(x => x.id);
-  return sub === "policy" ? renderPolicySection() : renderNoticesSection(sub === "news" ? ["chuksan", "aflnews", "handon", "dailyvet"].concat(extraIds("news")) : sub === "global" ? ["global"].concat(extraIds("global")) : ["econ"].concat(extraIds("econ")));
+  return renderNoticesSection(sub === "news" ? ["chuksan", "aflnews", "handon", "dailyvet"].concat(extraIds("news")) : sub === "global" ? ["global"].concat(extraIds("global")) : ["econ"].concat(extraIds("econ")));
 }
 
 // ── 약품조회 및 휴약기간 검색 (QIA 동물용의약품통합정보시스템 실시간 조회) ──
@@ -38452,55 +38413,6 @@ function renderWeatherBody(sub){
   ${hourlyPanel}`;
 }
 
-
-// ── 브리핑: 농식품부 축산정책 뉴스 ─────────────────────────────────────────
-function renderPolicySection(){
-  const ns = noticesState;
-  const items = ns.policy || [];
-  const loading = ns.status==="idle" || ns.status==="loading";
-  const stale = ns.fallback && ns.fallback.policy;
-  const home = (ns.meta && ns.meta.policy && ns.meta.policy.home)
-             || "https://www.mafra.go.kr/home/5109/subview.do";
-
-  let body;
-  if(loading){
-    body = `<div style="text-align:center;padding:24px;color:#aaa;font-size:12px">⏳ 불러오는 중...</div>`;
-  } else if(items.length===0){
-    body = `<div style="text-align:center;padding:20px;font-size:11px;color:#ccc">📭 최근 정책 보도 없음</div>`;
-  } else {
-    body = items.map((it,i)=>`
-      <a href="${esc(it.url||"#")}" target="_blank" rel="noopener"
-         style="display:flex;align-items:flex-start;gap:8px;padding:10px 0;border-bottom:1px solid #f3f3f3;text-decoration:none">
-        <span style="min-width:18px;font-size:10px;font-weight:800;color:#1B5E20;opacity:.7;margin-top:1px;flex-shrink:0">${i+1}</span>
-        <div style="flex:1;min-width:0">
-          <div style="font-size:12px;font-weight:600;color:#1a1a1a;line-height:1.45;word-break:keep-all">${esc(it.title)}</div>
-          <div style="font-size:10px;color:#bbb;margin-top:2px">
-            ${it.source?`<span style="color:#1B5E20;font-weight:600">${esc(it.source)}</span>`:""}
-            ${it.source&&it.date?" · ":""}${esc(it.date||"")}
-          </div>
-        </div>
-        <span style="font-size:11px;color:#ddd;flex-shrink:0">↗</span>
-      </a>`).join("")
-      + (stale?`<div style="margin-top:8px;font-size:10px;color:#e67700;background:#fff8e8;border-radius:6px;padding:5px 8px">⚡ 저장된 데이터 (최신 수집 실패)</div>`:"");
-  }
-
-  return `
-  <div style="margin-bottom:22px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-      <div>
-        <div class="display" style="font-size:16px">🏛️ 농식품부 축산정책</div>
-        <div style="font-size:10px;color:#aaa;margin-top:3px">
-          최근 2주 정책 보도 5건${ns.srcUpdated?` · 서버 수집 ${esc(ns.srcUpdated)}`:""}
-        </div>
-      </div>
-      <a href="${esc(home)}" target="_blank" rel="noopener"
-         style="font-size:11px;color:#1B5E20;border:1px solid #1B5E20;border-radius:6px;padding:4px 9px;text-decoration:none">
-        농식품부 보도자료 ↗
-      </a>
-    </div>
-    <div class="card" style="border-top:6px solid #1B5E20">${body}</div>
-  </div>`;
-}
 
 // ── 브리핑: 축산 뉴스 섹션 (축산신문·한돈뉴스) ───────────────────────────────────────────────
 // 뉴스 수집 시각 표시 (2026-12-08) — 예전엔 「HH:MM 조회」만 보여 서버 수집이 몇 시간 늦어도 알 수 없었다.
