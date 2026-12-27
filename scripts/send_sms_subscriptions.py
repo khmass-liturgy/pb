@@ -352,7 +352,7 @@ def build_digest(bucket, menu):
         sources = nb.get("sources") or {}
         lines = ["[📋 뉴스정보 브리핑]"]
         found = False
-        for key, label in (("chuksan", "축산신문"), ("econ", "경제"), ("policy", "정책")):
+        for key, label in (("chuksan", "축산신문"), ("econ", "경제")):
             items = (sources.get(key) or {}).get("items") or []
             if items:
                 found = True

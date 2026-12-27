@@ -1,7 +1,7 @@
 # Graph Report - pb  (2026-12-27)
 
 ## Corpus Check
-- 138 files · ~993,247 words
+- 138 files · ~993,185 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .rgbe 1, .glb 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7fce763e`
+- Built from commit: `f151d5b3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -651,15 +651,15 @@ Nodes (14): ibCardify(), ibIsHead(), ibSlim(), lcCard(), lcFold(), lcRows(), ren
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Architecture: the fetch-script → JSON → dashboard pipeline` connect `Architecture: the fetch-script → JSON → dashboard pipeline` to `ibTag`, `attachEvents`, `index.js`, `fetch_industry_news.py`, `renderPremiumTab`, `esc`, `send_sms_subscriptions.py`, `attachDiseaseEvents`, `renderConsultTab`, `re`, `coliFigFor`, `renderHusbandryPointsCard`, `renderHpaiTab`, `requests`, `json`, `isBoardAdmin`, `renderFeedGrainFlow`, `renderIbTeamPanel`, `renderFeedPotentialPanel`, `fetch_grain_price.py`, `renderLightClock`, `pfForecast`, `sum_ai_usage.py`, `pfBuildModel`, `tradeItem`, `dispatch.js`, `anomLoadClimatology`, `What this is`, `attachDzCustomEvents`, `renderDzStatsPanel`, `vcBind`, `fetch_weather_news.py`, `renderVentFinderPanel`, `renderVentTab`, `fetchWeather`, `gmT`, `drugUseBind`, `renderSeasonalPanel`, `renderStandstillStrip`, `pfSeries`, `isPremiumApproved`, `callClaude`, `dilResultHtml`, `gmBind`, `drugUseBind`, `CLAUDE.md`, `dzAutoFig`?**
-  _High betweenness centrality (0.232) - this node is a cross-community bridge._
+  _High betweenness centrality (0.227) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `esc()` (e.g. with `dzFigTiles()` and `renderBizFooterLine()`) actually correct?**
   _`esc()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-822` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `index.inline.js` be split into smaller, more focused modules?**
   _Cohesion score 0.004513999363665288 - nodes in this community are weakly interconnected._
-- **Why does `write_alert()` connect `sum_ai_usage.py` to `Architecture: the fetch-script → JSON → dashboard pipeline`, `json`?**
-  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `What this is` connect `What this is` to `attachEvents`, `index.js`, `renderPremiumTab`, `esc`, `isBoardAdmin`, `fetch_grain_price.py`, `renderBroilerCalc`, `attachDzCustomEvents`, `fetch_poultry_diseases.py`, `gmT`, `isPremiumApproved`, `callClaude`, `CLAUDE.md`?**
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._
 - **Are the 201 inferred relationships involving `Architecture: the fetch-script → JSON → dashboard pipeline` (e.g. with `wfDue()` and `analyzeNecropsyPhotos()`) actually correct?**
   _`Architecture: the fetch-script → JSON → dashboard pipeline` has 201 INFERRED edges - model-reasoned connections that need verification._
 - **Should `attachEvents` be split into smaller, more focused modules?**

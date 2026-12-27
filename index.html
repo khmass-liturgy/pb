@@ -3793,7 +3793,7 @@ async function buildSmsDigestTextAsync(menuKey){
     if(menuKey === "briefing"){
       const src = ((await getJson("news/briefing.json")) || {}).sources || {};
       const lines = ["[📋 뉴스정보 브리핑]"]; let any = false;
-      [["chuksan","축산신문"],["econ","경제"],["policy","정책"]].forEach(([k,l]) => { const it=((src[k]||{}).items||[])[0]; if(it){ any=true; lines.push("", `▶ ${l} — ${it.title||""}`); } });
+      [["chuksan","축산신문"],["econ","경제"]].forEach(([k,l]) => { const it=((src[k]||{}).items||[])[0]; if(it){ any=true; lines.push("", `▶ ${l} — ${it.title||""}`); } });
       return any ? lines.join("\n") : none("📋 뉴스정보 브리핑","아직 수집된 뉴스가 없습니다.");
     }
     if(menuKey === "hpai_kr"){
