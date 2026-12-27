@@ -27,6 +27,7 @@ import requests
 
 # 같은 폴더의 양계 업계 소식 수집기에서 원문 주소 풀기·본문 추출·발췌 요약을 그대로 가져다 쓴다
 # (워크플로우가 `python scripts/fetch_animal_drug_news.py` 로 돌리므로 scripts/ 가 sys.path 에 들어 있다).
+import claude_api
 from fetch_industry_news import HEADERS, KST, article_text, decode_google_url, is_repost, lead_summary, split_source, key_of
 from translation_glossary import apply_glossary
 
@@ -35,8 +36,6 @@ KEEP_WEEKS = 12
 LOOKBACK_DAYS = 8            # 지난 한 주(+하루) 안의 기사만 후보
 MAX_CANDIDATES = 24          # Claude에게 보여 줄 후보 수
 PICK_MIN, PICK_MAX = 3, 5
-MODEL = os.environ.get("ANIMAL_NEWS_MODEL", "claude-haiku-4-5-20251001")
-ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 
 CATEGORIES = ["신제품·백신", "항생제·약제", "인허가·정책", "연구개발", "업계 동향"]
 
@@ -155,15 +154,6 @@ def collect() -> tuple[list[dict], int, int]:
 
 
 # ── Claude 호출 ───────────────────────────────────────────────────────────────
-def claude(prompt: str, api_key: str, max_tokens: int = 1500) -> str | None:
-    resp = requests.post(ANTHROPIC_URL, headers={"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                         json={"model": MODEL, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]}, timeout=90)
-    if not resp.ok:
-        print(f"  Anthropic 응답 {resp.status_code}: {resp.text[:200]}")
-        return None
-    return "".join(b.get("text", "") for b in resp.json().get("content", []) if b.get("type") == "text").strip()
-
-
 def parse_json(text: str | None):
     if not text:
         return None
@@ -188,7 +178,7 @@ def pick_with_claude(cands: list[dict], api_key: str) -> list[dict] | None:
         "- 각 기사에 category(다음 중 하나: " + " / ".join(CATEGORIES) + ")를 붙이세요.\n"
         '출력은 JSON 한 개만: {"picks":[{"id":번호,"category":"분류"}]}\n\n' + listing
     )
-    data = parse_json(claude(prompt, api_key, 600))
+    data = parse_json(claude_api.ask(prompt, api_key, 600, timeout=90))
     if not data or not isinstance(data.get("picks"), list):
         return None
     out, seen = [], set()
@@ -217,7 +207,7 @@ def summarize_with_claude(item: dict, text: str, api_key: str) -> dict | None:
         '출력은 JSON 한 개만: {"title":"","summary":["",""],"point":""}\n\n'
         f"제목: {item['title']}\n출처: {item['source']}\n\n본문:\n{body}"
     )
-    data = parse_json(claude(prompt, api_key, 900))
+    data = parse_json(claude_api.ask(prompt, api_key, 900, timeout=90))
     if not data or not isinstance(data.get("summary"), list):
         return None
     summ = [str(s).strip() for s in data["summary"] if str(s).strip()][:3]

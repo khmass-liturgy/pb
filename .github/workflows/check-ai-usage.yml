@@ -1,0 +1,79 @@
+name: Claude 사용량·새 모델 점검
+
+# ① 수집기들이 로그에 남긴 사용량을 월별로 더해 ai_usage/latest.json에 쓰고, 이번 달 추정 요금이 한도를 처음 넘으면 알린다.
+# ② Claude 공식 가격표에 지금 쓰는 모델보다 싼 새 모델(또는 가격 인하)이 나오면 알린다(ai_usage/models.json).
+# 알림은 GitHub 이슈로 연다 — GitHub가 저장소 주인에게 메일을 보내고, 그 메일을 Claude Duet이 읽을 수 있다.
+on:
+  schedule:
+    # 매일 한국시간 12:20 (03:20 UTC) — 아침 수집이 끝난 뒤
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: "시험 알림을 한 번 보낸다(한도를 넘지 않아도 이슈를 연다)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+  issues: write
+
+concurrency:
+  group: check-ai-usage
+  cancel-in-progress: false
+
+env:
+  AI_USAGE_LIMIT_USD: "3"      # 한 달 한도(달러) — 바꾸려면 이 숫자만 고친다
+  ALERT_DIR: /tmp/ai_alerts
+
+jobs:
+  check-ai-usage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Python 설정
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 패키지 설치
+        run: pip install requests
+
+      - name: 사용량 모으기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST_ALERT: ${{ inputs.test_alert }}
+        run: python scripts/sum_ai_usage.py
+
+      - name: 새 모델·가격 확인
+        if: ${{ !cancelled() }}
+        run: python scripts/check_new_models.py
+
+      - name: 결과 커밋
+        # 브랜치에서 수동 실행하면 시험 실행 — 커밋·알림은 기본 브랜치에서만
+        if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ai_usage/
+          git diff --staged --quiet && echo "변경 없음" && exit 0
+          git commit -m "🧮 Claude 사용량 집계 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push && exit 0
+            echo "푸시 재시도 $i"
+            sleep 5
+          done
+          exit 1
+
+      - name: 알림 보내기(이슈)
+        if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in "$ALERT_DIR"/*.json; do
+            [ -e "$f" ] || { echo "알릴 것 없음"; break; }
+            gh api "repos/${GITHUB_REPOSITORY}/issues" --input "$f" --jq .html_url
+          done

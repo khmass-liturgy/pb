@@ -20,6 +20,7 @@ from email.utils import parsedate_to_datetime
 
 import requests
 
+import claude_api
 from translation_glossary import apply_glossary
 
 KST = timezone(timedelta(hours=9))
@@ -298,28 +299,15 @@ def _translate_mymemory(text, session):
     return out
 
 
-SUMMARY_MODEL = "claude-haiku-4-5-20251001"
-
-
 def _translate_claude(text, session):
     """Claude Haiku(ANTHROPIC_API_KEY). 무료 번역이 데이터센터 IP에서 막히는 날의 마지막 보루.
     키가 없으면 건너뛴다(None). 헤드라인 한 줄만 번역하게 하고 군더더기를 걷어 낸다."""
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         return None
-    r = session.post(
-        "https://api.anthropic.com/v1/messages",
-        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        json={"model": SUMMARY_MODEL, "max_tokens": 200,
-              "messages": [{"role": "user", "content":
-                            "다음 양계·축산 뉴스 영문 헤드라인을 자연스러운 한국어 한 줄로 번역해. "
-                            "번역문만 출력하고 따옴표·설명은 붙이지 마.\n\n" + text}]},
-        timeout=30,
-    )
-    if r.status_code != 200:
-        raise Exception("HTTP %d" % r.status_code)
-    out = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text").strip().strip('"“”')
-    return out or None
+    out = claude_api.ask("다음 양계·축산 뉴스 영문 헤드라인을 자연스러운 한국어 한 줄로 번역해. "
+                           "번역문만 출력하고 따옴표·설명은 붙이지 마.\n\n" + text, key, 200, timeout=30)
+    return (out or "").strip('"“”') or None
 
 
 # 위에서부터 차례로 시도한다. 하나가 막혀도 다음 제공자가 받아 번역이 통째로

@@ -1,17 +1,17 @@
-# Graph Report - pb  (2026-12-24)
+# Graph Report - pb  (2026-12-27)
 
 ## Corpus Check
-- 132 files · ~992,871 words
+- 136 files · ~995,307 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 8 file(s) not represented in the graph (top: (none) 4, .rgbe 1, .glb 1)
 
 ## Summary
-- 3512 nodes · 8192 edges · 138 communities (128 shown, 10 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 401 edges (avg confidence: 0.91)
+- 3609 nodes · 8368 edges · 148 communities (128 shown, 20 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 411 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `bf2a72c7`
+- Built from commit: `2560bb2a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -24,7 +24,7 @@
 - fetch_industry_news.py
 - sys
 - renderPremiumTab
-- test_collectors.py
+- FakeSession
 - esc
 - send_sms_subscriptions.py
 - attachDiseaseEvents
@@ -38,11 +38,11 @@
 - steps
 - steps
 - fetch_feed_production.py
-- json
+- check-ai-usage.yml
 - pathlib
 - renderHpaiTab
 - steps
-- fetch_poultry_disease_brief.py
+- requests
 - json
 - pfTabSpecies
 - isBoardAdmin
@@ -85,7 +85,7 @@
 - steps
 - steps
 - fmtFull
-- fetch_grain_quality.py
+- gmVirus
 - renderBroilerCalc
 - steps
 - renderDiseaseResults
@@ -93,17 +93,17 @@
 - steps
 - pfBuildModel
 - requests
-- smSection
+- fetch_h5n1_human.py
 - ocr_jungchu_table.js
 - renderHpaiTab
-- pfSign
+- test_collectors.py
 - feed_sample_8de211b7.md
 - tradeItem
 - dispatch.js
 - anomLoadClimatology
 - What this is
 - fetchDiseases
-- fetch_weather_news.py
+- fetch_usda_crop_progress.py
 - renderDzStatsPanel
 - phFig
 - vcBind
@@ -111,51 +111,61 @@
 - renderHzSim
 - commons.js
 - renderGrainPriceCard
-- renderVentFinderPanel
+- FakeResponse
 - renderNoticesSection
 - hzBind
 - fetchWeather
 - gmT
-- renderDrugSearchPanel
-- renderWelfareResult
+- HpaiBodyTests
+- FeedParseTests
 - authDialog
-- re
+- fetch_notices.py
 - fetch_hpai_risk.py
 - farmGameCall
 - pfTabData
 - drugUseBind
 - renderSeasonalPanel
 - currentSelfCheckDiseases
-- renderFooter
+- WeatherPickTests
 - renderHpaiKrCard
 - renderHpaiZeroPanel
 - renderStandstillStrip
-- vcFigPress
+- renderStudyPanel
 - sgBind
 - pfBind
 - pfSeries
 - isPremiumApproved
 - callClaude
-- dilResultHtml
-- gmBind
-- renderWeatherNewsCard
+- renderDisinfectPanel
+- gmHome
+- drugUseCard
 - coliBind
 - PriceTableParser
-- renderHaccpPanel
-- withStorageTimeout
+- IndustrySearchTests
+- renderBoardPanel
 - renderColiEasy
 - pfGrade
-- 작업 인계 노트 (2026-10-13)
+- MarkStaleTests
 - CLAUDE.md
 - renderPhPanel
 - setupTabArrows
-- shareSite
+- renderHzTasks
+- metConvert
+- AiUsageTests
 - hzLocate
-- ibCardify
+- renderEmergingDiseaseCard
+- renderFeatureBoardPanel
+- renderIndustryNewsPanel
+- dzAutoFig
+- renderFeedStandardPanel
+- HpaiShapeTests
+- hzBt2Table
+- renderPremiumLoginHints
+- scNoteHtml
 
 ## God Nodes (most connected - your core abstractions)
 1. `esc()` - 218 edges
-2. `Architecture: the fetch-script → JSON → dashboard pipeline` - 199 edges
+2. `Architecture: the fetch-script → JSON → dashboard pipeline` - 205 edges
 3. `attachEvents()` - 166 edges
 4. `render()` - 128 edges
 5. `renderPremiumTab()` - 85 edges
@@ -180,7 +190,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (138 total, 10 thin omitted)
+## Communities (148 total, 20 thin omitted)
 
 ### Community 0 - "index.inline.js"
 Cohesion: 0.00
@@ -192,7 +202,7 @@ Nodes (62): 1. 전염성기관지염(IB) 차단 AI공동연구팀 (유료서비�
 
 ### Community 2 - "attachEvents"
 Cohesion: 0.03
-Nodes (75): ageDays(), attachEvents(), calcProductionIndex(), calcRequiredAdg(), callMemberFunction(), createFirebaseMemberAccount(), currentDiseaseDisinfectants(), currentMagazineNotes() (+67 more)
+Nodes (89): attachEvents(), boardPostPath(), callMemberFunction(), createFirebaseMemberAccount(), currentBoardCfg(), currentMagazineNotes(), currentNewProducts(), deleteFeatureRequest() (+81 more)
 
 ### Community 3 - "index.js"
 Cohesion: 0.09
@@ -203,60 +213,56 @@ Cohesion: 0.21
 Nodes (25): hkAllFarms(), hkAllWild(), hzAddDays(), hzBacktest(), hzBacktest2(), hzBacktestBox(), hzBtDates(), hzBtSummary() (+17 more)
 
 ### Community 5 - "fetch_industry_news.py"
-Cohesion: 0.06
-Nodes (42): build_item(), category_guess(), claude(), collect(), friday_of(), main(), parse_json(), pick_with_claude() (+34 more)
+Cohesion: 0.05
+Nodes (55): build_item(), category_guess(), collect(), friday_of(), main(), parse_json(), pick_with_claude(), score() (+47 more)
 
 ### Community 6 - "sys"
 Cohesion: 0.13
 Nodes (12): day_key(), fetch_one(), main(), call_api(), diff(), get_api_key(), ival(), main() (+4 more)
 
 ### Community 7 - "renderPremiumTab"
-Cohesion: 0.11
-Nodes (41): fetchAllSmsSubscriptions(), fetchDiseaseBrief(), fetchDiseaseDisinfectants(), fetchDrugNews(), fetchDrugUse(), fetchFarmFaq(), fetchFarmFinderCases(), fetchFeatureRequests() (+33 more)
-
-### Community 8 - "test_collectors.py"
-Cohesion: 0.06
-Nodes (9): FakeResponse, FakeSession, FeedParseTests, HpaiBodyTests, Recorder, HpaiShapeTests, IndustrySearchTests, MarkStaleTests (+1 more)
+Cohesion: 0.10
+Nodes (46): buildSmsDigestTextAsync(), fetchAllSmsSubscriptions(), fetchDiseaseBrief(), fetchDiseaseDisinfectants(), fetchDrugNews(), fetchDrugUse(), fetchFarmFaq(), fetchFarmFinderCases() (+38 more)
 
 ### Community 9 - "esc"
 Cohesion: 0.08
-Nodes (35): boardStatusBadge(), disinfectFlowHtml(), esc(), lmEggSvg(), lmPhotosHtml(), pbInAppBrowser(), priceDeltaHtml(), renderBoardCreateForm() (+27 more)
+Nodes (34): allSites(), disinfectFlowHtml(), esc(), h5hYearChart(), lmEggSvg(), lmPhotosHtml(), priceDeltaHtml(), renderBizFooterLine() (+26 more)
 
 ### Community 10 - "send_sms_subscriptions.py"
 Cohesion: 0.15
 Nodes (22): The SMS dispatch job (not the fetch-script shape above), _arrow(), build_digest(), current_season(), digest_egg_report(), digest_feed_production(), digest_grain_quality(), digest_hpai_kr() (+14 more)
 
 ### Community 11 - "attachDiseaseEvents"
-Cohesion: 0.06
-Nodes (44): attachDiseaseEvents(), countPicks(), currentHpaiNews(), currentPicks(), dzCategories(), dzStatsBind(), emergAnalyze(), emergEsearch() (+36 more)
+Cohesion: 0.05
+Nodes (51): attachDiseaseEvents(), attachDiseaseResultEvents(), countPicks(), currentHpaiAuto(), currentHpaiNews(), currentPicks(), dzPhotosPublish(), emergNewsSearch() (+43 more)
 
 ### Community 12 - "renderConsultTab"
-Cohesion: 0.16
-Nodes (19): broilerEquivDay(), fcAlertOn(), fcInputBox(), fcNum(), fcResultCard(), fcVerdict(), feedPotentialStandards(), fmtWaterCell() (+11 more)
+Cohesion: 0.09
+Nodes (32): broilerEquivDay(), calcProductionIndex(), calcRequiredAdg(), fcAlertOn(), fcInputBox(), fcNum(), fcResultCard(), fcVerdict() (+24 more)
 
 ### Community 13 - "re"
-Cohesion: 0.09
+Cohesion: 0.11
 Nodes (27): ai_extract(), _candidates(), clean_quick(), clean_wild(), _date(), fetch_news(), fetch_quick_news(), fetch_table_data() (+19 more)
 
 ### Community 14 - "fetch_poultry_price.py"
-Cohesion: 0.11
-Nodes (20): parse_window(), cell_number(), fetch_page(), latest_metric(), load_previous(), main(), normalize_date(), normalize_week_start() (+12 more)
+Cohesion: 0.12
+Nodes (19): cell_number(), fetch_page(), latest_metric(), load_previous(), main(), normalize_date(), normalize_week_start(), normalize_year_month() (+11 more)
 
 ### Community 15 - "fetch_briefing_news.py"
 Cohesion: 0.10
 Nodes (15): clean_text(), fetch_source(), get_with_proxy_fallback(), kst_label(), main(), parse_aflnews(), parse_chuksan(), parse_handon() (+7 more)
 
 ### Community 16 - "coliFigFor"
-Cohesion: 0.08
-Nodes (29): autumnFig(), autumnSvgChain(), autumnSvgEggRule(), autumnSvgLayerSign(), autumnSvgResp(), coliFig(), coliFig2For(), coliFigFor() (+21 more)
+Cohesion: 0.07
+Nodes (37): autumnFig(), autumnSvgChain(), autumnSvgEggRule(), autumnSvgLayerSign(), autumnSvgResp(), coliBox(), coliFig(), coliFig2For() (+29 more)
 
 ### Community 17 - "renderHusbandryPointsCard"
-Cohesion: 0.09
-Nodes (39): anomIsCold(), anomIsHot(), anomTodayJudge(), aviagenTargetTemp(), calcDewPointC(), comfortActions(), determineHumidityStage(), determineVentStage() (+31 more)
+Cohesion: 0.06
+Nodes (57): anomIsCold(), anomIsHot(), anomPointsHtml(), anomTodayJudge(), anomTodayLine(), aviagenTargetTemp(), calcDewPointC(), calcHeatStressIndex() (+49 more)
 
 ### Community 18 - "Architecture: the fetch-script → JSON → dashboard pipeline"
-Cohesion: 0.13
-Nodes (26): Architecture: the fetch-script → JSON → dashboard pipeline, Conventions shared across all fetch scripts, dsStepIcon(), dsSteps(), farmGameBind(), farmGameCloseWin(), farmGameOpenWin(), inModeBar() (+18 more)
+Cohesion: 0.09
+Nodes (38): Architecture: the fetch-script → JSON → dashboard pipeline, Conventions shared across all fetch scripts, farmGameBind(), farmGameCloseWin(), farmGameOpenWin(), hdWxInner(), hdWxPaint(), ibCardify() (+30 more)
 
 ### Community 19 - "steps"
 Cohesion: 0.06
@@ -270,37 +276,37 @@ Nodes (36): concurrency, cancel-in-progress, group, description, required, CUSTO
 Cohesion: 0.12
 Nodes (14): list_all_posts(), main(), _candidates(), _cell_tons(), _excel_format(), fetch_year(), find_attachment(), _get() (+6 more)
 
-### Community 22 - "json"
-Cohesion: 0.18
-Nodes (14): base_params(), build(), slot(), species(), fetch_periods(), fetch_table(), keep_previous(), label_period() (+6 more)
+### Community 22 - "check-ai-usage.yml"
+Cohesion: 0.06
+Nodes (33): runs-on, steps, concurrency, cancel-in-progress, group, env, AI_USAGE_LIMIT_USD, ALERT_DIR (+25 more)
 
 ### Community 23 - "pathlib"
-Cohesion: 0.10
-Nodes (15): _diag_dump(), download_pdf(), _extract_board_nos(), fetch_detail(), find_latest_board_no_from_list(), find_latest_board_no_via_browser(), get_latest(), load_previous() (+7 more)
+Cohesion: 0.13
+Nodes (11): _diag_dump(), download_pdf(), _extract_board_nos(), fetch_detail(), find_latest_board_no_from_list(), find_latest_board_no_via_browser(), get_latest(), load_previous() (+3 more)
 
 ### Community 24 - "renderHpaiTab"
-Cohesion: 0.14
-Nodes (21): hg(), hgAdminBar(), hgCircled(), hgDefaults(), hgFmt(), hgHtml2Md(), hgItemLocs(), hgPlain() (+13 more)
+Cohesion: 0.20
+Nodes (14): hgAdminBar(), hgCircled(), hgFmt(), hgItemLocs(), hgPosByKey(), hgPositions(), hgSelOptions(), hpaiAnatomyImg() (+6 more)
 
 ### Community 25 - "steps"
 Cohesion: 0.06
 Nodes (32): concurrency, cancel-in-progress, group, ANTHROPIC_API_KEY, FIREBASE_SERVICE_ACCOUNT_JSON, QUICK_EXTRA_URLS, SMS_RELAY_SECRET, SMS_RELAY_URL (+24 more)
 
-### Community 26 - "fetch_poultry_disease_brief.py"
-Cohesion: 0.13
-Nodes (16): analyze(), choose(), claude(), clean_list(), listing(), main(), monday_of(), parse_json() (+8 more)
+### Community 26 - "requests"
+Cohesion: 0.07
+Nodes (29): ask(), body(), count(), analyze(), choose(), claude(), clean_list(), listing() (+21 more)
 
 ### Community 27 - "json"
-Cohesion: 0.07
-Nodes (26): load(), main(), merge_rows(), fetch_window(), main(), customs_get(), customs_variants(), fetch_comtrade() (+18 more)
+Cohesion: 0.05
+Nodes (41): load(), main(), merge_rows(), fetch_window(), main(), parse_window(), customs_get(), customs_variants() (+33 more)
 
 ### Community 28 - "pfTabSpecies"
-Cohesion: 0.21
-Nodes (20): pfChips(), pfControls(), pfHz(), pfImportBrief(), pfInsufficientHtml(), pfKpi(), pfPct1(), pfPriceChart() (+12 more)
+Cohesion: 0.17
+Nodes (24): pfBar(), pfChips(), pfControls(), pfHz(), pfImportBrief(), pfInsufficientHtml(), pfKpi(), pfPct1() (+16 more)
 
 ### Community 29 - "isBoardAdmin"
-Cohesion: 0.06
-Nodes (36): attachDzCustomEvents(), commonsImageCredit(), currentFarmFaq(), currentPremiumMenuItems(), currentStudyDecks(), dzFormRead(), dzParseAiDraft(), dzPhotosPublish() (+28 more)
+Cohesion: 0.11
+Nodes (22): currentFarmFaq(), currentPremiumMenuItems(), drugUseAllKinds(), drugUseBind(), drugUseForm(), drugUseItems(), drugUseNewDraft(), drugUseParseAi() (+14 more)
 
 ### Community 30 - "renderFeedGrainFlow"
 Cohesion: 0.08
@@ -328,19 +334,19 @@ Nodes (25): BOT_TOKEN, CHAT_ID, COMMIT_MSG, COMMIT_URL, WF_NAME, WF_URL, jobs, n
 
 ### Community 36 - "renderFeedPotentialPanel"
 Cohesion: 0.11
-Nodes (26): bbChartSvg(), bbDelta(), bbMan(), bbMonth(), bbPctOf(), bbYm(), fpBirds(), fpChart() (+18 more)
+Nodes (27): bbChartSvg(), bbDelta(), bbMan(), bbMonth(), bbPctOf(), bbYm(), fpBirds(), fpChart() (+19 more)
 
 ### Community 37 - "fetchNotices"
-Cohesion: 0.07
-Nodes (45): Data is also mirrored to Firebase Storage (so the repo can go private), Working in index.html, getPublicContent(), dataDatasetOf(), fetchBroilerBreeder(), fetchBroilerPriceToday(), fetchChickenPrices(), fetchDabomPrices() (+37 more)
+Cohesion: 0.06
+Nodes (51): Data is also mirrored to Firebase Storage (so the repo can go private), Working in index.html, getPublicContent(), dataDatasetOf(), emergAnalyze(), emergEsearch(), emergEsummary(), emergFmtDate() (+43 more)
 
 ### Community 38 - "pathlib"
-Cohesion: 0.11
+Cohesion: 0.13
 Nodes (9): find_image_url(), find_post_url(), _get_bytes(), _get_text(), main(), run_ocr(), collect(), dataset_of() (+1 more)
 
 ### Community 39 - "fetch_grain_price.py"
-Cohesion: 0.09
-Nodes (28): ask_claude(), build_forecast(), clean_outlook(), fit_adult(), _img_b64(), kreI_get(), _lstsq2(), main() (+20 more)
+Cohesion: 0.05
+Nodes (40): ask_claude(), build_forecast(), clean_outlook(), fit_adult(), _img_b64(), kreI_get(), _lstsq2(), main() (+32 more)
 
 ### Community 40 - "steps"
 Cohesion: 0.08
@@ -458,9 +464,9 @@ Nodes (23): concurrency, cancel-in-progress, group, FIREBASE_SERVICE_ACCOUNT_JSO
 Cohesion: 0.13
 Nodes (21): allCoins(), allStocks(), fmtDate(), fmtFull(), genLivestock7(), genWeekData(), getLast7Days(), last7DayInfos() (+13 more)
 
-### Community 69 - "fetch_grain_quality.py"
-Cohesion: 0.14
-Nodes (12): build_baseline(), build_region(), ensure_baseline(), fetch_rows(), load_json(), main(), mean_sd(), mold_scores() (+4 more)
+### Community 69 - "gmVirus"
+Cohesion: 0.18
+Nodes (21): dsFigTypes(), dzFigCauseIcon(), gmAb(), gmCellInner(), gmCoccus(), gmFigCastle(), gmFigGrow(), gmFigHistory() (+13 more)
 
 ### Community 70 - "renderBroilerCalc"
 Cohesion: 0.15
@@ -472,7 +478,7 @@ Nodes (22): concurrency, cancel-in-progress, group, FIREBASE_SERVICE_ACCOUNT_JSO
 
 ### Community 72 - "renderDiseaseResults"
 Cohesion: 0.14
-Nodes (20): attachDiseaseResultEvents(), diseaseListing(), diseaseMatches(), diseaseSnippet(), dzCatOf(), dzExtraFigs(), dzExtraRefs(), dzFigSpec() (+12 more)
+Nodes (20): diseaseListing(), diseaseMatches(), diseaseSnippet(), dzCategories(), dzCatOf(), dzExtraFigs(), dzExtraRefs(), dzFigSpec() (+12 more)
 
 ### Community 73 - "steps"
 Cohesion: 0.11
@@ -487,24 +493,20 @@ Cohesion: 0.50
 Nodes (4): pfBuildModel(), pfClip(), pfProbs(), pfYoY()
 
 ### Community 76 - "requests"
-Cohesion: 0.08
-Nodes (18): fetch_html(), main(), parse_price_table(), fetch_html(), main(), normalize_date(), parse_egg_price_html(), RowParser (+10 more)
+Cohesion: 0.12
+Nodes (8): fetch_html(), main(), parse_price_table(), fetch_html(), main(), normalize_date(), parse_egg_price_html(), RowParser
 
-### Community 77 - "smSection"
-Cohesion: 0.19
-Nodes (14): coliBox(), coliSvgTimeline(), coliSvgTreat(), coliTable(), renderColiCases(), renderColiCompare(), renderColiPanel(), renderColiTreat() (+6 more)
+### Community 77 - "fetch_h5n1_human.py"
+Cohesion: 0.21
+Nodes (11): download(), main(), read_csv_bytes(), to_int(), build(), _clean_name(), find_table_page(), _int() (+3 more)
 
 ### Community 78 - "ocr_jungchu_table.js"
 Cohesion: 0.17
 Nodes (15): sharp, tesseract.js, { createWorker }, isRowValid(), main(), ocrTableRows(), parseRow(), sharp (+7 more)
 
 ### Community 79 - "renderHpaiTab"
-Cohesion: 0.19
-Nodes (13): currentHpaiAuto(), flySrcLinks(), h5hYearChart(), hpaiBadge(), hpaiSplitBar(), hpaiTagline(), renderFlywayCard(), renderHpaiDataCards() (+5 more)
-
-### Community 80 - "pfSign"
-Cohesion: 0.19
-Nodes (13): pfBar(), pfDiagram(), pfEvidence(), pfImportHtml(), pfImportItem(), pfImportStatsHtml(), pfProbRows(), pfRuleBody() (+5 more)
+Cohesion: 0.29
+Nodes (7): flySrcLinks(), hpaiBadge(), hpaiSplitBar(), hpaiTagline(), renderFlywayCard(), renderHpaiDataCards(), renderRiskMapCard()
 
 ### Community 82 - "tradeItem"
 Cohesion: 0.16
@@ -515,20 +517,20 @@ Cohesion: 0.22
 Nodes (8): { defineSecret }, GH_DISPATCH_TOKEN, { onCall, HttpsError }, { onSchedule }, WF_MANUAL_OK, WF_PLAN, wfDue(), wfKstNow()
 
 ### Community 84 - "anomLoadClimatology"
-Cohesion: 0.24
-Nodes (11): anomCompute(), anomDoy(), anomLoadClimatology(), anomLoadEnsemble(), anomMean(), anomPct(), anomRun(), anomSd() (+3 more)
+Cohesion: 0.15
+Nodes (16): anomCompute(), anomDoy(), anomLoadClimatology(), anomLoadEnsemble(), anomMean(), anomPct(), anomRun(), anomSd() (+8 more)
 
 ### Community 85 - "What this is"
-Cohesion: 0.26
-Nodes (12): What this is, assertAdmin(), deleteMemberAccount(), getApprovedMembers(), getBoardPosts(), getMemberProfiles(), getSmsSubscriptions(), readJsonFile() (+4 more)
+Cohesion: 0.15
+Nodes (19): What this is, assertAdmin(), deleteMemberAccount(), getApprovedMembers(), getBoardPosts(), getMemberProfiles(), getSmsSubscriptions(), readJsonFile() (+11 more)
 
 ### Community 86 - "fetchDiseases"
-Cohesion: 0.21
-Nodes (12): buildDiseaseSearch(), buildSmsDigestTextAsync(), dzCustomToEntry(), dzMergeCustom(), emergSendToNews(), fetchDiseases(), fetchHpaiGuide(), fetchHpaiNews() (+4 more)
+Cohesion: 0.43
+Nodes (7): buildDiseaseSearch(), dzCustomToEntry(), dzMergeCustom(), fetchDiseases(), fetchPublicContentJson(), loadDiseaseCustom(), loadDzPhotos()
 
-### Community 87 - "fetch_weather_news.py"
+### Community 87 - "fetch_usda_crop_progress.py"
 Cohesion: 0.23
-Nodes (10): ai_summary(), cap_items(), enrich(), main(), order_tags(), relevant(), search(), tags_for() (+2 more)
+Nodes (9): fetch_text(), history_point(), list_releases(), main(), _num(), parse_report(), split_sections(), table_rows() (+1 more)
 
 ### Community 88 - "renderDzStatsPanel"
 Cohesion: 0.40
@@ -539,180 +541,188 @@ Cohesion: 0.40
 Nodes (10): phArrow(), phFig(), phFigCirc(), phFigDigest(), phFigExcrete(), phFigHormone(), phFigNeuro(), phFigRepro() (+2 more)
 
 ### Community 90 - "vcBind"
-Cohesion: 0.20
-Nodes (14): vcFmt(), vcInletOut(), vcInterp(), vcKg(), vcNeed(), vcPerOut(), vcR100(), vcRange() (+6 more)
+Cohesion: 0.13
+Nodes (25): vcChick(), vcFan(), vcFig(), vcFigHouse(), vcFigInlet(), vcFigModes(), vcFigPress(), vcFigWhy() (+17 more)
 
 ### Community 91 - "fetch_poultry_diseases.py"
 Cohesion: 0.12
 Nodes (10): get(), load_extra(), load_previous(), main(), merge_only(), parse_detail(), parse_index(), save() (+2 more)
 
 ### Community 92 - "renderHzSim"
-Cohesion: 0.28
-Nodes (9): hzClass(), hzDaysAgo(), hzFarmReport(), hzHomeStatus(), hzRegion(), hzRegionBox(), hzScore(), renderHzHome() (+1 more)
+Cohesion: 0.25
+Nodes (11): hzBacktestBox2(), hzBox(), hzClass(), hzDaysAgo(), hzDensEnsure(), hzDensityBox(), hzFarmReport(), hzRegion() (+3 more)
 
 ### Community 93 - "commons.js"
-Cohesion: 0.43
-Nodes (7): fetchCandidateImage(), findCommonsCandidates(), IMAGE_MIME, searchCommons(), stripHtml(), thumbAt(), findCardImage()
+Cohesion: 0.48
+Nodes (6): fetchCandidateImage(), findCommonsCandidates(), IMAGE_MIME, searchCommons(), stripHtml(), thumbAt()
 
 ### Community 94 - "renderGrainPriceCard"
 Cohesion: 0.48
 Nodes (7): gpCol(), gpDir(), gpPct(), gpRange(), gpSpark(), renderGrainPriceCard(), renderGrainPricePanel()
 
-### Community 95 - "renderVentFinderPanel"
-Cohesion: 0.15
-Nodes (17): anomPointsHtml(), anomTodayLine(), calcHeatStressIndex(), calcHumidityRatio(), calcVentilationRate(), calcWetBulbC(), getFeedIntakeFor(), getFeedIntakeForCurrent() (+9 more)
+### Community 95 - "FakeResponse"
+Cohesion: 0.23
+Nodes (3): ClaudeApiTests, FakeResponse, _msg()
 
 ### Community 96 - "renderNoticesSection"
-Cohesion: 0.21
-Nodes (8): renderBriefingTab(), renderFeedSpecTable(), renderFeedStageRow(), renderFeedStandardPanel(), renderNoticesSection(), noticeList(), noticeListGlobal(), renderPolicySection()
+Cohesion: 0.40
+Nodes (5): renderBriefingTab(), renderNoticesSection(), noticeList(), noticeListGlobal(), renderPolicySection()
 
 ### Community 97 - "hzBind"
-Cohesion: 0.24
-Nodes (13): 1-2. HPAI ZERO FARM (유료서비스 · AI공동연구팀, `hpaizero`), hzBind(), hzBtSummaryLine(), hzNearLevel1(), hzReportHtml(), hzReportPrintDoc(), hzReportText(), hzToday() (+5 more)
+Cohesion: 0.16
+Nodes (17): 0. 이어받는 세션이 먼저 할 일, 1-2. HPAI ZERO FARM (유료서비스 · AI공동연구팀, `hpaizero`), 2. 최근 완료된 기능(이 세션, 2026-10-08 ~ 10-13, 모두 main 병합), 3. 환경 메모, 작업 인계 노트 (2026-10-13), hzBind(), hzBtSummaryLine(), hzNearLevel1() (+9 more)
 
 ### Community 98 - "fetchWeather"
-Cohesion: 0.13
-Nodes (20): consultEnsureWeather(), consultWxBind(), consultWxGate(), fetchWeather(), hdWxInner(), hdWxLoad(), hdWxPack(), hdWxPaint() (+12 more)
+Cohesion: 0.17
+Nodes (17): consultEnsureWeather(), consultWxBind(), consultWxGate(), emergSendToNews(), fetchNews(), fetchWeather(), hdWxLoad(), hdWxPack() (+9 more)
 
 ### Community 99 - "gmT"
-Cohesion: 0.07
-Nodes (106): disinfectProductsToText(), dsBanner(), dsBasic(), dsBug(), dsDisease(), dsFigBirds(), dsFigFlow(), dsFigFume() (+98 more)
-
-### Community 100 - "renderDrugSearchPanel"
-Cohesion: 0.17
-Nodes (13): choseongMatchIndex(), drugEfficacySnippet(), drugFormCategory(), drugModePlaceholder(), drugStandardPacks(), drugSymptomSuggestions(), drugWithdrawalForPoultry(), renderDrugKindSelect() (+5 more)
-
-### Community 101 - "renderWelfareResult"
-Cohesion: 0.43
-Nodes (7): renderWelfarePanel(), renderWelfareResult(), wfBroilerRows(), wfFmt(), wfLayerRows(), wfNum(), wfRow()
+Cohesion: 0.16
+Nodes (50): dsFigBirds(), dsFigFlow(), dsFigFume(), gmArrow(), gmBox(), gmE(), gmFigAbAg(), gmFigAst() (+42 more)
 
 ### Community 102 - "authDialog"
 Cohesion: 0.67
 Nodes (3): authDialog(), premiumResetPassword(), premiumSignInEmail()
 
-### Community 103 - "re"
-Cohesion: 0.11
-Nodes (24): build(), _clean_name(), find_table_page(), _int(), main(), parse_pdf(), table_pdf_url(), clean() (+16 more)
+### Community 103 - "fetch_notices.py"
+Cohesion: 0.25
+Nodes (8): clean(), fetch_board(), get_html(), main(), parse_chicken_assoc(), parse_dailyvet(), parse_gnuboard(), parse_news_site()
 
 ### Community 104 - "fetch_hpai_risk.py"
-Cohesion: 0.10
-Nodes (15): FetchError, mark_stale(), request(), _retry_after(), snippet(), stale_key(), build(), day() (+7 more)
+Cohesion: 0.06
+Nodes (29): alert_text(), cheaper_than(), main(), news(), parse_prices(), cost(), _report(), FetchError (+21 more)
 
 ### Community 105 - "farmGameCall"
 Cohesion: 0.39
 Nodes (8): farmGameCall(), farmGameErrMsg(), farmGameNickKey(), farmGameUser(), list(), load(), remove(), save()
 
 ### Community 106 - "pfTabData"
-Cohesion: 0.50
-Nodes (4): pfAdminHtml(), pfMethodHtml(), pfTabData(), pfUploadHtml()
+Cohesion: 0.22
+Nodes (9): pfAdminHtml(), pfIngest(), pfMethodHtml(), pfMonthly(), pfNormDate(), pfNum(), pfParseTable(), pfTabData() (+1 more)
 
 ### Community 107 - "drugUseBind"
 Cohesion: 0.06
-Nodes (49): attachDrugDetails(), bindDrugPickerEvents(), closeDrugPicker(), dropExportOnly(), drugPickerOverlayHtml(), drugUseAllKinds(), drugUseBind(), drugUseCard() (+41 more)
+Nodes (47): attachDrugDetails(), bindDrugPickerEvents(), choseongMatchIndex(), closeDrugPicker(), dropExportOnly(), drugEfficacySnippet(), drugFormCategory(), drugModePlaceholder() (+39 more)
 
 ### Community 108 - "renderSeasonalPanel"
-Cohesion: 0.08
-Nodes (46): buildSmsDigestText(), currentFinderCases(), currentSeasonalPackages(), currentTreatmentPackages(), currentVaccinePrograms(), finderCasesForCategory(), finderCasesForSpecies(), finderCategoriesFor() (+38 more)
+Cohesion: 0.07
+Nodes (44): ageDays(), buildSmsDigestText(), currentFinderCases(), currentSeasonalPackages(), currentTreatmentPackages(), currentVaccinePrograms(), finderCasesForCategory(), finderCasesForSpecies() (+36 more)
 
 ### Community 109 - "currentSelfCheckDiseases"
-Cohesion: 0.17
-Nodes (20): bodyPartByKey(), bodyPartLabel(), cardCandToBackImage(), currentOrganFunctions(), currentSelfCheckDiseases(), findCardImage(), newSelfCheckKey(), organFunctionFor() (+12 more)
-
-### Community 110 - "renderFooter"
-Cohesion: 0.67
-Nodes (3): allSites(), renderBizFooterLine(), renderFooter()
+Cohesion: 0.12
+Nodes (30): bodyPartByKey(), bodyPartLabel(), cardCandToBackImage(), currentOrganFunctions(), currentSelfCheckDiseases(), findCardImage(), newProductItemImages(), newSelfCheckKey() (+22 more)
 
 ### Community 113 - "renderHpaiKrCard"
 Cohesion: 0.31
 Nodes (13): hkCount(), hkFarms(), hkFmt(), hkInPeriod(), hkMonth(), hkNumLabel(), hkProvFill(), hkSeq() (+5 more)
 
 ### Community 114 - "renderHpaiZeroPanel"
-Cohesion: 0.15
-Nodes (20): hzBacktestBox2(), hzBox(), hzBt2Table(), hzCard(), hzDensEnsure(), hzDensityBox(), hzGrid(), hzSection() (+12 more)
+Cohesion: 0.23
+Nodes (12): hzCard(), hzGrid(), hzHomeStatus(), hzSection(), hzSteps(), hzTabs(), renderHpaiZeroPanel(), renderHzCheck() (+4 more)
 
 ### Community 115 - "renderStandstillStrip"
 Cohesion: 0.32
 Nodes (8): renderStandstillCard(), renderStandstillStrip(), ssBind(), ssHidden(), ssLeft(), ssLeftText(), ssList(), ssTick()
 
-### Community 116 - "vcFigPress"
-Cohesion: 0.38
-Nodes (11): vcChick(), vcFan(), vcFig(), vcFigHouse(), vcFigInlet(), vcFigModes(), vcFigPress(), vcFigWhy() (+3 more)
+### Community 116 - "renderStudyPanel"
+Cohesion: 0.40
+Nodes (5): commonsImageCredit(), currentStudyDecks(), renderStudyPanel(), studyBackImageCredit(), studyThemeFor()
 
 ### Community 117 - "sgBind"
 Cohesion: 0.14
-Nodes (17): sgAutumnSeed(), sgBase(), sgBind(), sgDraftToGuide(), sgEditorHtml(), sgEffective(), sgHusbToText(), sgIssuesToText() (+9 more)
+Nodes (14): sgAutumnSeed(), sgBase(), sgBind(), sgDraftToGuide(), sgEffective(), sgHusbToText(), sgIssuesToText(), sgOpenEdit() (+6 more)
 
 ### Community 118 - "pfBind"
-Cohesion: 0.19
-Nodes (14): pfApplyLocal(), pfBind(), pfDownload(), pfIngest(), pfLog(), pfMergeRows(), pfMonthly(), pfNormDate() (+6 more)
+Cohesion: 0.33
+Nodes (9): pfApplyLocal(), pfBind(), pfDownload(), pfLog(), pfMergeRows(), pfPublish(), pfReportCsv(), pfSaveLocal() (+1 more)
 
 ### Community 119 - "pfSeries"
-Cohesion: 0.36
-Nodes (9): pfBanner(), pfClean(), pfDemoData(), pfFeedMonths(), pfHeatmaps(), pfSeries(), pfTabBalance(), pfTabFeed() (+1 more)
+Cohesion: 0.19
+Nodes (17): pfBanner(), pfClean(), pfDemoData(), pfEvidence(), pfFeedMonths(), pfHeatmaps(), pfImportHtml(), pfImportItem() (+9 more)
 
 ### Community 120 - "isPremiumApproved"
-Cohesion: 0.08
-Nodes (34): fmtLunar(), isPremiumApproved(), kkokoBumpUsage(), kkokoCharacterBlock(), kkokoDailyLimit(), kkokoDisplayName(), kkokoGreeting(), kkokoImgUrl() (+26 more)
+Cohesion: 0.07
+Nodes (38): fmtLunar(), isPremiumApproved(), kkokoBumpUsage(), kkokoCharacterBlock(), kkokoDailyLimit(), kkokoDisplayName(), kkokoGreeting(), kkokoImgUrl() (+30 more)
 
 ### Community 121 - "callClaude"
-Cohesion: 0.32
-Nodes (8): analyzeNecropsyPhotos(), Anthropic, callClaude(), extractMagazineText(), generateAiDraft(), necropsyMediaType(), responseJson(), responseText()
+Cohesion: 0.31
+Nodes (9): analyzeNecropsyPhotos(), Anthropic, callClaude(), extractMagazineText(), findCardImage(), generateAiDraft(), necropsyMediaType(), responseJson() (+1 more)
 
-### Community 122 - "dilResultHtml"
-Cohesion: 0.50
-Nodes (5): dilBind(), dilCalc(), dilFmt(), dilResultHtml(), renderDilutionCard()
+### Community 122 - "renderDisinfectPanel"
+Cohesion: 0.16
+Nodes (21): currentDiseaseDisinfectants(), dilBind(), dilCalc(), dilFmt(), dilResultHtml(), disinfectProductsToText(), dsBanner(), dsBasic() (+13 more)
 
-### Community 123 - "gmBind"
-Cohesion: 0.67
-Nodes (3): gmBind(), gmDilBox(), gmDilOut()
+### Community 123 - "gmHome"
+Cohesion: 0.16
+Nodes (15): dsBind(), GM_DIRT(), gmBind(), gmDilBox(), gmDilOut(), gmFigFarm(), gmFinal(), gmHome() (+7 more)
 
-### Community 124 - "renderWeatherNewsCard"
+### Community 124 - "drugUseCard"
 Cohesion: 0.40
-Nodes (5): renderWeatherNewsCard(), wnAgo(), wnCard(), wnLink(), wnThin()
+Nodes (5): drugUseCard(), drugUseKindBadge(), drugUseKindColor(), drugUseSafeUrl(), drugUseSection()
 
-### Community 128 - "withStorageTimeout"
-Cohesion: 0.07
-Nodes (34): attachDzPhotoEvents(), boardPostPath(), boardShrinkPhoto(), currentBoardCfg(), deleteFeatureRequest(), deleteMemberProfile(), featureRequestPostPath(), featureRequestRepliesPrefix() (+26 more)
+### Community 128 - "renderBoardPanel"
+Cohesion: 0.29
+Nodes (7): boardStatusBadge(), renderBoardCreateForm(), renderBoardFieldInput(), renderBoardList(), renderBoardPanel(), renderBoardPhotoInputs(), renderBoardProcedure()
 
 ### Community 129 - "renderColiEasy"
 Cohesion: 0.39
 Nodes (8): easyBtn(), easyCard(), easyHero(), easyList(), easyStep(), easyTwo(), renderColiEasy(), renderHzEasy()
 
-### Community 131 - "작업 인계 노트 (2026-10-13)"
-Cohesion: 0.40
-Nodes (4): 0. 이어받는 세션이 먼저 할 일, 2. 최근 완료된 기능(이 세션, 2026-10-08 ~ 10-13, 모두 main 병합), 3. 환경 메모, 작업 인계 노트 (2026-10-13)
-
 ### Community 132 - "CLAUDE.md"
 Cohesion: 0.40
 Nodes (3): Commands, graphify (토큰 절약용 코드 지식 그래프), Workflow preference (owner's standing instruction)
+
+### Community 135 - "renderHzTasks"
+Cohesion: 0.83
+Nodes (4): hzStageProgress(), hzTaskId(), renderHzTaskCard(), renderHzTasks()
+
+### Community 136 - "metConvert"
+Cohesion: 0.50
+Nodes (4): metConvert(), metEntryPrecip(), metEntrySymbol(), metSymbolToWmo()
 
 ### Community 138 - "hzLocate"
 Cohesion: 0.67
 Nodes (3): hzLocate(), hzNearestSgg(), hzSave()
 
-### Community 142 - "ibCardify"
-Cohesion: 0.18
-Nodes (13): ibCardify(), ibIsHead(), ibSlim(), lcCard(), lcFold(), lcRows(), renderWyPanel(), wyBind() (+5 more)
+### Community 139 - "renderEmergingDiseaseCard"
+Cohesion: 0.67
+Nodes (3): emergTrendBadge(), renderEmergingDiseaseCard(), renderEmergingPanel()
+
+### Community 140 - "renderFeatureBoardPanel"
+Cohesion: 0.67
+Nodes (3): featureBoardAuthorLabel(), featureBoardReplyLabel(), renderFeatureBoardPanel()
+
+### Community 141 - "renderIndustryNewsPanel"
+Cohesion: 1.00
+Nodes (3): inModeBar(), renderIndustryNewsPanel(), renderIndustryPicks()
+
+### Community 142 - "dzAutoFig"
+Cohesion: 0.15
+Nodes (16): dzAutoFig(), dzFigTiles(), dzFigWrap(), dzFigWrapN(), lcCard(), renderWyPanel(), wyBind(), wyFigMap() (+8 more)
+
+### Community 143 - "renderFeedStandardPanel"
+Cohesion: 0.67
+Nodes (3): renderFeedSpecTable(), renderFeedStageRow(), renderFeedStandardPanel()
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `RFC-822`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1265 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **10 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1311 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Architecture: the fetch-script → JSON → dashboard pipeline` connect `Architecture: the fetch-script → JSON → dashboard pipeline` to `ibTag`, `attachEvents`, `index.js`, `fetch_industry_news.py`, `renderPremiumTab`, `esc`, `send_sms_subscriptions.py`, `attachDiseaseEvents`, `renderConsultTab`, `re`, `coliFigFor`, `renderHusbandryPointsCard`, `json`, `pfTabSpecies`, `isBoardAdmin`, `renderFeedGrainFlow`, `renderIbTeamPanel`, `renderFeedPotentialPanel`, `fetchNotices`, `fetch_grain_price.py`, `renderLightClock`, `pfForecast`, `renderDiseaseResults`, `pfBuildModel`, `smSection`, `renderHpaiTab`, `tradeItem`, `dispatch.js`, `anomLoadClimatology`, `What this is`, `renderDzStatsPanel`, `vcBind`, `renderVentFinderPanel`, `fetchWeather`, `gmT`, `drugUseBind`, `renderSeasonalPanel`, `renderHpaiKrCard`, `renderStandstillStrip`, `pfSeries`, `callClaude`, `dilResultHtml`, `gmBind`, `withStorageTimeout`, `CLAUDE.md`, `ibCardify`?**
-  _High betweenness centrality (0.214) - this node is a cross-community bridge._
+- **Why does `Architecture: the fetch-script → JSON → dashboard pipeline` connect `Architecture: the fetch-script → JSON → dashboard pipeline` to `ibTag`, `attachEvents`, `index.js`, `fetch_industry_news.py`, `renderPremiumTab`, `esc`, `send_sms_subscriptions.py`, `attachDiseaseEvents`, `renderConsultTab`, `re`, `coliFigFor`, `renderHusbandryPointsCard`, `requests`, `json`, `isBoardAdmin`, `renderFeedGrainFlow`, `renderIbTeamPanel`, `renderFeedPotentialPanel`, `fetchNotices`, `fetch_grain_price.py`, `renderLightClock`, `pfForecast`, `gmVirus`, `renderDiseaseResults`, `pfBuildModel`, `renderHpaiTab`, `tradeItem`, `dispatch.js`, `anomLoadClimatology`, `What this is`, `renderDzStatsPanel`, `vcBind`, `fetchWeather`, `gmT`, `fetch_hpai_risk.py`, `drugUseBind`, `renderSeasonalPanel`, `renderHpaiKrCard`, `renderStandstillStrip`, `pfSeries`, `isPremiumApproved`, `callClaude`, `renderDisinfectPanel`, `gmHome`, `CLAUDE.md`, `metConvert`, `renderIndustryNewsPanel`, `dzAutoFig`?**
+  _High betweenness centrality (0.237) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `esc()` (e.g. with `dzFigTiles()` and `renderBizFooterLine()`) actually correct?**
   _`esc()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-822` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `index.inline.js` be split into smaller, more focused modules?**
   _Cohesion score 0.004576659038901602 - nodes in this community are weakly interconnected._
-- **Why does `decode_google_url()` connect `fetch_industry_news.py` to `Architecture: the fetch-script → JSON → dashboard pipeline`, `json`, `fetch_poultry_disease_brief.py`, `requests`, `fetch_weather_news.py`, `re`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
-- **Are the 195 inferred relationships involving `Architecture: the fetch-script → JSON → dashboard pipeline` (e.g. with `wfDue()` and `analyzeNecropsyPhotos()`) actually correct?**
-  _`Architecture: the fetch-script → JSON → dashboard pipeline` has 195 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `decode_google_url()` connect `fetch_industry_news.py` to `re`, `Architecture: the fetch-script → JSON → dashboard pipeline`, `requests`, `json`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Are the 201 inferred relationships involving `Architecture: the fetch-script → JSON → dashboard pipeline` (e.g. with `wfDue()` and `analyzeNecropsyPhotos()`) actually correct?**
+  _`Architecture: the fetch-script → JSON → dashboard pipeline` has 201 INFERRED edges - model-reasoned connections that need verification._
 - **Should `attachEvents` be split into smaller, more focused modules?**
-  _Cohesion score 0.033873873873873875 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.032175689479060264 - nodes in this community are weakly interconnected._

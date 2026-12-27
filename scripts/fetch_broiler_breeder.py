@@ -36,6 +36,8 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import claude_api
+
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "broiler_breeder" / "data.json"
@@ -108,6 +110,7 @@ def ask_claude(pdf_bytes: bytes, api_key: str) -> dict | None:
         r = requests.post(ANTHROPIC_URL, headers=headers, timeout=120,
                           json={"model": model, "max_tokens": 4000, "messages": [{"role": "user", "content": content}]})
         if r.status_code == 200:
+            claude_api.count(model, r.json().get("usage"))
             text = "".join(b.get("text", "") for b in r.json().get("content", []))
             m = re.search(r"\{.*\}", text, flags=re.S)
             if m:
