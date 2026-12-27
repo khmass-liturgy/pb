@@ -34,9 +34,46 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: 모델 비교 시험(브랜치 전용)
+      - name: Python 설정
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 패키지 설치
+        run: pip install requests
+
+      - name: 사용량 모으기
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          TEST_ALERT: ${{ inputs.test_alert }}
+        run: python scripts/sum_ai_usage.py
+
+      - name: 새 모델·가격 확인
+        if: ${{ !cancelled() }}
+        run: python scripts/check_new_models.py
+
+      - name: 결과 커밋
+        # 브랜치에서 수동 실행하면 시험 실행 — 커밋·알림은 기본 브랜치에서만
+        if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
         run: |
-          npm install --no-save --silent @anthropic-ai/sdk@0.128
-          node trial/run.mjs
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ai_usage/
+          git diff --staged --quiet && echo "변경 없음" && exit 0
+          git commit -m "🧮 Claude 사용량 집계 ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin ${GITHUB_REF_NAME} && git push && exit 0
+            echo "푸시 재시도 $i"
+            sleep 5
+          done
+          exit 1
+
+      - name: 알림 보내기(이슈)
+        if: ${{ !cancelled() && github.ref_name == github.event.repository.default_branch }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in "$ALERT_DIR"/*.json; do
+            [ -e "$f" ] || { echo "알릴 것 없음"; break; }
+            gh api "repos/${GITHUB_REPOSITORY}/issues" --input "$f" --jq .html_url
+          done

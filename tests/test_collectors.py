@@ -365,6 +365,7 @@ class NewModelTests(unittest.TestCase):
     def test_parse(self):
         self.assertEqual(nm.parse_prices(self.MD), {"Claude Opus 5": [5, 25], "Claude Sonnet 5": [2, 10], "Claude Haiku 5.5": [0.1, 0.5]})
 
+    @mock.patch.dict(nm.USED, {"Claude Opus 5": "시험"})     # 실제로 쓰는 모델이 바뀌어도 시험은 그대로
     def test_only_cheaper_news_is_reported(self):
         old = nm.parse_prices(self.MD)
         self.assertEqual(nm.news(old, old), [])
