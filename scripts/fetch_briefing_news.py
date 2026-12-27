@@ -379,15 +379,6 @@ SOURCES = [
      "home": "https://www.asiae.co.kr/list/economy",
      "kind": "rss", "urls": ["https://view.asiae.co.kr/rss/economy.htm"]},
 
-    # 농식품부 보도자료 공식 RSS. mafra.go.kr 은 검색엔진 크롤러를 막아두지만
-    # (robots.txt), RSS는 애초에 기계가 읽도록 만든 공개 피드이므로
-    # requests로 직접 요청하면 정상 수집된다 — 구글 뉴스 검색 대체.
-    # 뉴스 탭의 「농식품부 축산정책」 메뉴는 2026-12-27에 없앴고, 지금은 「뉴스 브리핑」 자동 문자의 「정책」 한 줄에만 쓴다.
-    {"id": "policy", "name": "농식품부 축산정책", "icon": "🏛️", "color": "#1B5E20",
-     "home": "https://www.mafra.go.kr/home/5109/subview.do",
-     "kind": "rss",
-     "urls": ["https://www.mafra.go.kr/bbs/home/792/rssList.do?row=50"]},
-
     # ── 국내 축산뉴스 (새 소스) ────────────────────────────────────────────────
     # 모두 같은 CMS(ndsoft)의 공식 전체기사 RSS다. 축산경제(농협 축산경제신문)는 대부분이
     # 축산 기사라 그대로 쓰고, 농업 종합지(한국농어민신문·한국농정)는 제목에 축산 관련
