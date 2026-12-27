@@ -407,7 +407,7 @@ async function callClaude(params) {
   let response;
   try {
     response = await client.beta.messages.create({
-      model: "claude-opus-5",
+      model: "claude-opus-5-6",       // 2026-12 Opus 5에서 바꿈(단가 20% 낮음, 생각 깊이 기본값 medium)
       max_tokens: 16000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
@@ -427,6 +427,10 @@ async function callClaude(params) {
   }
   if (response.stop_reason === "refusal") {
     throw new HttpsError("failed-precondition", "AI가 이 내용은 처리하지 않았습니다. 직접 작성해 주세요.");
+  }
+  // Opus 5.6부터는 정해 준 형식(json_schema)을 못 맞추면 오류 대신 이 값으로 끝나고 글이 중간에 끊겨 있다.
+  if (response.stop_reason === "schema_enforcement_failed") {
+    throw new HttpsError("internal", "AI 응답을 읽지 못했습니다. 다시 시도해 주세요.");
   }
   return response;
 }
@@ -798,19 +802,30 @@ exports.chickenChat = onCall({ secrets: [ANTHROPIC_API_KEY], timeoutSeconds: 90 
   }
 
   const name = premium ? "최꼬박사" : "최꼬꼬";
+  const persona = chickenChatPersona(name, premium) + chickenChatLength(name, premium);
+  // 프롬프트 캐싱(유료회원만, 5분): 매번 다시 보내는 지시문과 지난 대화를 캐시에서 읽으면 입력 단가가 20분의 1이 된다.
+  // 대화가 한도(maxHistory)에 닿으면 화면이 앞쪽을 잘라 보내 지난번과 앞부분이 달라지므로, 그때부터는 지시문만 캐시한다.
+  // 무료 대화(Haiku)는 단가가 워낙 낮아 넣지 않는다. persona에 날짜·이름처럼 바뀌는 값을 넣으면 캐시가 깨진다.
+  const cache = { type: "ephemeral" };
   const response = await callClaude({
-    // 다른 AI 기능(generateAiDraft 등)은 기본값인 claude-opus-5를 그대로 쓰지만,
+    // 다른 AI 기능은 callClaude 기본값(Opus 5.6)을 쓰지만,
     // 이 캐릭터 대화 기능은 호출이 잦아 비용이 커지므로 모델을 낮춰 둔다 — 무료 이용자는
-    // 가장 저렴한 Haiku 5.5($0.10/$0.50), 승인된 유료회원은 Sonnet 5.5(Opus 5의 5분의 2 단가).
+    // 가장 저렴한 Haiku 5.5($0.10/$0.50), 승인된 유료회원은 Sonnet 5.5(Opus 5.6의 절반 단가).
     // 두 모델 모두 effort를 "low"로 두어 생각(thinking)에 쓰는 토큰을 줄인다(잡담·설명 위주라 충분).
     model: premium ? "claude-sonnet-5-5" : "claude-haiku-5-5",
-    system: chickenChatPersona(name, premium) + chickenChatLength(name, premium),
+    system: premium ? [{ type: "text", text: persona, cache_control: cache }] : persona,
+    ...(premium && incoming.length < maxHistory ? { cache_control: cache } : {}),
     messages,
     max_tokens: premium ? CHICKEN_CHAT_PREMIUM_MAX_TOKENS : CHICKEN_CHAT_FREE_MAX_TOKENS,
     output_config: { effort: "low" },
     // Haiku 5.5에는 서버 쪽 대체 모델(fallbacks)이 없다 — callClaude의 기본값(fallbacks·베타 헤더)을 이 요청에서는 뺀다.
     ...(premium ? {} : { fallbacks: undefined, betas: undefined }),
   });
+  // 캐시가 실제로 맞는지 Firebase 로그에서 보려고 토큰 수만 남긴다(대화 내용은 남기지 않는다).
+  if (premium) {
+    const u = response.usage || {};
+    console.log(`chickenChat 토큰: 새로 ${u.input_tokens} · 캐시 저장 ${u.cache_creation_input_tokens} · 캐시 읽음 ${u.cache_read_input_tokens} · 답변 ${u.output_tokens}`);
+  }
   let reply = responseText(response);
   if (!reply) throw new HttpsError("internal", `${name}가 대답을 못 찾았어요 — 다시 물어봐 주세요.`);
   // 프롬프트로 분량을 줄였어도 토큰 한도에 걸려 잘렸다면, 마지막 미완성 문장을
@@ -1191,7 +1206,8 @@ exports.analyzeNecropsyPhotos = onCall({ secrets: [ANTHROPIC_API_KEY], timeoutSe
   ].filter(Boolean).join("\n");
   const content = [{ type: "text", text: `농가가 올린 부검 사진입니다.\n${info || "(농장 정보 없음)"}\n사진 ${used.length}장: ${used.join(", ")}` }, ...blocks,
     { type: "text", text: "위 사진과 정보를 바탕으로 지정된 JSON 형식으로만 예비 소견을 작성하세요." }];
-  const response = await callClaude({ system: NECROPSY_SYSTEM, max_tokens: 3000, messages: [{ role: "user", content }] });
+  // 생각에 쓰는 토큰도 한도에 들어간다 — 사진 1장에도 2,000~2,700토큰이 들어 3000이면 여러 장일 때 답이 잘릴 수 있다.
+  const response = await callClaude({ system: NECROPSY_SYSTEM, max_tokens: 8000, messages: [{ role: "user", content }] });
   const raw = responseText(response);
   const i = raw.indexOf("{"), j = raw.lastIndexOf("}");
   let result = null;
