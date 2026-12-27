@@ -25,6 +25,7 @@ from typing import Any
 
 import requests
 
+import claude_api
 from translation_glossary import apply_glossary
 
 KST = timezone(timedelta(hours=9))
@@ -177,6 +178,7 @@ def translate_and_summarize(articles: list[dict[str, str]]) -> list[dict[str, st
             break
     resp.raise_for_status()
     payload = resp.json()
+    claude_api.count(model, payload.get("usage"))
     if payload.get("stop_reason") not in (None, "end_turn", "stop_sequence"):
         print(f"  Anthropic stop_reason={payload.get('stop_reason')} (거절·잘림이면 JSON이 비어 파싱 실패함)")
     blocks = payload.get("content", [])

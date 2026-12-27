@@ -37731,9 +37731,10 @@ function renderSolarTermPanel(){
 // 절기 안내는 날씨 데이터와 무관하므로, 로딩·오류·미설정 어느 상태에서도
 // 항상 맨 위에 보이도록 본문을 감싼다.
 // ── 오늘의 날씨 뉴스 (날씨예측 탭, 소박사 날씨 정보 위) ─────────────────────────────────────
-// scripts/fetch_weather_news.py(하루 6번)가 Google 뉴스에서 날씨·기상 특보·농업 기상 기사를 모아 weather_news/latest.json에 쌓는다.
+// scripts/fetch_weather_news.py(매일 아침 한 번)가 Google 뉴스의 날씨·기상 특보·농업 기상 기사 가운데 중요한 3건을 골라 weather_news/latest.json에 쓴다.
 const WEATHER_NEWS_URL = "https://raw.githubusercontent.com/khmass-liturgy/pb/main/weather_news/latest.json";
-const weatherNewsState = { status: "idle", data: null, tag: "all", all: false };
+const weatherNewsState = { status: "idle", data: null };
+const WN_SHOW = 3;
 const WN_TAGS = {
   "오늘 날씨": { icon: "🌤️", c: "#0277BD", bg: "#E1F5FE" }, "폭염·한파": { icon: "🌡️", c: "#C62828", bg: "#FFEBEE" },
   "호우·태풍": { icon: "🌀", c: "#1565C0", bg: "#E3F2FD" }, "눈·바람·먼지": { icon: "🌬️", c: "#5D4037", bg: "#EFEBE9" },
@@ -37758,51 +37759,29 @@ function wnAgo(ts){
   return m < 60 ? `${m || 1}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 전` : `${Math.floor(m / 1440)}일 전`;
 }
 function wnLink(it){ const u = it.url || it.link || ""; return /^https?:\/\//.test(u) ? u : ""; }
-function wnCard(it, lead){
+function wnCard(it){
   const tg = (it.tags || [])[0], th = WN_TAGS[tg] || { icon: "📰", c: "#546E7A", bg: "#ECEFF1" }, u = wnLink(it);
   const chips = (it.tags || []).slice(0, 2).map(t => { const h = WN_TAGS[t] || th; return `<span style="font-size:10.5px;font-weight:700;color:${h.c};background:${h.bg};border-radius:9px;padding:1px 8px;white-space:nowrap">${h.icon} ${esc(t)}</span>`; }).join("");
   const body = `<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:5px">${chips}<span style="font-size:10.5px;color:#999;margin-left:auto;white-space:nowrap">${esc(/^https?:/.test(it.source || "") ? it.source.replace(/^https?:\/\/(www\.)?/, "").split("/")[0] : (it.source || ""))} · ${esc(wnAgo(it.ts))}</span></div>
-    <div style="font-size:${lead ? 15 : 13.5}px;font-weight:800;color:#222;line-height:1.45;word-break:keep-all">${esc(it.title)}</div>
-    ${it.summary ? `<div style="font-size:12px;color:#555;line-height:1.65;margin-top:5px;display:-webkit-box;-webkit-line-clamp:${lead ? 4 : 3};-webkit-box-orient:vertical;overflow:hidden">${esc(it.summary)}</div>` : ""}
+    <div style="font-size:15px;font-weight:800;color:#222;line-height:1.45;word-break:keep-all">${esc(it.title)}</div>
+    ${it.summary ? `<div style="font-size:12px;color:#555;line-height:1.65;margin-top:5px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden">${esc(it.summary)}</div>` : ""}
     <div style="font-size:10.5px;color:${th.c};font-weight:700;margin-top:6px">${u ? "기사 보기 ↗" : ""}${it.summary && it.summary_ai ? `<span style="font-weight:500;color:#aaa;margin-left:8px">AI 요약</span>` : ""}</div>`;
-  const st = `display:block;text-decoration:none;color:inherit;background:${lead ? th.bg + "66" : "#fff"};border:1px solid ${th.c}33;border-left:5px solid ${th.c};border-radius:12px;padding:11px 13px`;
+  const st = `display:block;text-decoration:none;color:inherit;background:${th.bg}66;border:1px solid ${th.c}33;border-left:5px solid ${th.c};border-radius:12px;padding:11px 13px`;
   return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" style="${st}">${body}</a>` : `<div style="${st}">${body}</div>`;
-}
-// 같은 소식을 다르게 쓴 기사·한 매체의 여러 기사를 걷어내고 최대 35건만 보여준다(수집 스크립트 thin_items와 같은 규칙).
-function wnThin(items){
-  const grams = t => { t = String(t || "").replace(/\[[^\]]*\]|〔[^〕]*〕|\([^)]*\)/g, " ").replace(/[^0-9A-Za-z가-힣]+/g, ""); const s = new Set(); for(let i = 0; i < t.length - 1; i++) s.add(t.slice(i, i + 2)); return s; };
-  const kept = [], gs = [], seen = new Set();
-  for(const it of items){
-    const src = it.source || "", g = grams(it.title);
-    if(src && seen.has(src)) continue;
-    if(gs.some(h => { let n = 0; g.forEach(x => { if(h.has(x)) n++; }); return n / Math.max(1, Math.min(g.size, h.size)) >= 0.4; })) continue;
-    kept.push(it); gs.push(g); if(src) seen.add(src);
-  }
-  return kept.slice(0, 35);
 }
 function renderWeatherNewsCard(){
   const st = weatherNewsState;
   const head = (sub) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px"><div><div class="display" style="font-size:15px">📰 오늘의 날씨 뉴스</div><div style="font-size:11px;color:#999;margin-top:2px">${sub}</div></div></div>`;
   const shell = inner => `<div class="card" id="wn-card" style="margin-top:16px;border-top:6px solid #0277BD">${inner}</div>`;
-  if(st.status === "idle" || st.status === "loading") return shell(head("날씨·기상 특보·농업 기상 기사를 모았습니다") + `<div style="text-align:center;padding:18px;color:#aaa;font-size:12px">⏳ 불러오는 중...</div>`);
-  const items = wnThin((st.status === "done" && st.data && st.data.items) || []);
-  if(!items.length) return shell(head("날씨·기상 특보·농업 기상 기사를 모았습니다") + `<div style="text-align:center;padding:16px;color:#aaa;font-size:12px;line-height:1.7">${st.status === "error" ? "날씨 뉴스를 불러오지 못했습니다." : "아직 수집된 날씨 뉴스가 없습니다 — 하루 6번 자동으로 모읍니다."}${st.status === "error" ? `<br><button id="wn-retry" style="margin-top:6px;border:1px solid #0277BD;color:#0277BD;background:#fff;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer">다시 불러오기</button>` : ""}</div>`);
-  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), nToday = items.filter(i => String(i.ts).startsWith(today)).length;
-  const tags = Object.keys(WN_TAGS).filter(t => items.some(i => (i.tags || []).includes(t)));
-  const tag = tags.includes(st.tag) ? st.tag : "all", list = tag === "all" ? items : items.filter(i => (i.tags || []).includes(tag));
-  const lead = tag === "all" ? list.slice(0, 3) : [], rest = tag === "all" ? list.slice(3) : list, shown = st.all ? rest : rest.slice(0, 6);
-  const chip = (k, label, c) => `<button type="button" class="wn-tag" data-tag="${esc(k)}" style="border:1px solid ${k === tag ? c : "#ddd"};background:${k === tag ? c : "#fff"};color:${k === tag ? "#fff" : "#555"};border-radius:14px;padding:4px 11px;font-size:11.5px;font-weight:${k === tag ? 800 : 500};cursor:pointer;white-space:nowrap">${label}</button>`;
-  const chips = `<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px">${chip("all", `전체 ${items.length}`, "#37474F")}${tags.map(t => chip(t, `${WN_TAGS[t].icon} ${esc(t)} ${items.filter(i => (i.tags || []).includes(t)).length}`, WN_TAGS[t].c)).join("")}</div>`;
-  return shell(head(`${esc((st.data.updated || "").replace(" KST", ""))} 갱신 · 오늘 기사 ${nToday}건 · 최근 3일 ${items.length}건`) + chips
-    + (lead.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px;margin-bottom:9px">${lead.map(i => wnCard(i, true)).join("")}</div>` : "")
-    + `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px">${shown.map(i => wnCard(i, false)).join("")}</div>`
-    + (rest.length > 6 ? `<div style="text-align:center;margin-top:10px"><button id="wn-more" style="border:1px solid #0277BD;color:#0277BD;background:#fff;border-radius:9px;padding:7px 16px;font-size:12px;font-weight:700;cursor:pointer">${st.all ? "접기 ▲" : `더 보기 (${rest.length - 6}건) ▼`}</button></div>` : "")
-    + `<div style="font-size:9.5px;color:#aaa;line-height:1.6;margin-top:10px">※ Google 뉴스에서 날씨 키워드로 자동 수집한 기사입니다. 요약은 기사 내용을 줄인 것이며 정확한 내용은 원문을 확인하세요. 기상 특보는 기상청 발표가 기준입니다.</div>`);
+  if(st.status === "idle" || st.status === "loading") return shell(head("오늘 꼭 볼 날씨 기사 3건") + `<div style="text-align:center;padding:18px;color:#aaa;font-size:12px">⏳ 불러오는 중...</div>`);
+  const items = ((st.status === "done" && st.data && st.data.items) || []).slice(0, WN_SHOW);
+  if(!items.length) return shell(head("오늘 꼭 볼 날씨 기사 3건") + `<div style="text-align:center;padding:16px;color:#aaa;font-size:12px;line-height:1.7">${st.status === "error" ? "날씨 뉴스를 불러오지 못했습니다." : "아직 수집된 날씨 뉴스가 없습니다 — 매일 아침 자동으로 고릅니다."}${st.status === "error" ? `<br><button id="wn-retry" style="margin-top:6px;border:1px solid #0277BD;color:#0277BD;background:#fff;border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer">다시 불러오기</button>` : ""}</div>`);
+  return shell(head(`${esc((st.data.updated || "").replace(" KST", ""))} 갱신 · 오늘 꼭 볼 기사 ${items.length}건`)
+    + `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px">${items.map(i => wnCard(i)).join("")}</div>`
+    + `<div style="font-size:9.5px;color:#aaa;line-height:1.6;margin-top:10px">※ Google 뉴스에서 날씨 키워드로 찾아 자동으로 고른 기사입니다. 요약은 기사 내용을 줄인 것이며 정확한 내용은 원문을 확인하세요. 기상 특보는 기상청 발표가 기준입니다.</div>`);
 }
 function wnBind(){
   if(state.tab !== "weather") return;
-  document.querySelectorAll(".wn-tag").forEach(b => b.onclick = () => { weatherNewsState.tag = b.dataset.tag; weatherNewsState.all = false; render(); });
-  const more = document.getElementById("wn-more"); if(more) more.onclick = () => { weatherNewsState.all = !weatherNewsState.all; render(); };
   const rt = document.getElementById("wn-retry"); if(rt) rt.onclick = () => { weatherNewsState.status = "idle"; render(); };
 }
 

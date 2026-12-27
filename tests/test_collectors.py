@@ -3,6 +3,8 @@
 네트워크 없이 돈다: python -m unittest tests/test_collectors.py -v
 """
 
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -13,11 +15,16 @@ SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))   # 수집 스크립트는 scripts/ 안에서 서로를 import 한다
 
 import requests  # noqa: E402
+from unittest import mock  # noqa: E402
 
+import check_new_models as nm  # noqa: E402
+import claude_api  # noqa: E402
 import collector_common as cc  # noqa: E402
 import fetch_feed_production as ff  # noqa: E402
 import fetch_hpai_risk as hr  # noqa: E402
 import fetch_industry_news as fin  # noqa: E402
+import fetch_weather_news as wx  # noqa: E402
+import sum_ai_usage as su  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 
@@ -228,6 +235,147 @@ class IndustrySearchTests(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertEqual(errors[0][1].status, 503)
         self.assertEqual(found[0]["title"], "계란 가격 상승")
+
+
+def _msg(text="답", stop="end_turn", thinking=True, **extra):
+    content = ([{"type": "thinking", "thinking": ""}] if thinking else []) + ([{"type": "text", "text": text}] if text else [])
+    return FakeResponse(200, json.dumps({"content": content, "stop_reason": stop, "usage": {"input_tokens": 100, "output_tokens": 20}, **extra}))
+
+
+class ClaudeApiTests(unittest.TestCase):
+    def setUp(self):
+        patcher = mock.patch.dict(claude_api._usage, clear=True)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def ask(self, *outcomes):
+        self.sent = []
+        replies = list(outcomes)
+
+        def post(url, headers=None, json=None, timeout=None):
+            self.sent.append(json)
+            return replies.pop(0)
+        with mock.patch.object(claude_api.requests, "post", post):
+            return claude_api.ask("질문", "key", 400)
+
+    def test_new_model_gets_room_and_low_effort_and_thinking_is_skipped(self):
+        self.assertEqual(self.ask(_msg(" 요약입니다. ")), "요약입니다.")
+        self.assertEqual(self.sent[0]["model"], claude_api.MODEL)
+        self.assertEqual(self.sent[0]["output_config"], {"effort": "low"})
+        self.assertGreater(self.sent[0]["max_tokens"], 400)
+        self.assertEqual(claude_api._usage, {claude_api.MODEL: [1, 100, 20]})
+
+    def test_refusal_cut_off_and_rejected_request_fall_back_once(self):
+        for first in (_msg("", "refusal", stop_details={"category": "bio"}), _msg("잘린", "max_tokens"), FakeResponse(400, "bad"), FakeResponse(404, "none")):
+            self.assertEqual(self.ask(first, _msg("예비 답", thinking=False)), "예비 답")
+            self.assertEqual([b["model"] for b in self.sent], [claude_api.MODEL, claude_api.FALLBACK])
+            self.assertNotIn("output_config", self.sent[1])      # 이전 모델은 effort를 받지 않는다
+            self.assertEqual(self.sent[1]["max_tokens"], 400)
+
+    def test_server_error_does_not_fall_back(self):
+        self.assertIsNone(self.ask(FakeResponse(529, "overloaded")))
+        self.assertEqual(len(self.sent), 1)
+
+
+class MergeFoundTests(unittest.TestCase):
+    def test_article_found_again_keeps_summary_and_pick(self):
+        saved = {"a": {"title": "A", "ts": "2026-12-26 09:00", "url": "https://x", "summary": "요약", "pick": {"keep": True}}, "b": {"title": "B"}}
+        found = {"a": {"title": "A", "ts": "2026-12-26 09:00", "link": "g"}, "c": {"title": "C"}, "old": {"title": "O"}}
+        out = fin.merge_found(saved, found, ["old"])
+        self.assertEqual(out["a"], {**saved["a"], "link": "g"})
+        self.assertEqual(sorted(out), ["a", "b", "c"])
+
+
+class WeatherPickTests(unittest.TestCase):
+    ITEMS = [{"title": f"기사 {n}", "source": f"매체{n}", "ts": "2026-12-27 09:00", "tags": [t]}
+             for n, t in enumerate(["오늘 날씨", "오늘 날씨", "폭염·한파", "농업·축산 기상", "오늘 날씨"])]
+
+    def items(self):
+        return [dict(i) for i in self.ITEMS]
+
+    def test_rule_order_mixes_groups(self):
+        self.assertEqual(wx.pick_order(self.items(), None)[:3], [3, 2, 0])
+
+    def test_model_order_first_then_rules_and_bad_numbers_ignored(self):
+        with mock.patch.object(claude_api, "ask", return_value="[4, 99, 2, 4]"):
+            self.assertEqual(wx.pick_order(self.items(), "key"), [4, 2, 3, 0, 1])
+        with mock.patch.object(claude_api, "ask", return_value=None):
+            self.assertEqual(wx.pick_order(self.items(), "key")[:3], [3, 2, 0])
+
+    def test_unreadable_and_old_articles_are_replaced_and_only_needed_ones_read(self):
+        res = {"기사 3": {"url": "u", "summary": ""}, "기사 2": {"old": True}}
+        read = []
+
+        def enrich(it, key):
+            read.append(it["title"])
+            return res.get(it["title"], {"url": "u", "summary": "요약"})
+        with mock.patch.object(wx, "enrich", enrich):
+            out = wx.choose(self.items(), None)
+        self.assertEqual([i["title"] for i in out], ["기사 0", "기사 1", "기사 4"])
+        with mock.patch.object(wx, "enrich", lambda it, key: read.append(it["title"]) or {"url": "u", "summary": "요약"}):
+            read.clear()
+            self.assertEqual(len(wx.choose(self.items(), None)), 3)
+            self.assertEqual(len(read), 3)
+
+
+class AiUsageTests(unittest.TestCase):
+    def test_parse_adds_every_line_and_skips_broken_ones(self):
+        out = io.StringIO()
+        with mock.patch.dict(claude_api._usage, {"claude-haiku-5-5": [3, 1000, 200]}, clear=True), contextlib.redirect_stdout(out):
+            claude_api._report()                                     # 실제로 찍는 형식 그대로 읽힌다
+        self.assertNotRegex(out.getvalue(), r"[{}]")                 # 중괄호는 GitHub 로그에서 ***로 가려진다
+        log = "2026-12-27T00:00:00Z " + out.getvalue() + "CLAUDE_USAGE broken\nCLAUDE_USAGE claude-haiku-5-5=1,10,5 claude-sonnet-5=1,100,50\n"
+        self.assertEqual(su.parse_usage(log), {"claude-haiku-5-5": [4, 1010, 205], "claude-sonnet-5": [1, 100, 50]})
+
+    def test_alert_once_a_month_when_over_limit(self):
+        now = su.datetime(2026, 12, 20, 12, tzinfo=su.KST)
+        data = {"months": {}}
+        su.add_run(data, "2026-12", "fetch-x.yml", {"claude-sonnet-5": [1, 1_000_000, 100_000]})     # 2 + 1 = 3달러
+        self.assertAlmostEqual(data["months"]["2026-12"]["usd"], 3.0)
+        self.assertFalse(su.judge(data, 3, now))                     # 딱 3달러는 넘은 것이 아니다
+        su.add_run(data, "2026-12", "fetch-x.yml", {"claude-haiku-5-5": [1, 1_000_000, 0]})
+        self.assertTrue(su.judge(data, 3, now))
+        self.assertTrue(data["over"])
+        self.assertFalse(su.judge(data, 3, now))                     # 같은 달에는 다시 알리지 않는다
+        self.assertFalse(su.judge(data, 3, su.datetime(2027, 1, 1, tzinfo=su.KST)))
+        self.assertFalse(data["over"])
+
+    def test_every_claude_workflow_is_watched(self):
+        self.assertIn(".github/workflows/fetch-industry-news.yml", su.ai_workflows())
+        self.assertNotIn(".github/workflows/fetch-market.yml", su.ai_workflows())
+
+
+class NewModelTests(unittest.TestCase):
+    MD = """# Pricing
+## Model pricing
+
+| Model | Base input tokens | 5m cache writes | Cache hits | Output tokens |
+| :---- | :---- | :---- | :---- | :---- |
+| Claude Mythos 5.2 ([limited availability](https://x)) | $8 / MTok | $10 / MTok | $0.20 / MTok<sup>1</sup> | $40 / MTok |
+| Claude Opus 5 | $5 / MTok | $6 / MTok | $0.5 / MTok | $25 / MTok |
+| Claude Opus 4.1 ([retired, except on Bedrock](https://x)) | $1 / MTok | $1 / MTok | $1 / MTok | $1 / MTok |
+| Claude Sonnet 5 | $2 / MTok | $2.5 / MTok | $0.2 / MTok<sup>3</sup> | $10 / MTok |
+| Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.10 / MTok | $0.125 / MTok | $0.01 / MTok | $0.50 / MTok |
+| Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.50 / MTok | $0.625 / MTok | $0.05 / MTok | $2.50 / MTok |
+
+## Batch processing
+| Claude Haiku 9 | $0.01 / MTok | $0.01 / MTok |
+"""
+
+    def test_parse(self):
+        self.assertEqual(nm.parse_prices(self.MD), {"Claude Opus 5": [5, 25], "Claude Sonnet 5": [2, 10], "Claude Haiku 5.5": [0.1, 0.5]})
+
+    def test_only_cheaper_news_is_reported(self):
+        old = nm.parse_prices(self.MD)
+        self.assertEqual(nm.news(old, old), [])
+        self.assertEqual(nm.news(old, {**old, "Claude Fable 6": [9, 45]}), [])                  # 비싼 새 모델은 알리지 않는다
+        got = nm.news(old, {**old, "Claude Haiku 6": [0.05, 0.25]})
+        self.assertEqual([(i["name"], i["saves"][0]) for i in got], [("Claude Haiku 6", ("Claude Haiku 5.5", 50))])
+        got = nm.news(old, {**old, "Claude Opus 5": [4, 20]})                                     # 쓰는 모델의 가격 인하
+        self.assertEqual((got[0]["before"], got[0]["saves"]), ([5, 25], [("Claude Opus 5", 20)]))
+        title, body = nm.alert_text(got)
+        self.assertIn("Claude Opus 5", title)
+        self.assertNotIn("$", body)                                                             # 이슈에서 $…$는 수식으로 바뀐다
 
 
 if __name__ == "__main__":

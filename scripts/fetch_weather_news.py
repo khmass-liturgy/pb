@@ -2,7 +2,8 @@
 """날씨 뉴스 수집 — 날씨예측 탭 「오늘의 날씨 뉴스」 카드용.
 
 오늘 날씨·기상 특보(폭염·한파·호우·태풍·대설·강풍)·황사·이상기후·농업/축산 기상 키워드로 Google 뉴스 RSS(한국어·국내판)를
-검색해 `weather_news/latest.json` 에 쌓는다. 날씨 기사는 금방 낡으므로 최근 3일치만 유지하고 하루 여러 번 갱신한다.
+검색해, 후보 가운데 농가에 중요한 **3건만** 골라 `weather_news/latest.json` 에 쓴다(2026-12 요청 — 전에는 35건을 모두 요약).
+고르기는 Claude(제목만 보고 한 번), 키가 없으면 분류 우선순위로 한다. 요약도 고른 기사만 하므로 호출은 하루 4~7번이다.
 원문 주소 풀기·본문 추출·앞부분 요약은 양계 업계 소식 수집(fetch_industry_news.py)의 함수를 그대로 쓰고,
 요약문은 Claude(ANTHROPIC_API_KEY, 없으면 본문 앞부분)로 만든다 — 기사에 없는 내용은 덧붙이지 않는다. 모든 시각은 KST.
 검색 하나가 실패해도 나머지로 갱신하고, 전부 실패하면 이전 파일을 그대로 둔다.
@@ -15,7 +16,6 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -24,13 +24,14 @@ from urllib.parse import quote
 import requests
 
 # 같은 scripts/ 폴더의 양계 업계 소식 수집 모듈 — 원문 주소·본문 추출·앞부분 요약을 재사용한다
+import claude_api
 import fetch_industry_news as fin
 
 KST = timezone(timedelta(hours=9))
 OUT_PATH = Path("weather_news/latest.json")
-KEEP_DAYS = 3
-MAX_ITEMS = 35        # 2026-10: 같은 내용이 너무 많아 70 → 35로 절반
-MAX_NEW_SUMMARIES = 40
+KEEP_DAYS = 1         # 새 검색이 적은 날에만 어제 고른 기사를 후보로 남긴다
+MAX_ITEMS = 35        # 고르기 전 후보 수
+SHOW = 3              # 화면에 보여 줄 기사 수
 HEADERS = fin.HEADERS
 
 # (묶음 이름, 검색어 목록) — 묶음은 화면의 필터 칩이 된다
@@ -142,14 +143,9 @@ def search(q: str) -> list[dict]:
 def ai_summary(title: str, text: str, api_key: str) -> str | None:
     prompt = ("다음은 날씨·기상 관련 국내 뉴스 기사입니다. 한국어로 2~3문장, 150자 안팎으로 요약하세요.\n"
               "- 지역·기간·기온·강수량·특보 같은 핵심 사실 위주로, 기사에 없는 내용은 절대 덧붙이지 마세요.\n"
-              "- 광고·기자 소개·관련기사 문구는 빼세요. 요약문만 출력하세요(머리말·따옴표·번호 없이).\n\n"
+              "- 광고·기자 소개·관련기사 문구는 빼세요. 문장은 「~했다」체로 쓰고, 요약문만 출력하세요(머리말·따옴표·번호 없이).\n\n"
               f"제목: {title}\n\n본문:\n{text[:5000]}")
-    resp = requests.post(fin.ANTHROPIC_URL, headers={"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                         json={"model": fin.SUMMARY_MODEL, "max_tokens": 400, "messages": [{"role": "user", "content": prompt}]}, timeout=60)
-    if not resp.ok:
-        print(f"  Anthropic 응답 {resp.status_code}: {resp.text[:160]}")
-        return None
-    s = "".join(b.get("text", "") for b in resp.json().get("content", []) if b.get("type") == "text").strip()
+    s = claude_api.ask(prompt, api_key, 400) or ""
     return s if 20 <= len(s) <= 600 else None
 
 
@@ -160,7 +156,10 @@ def enrich(item: dict, api_key: str | None) -> dict:
         url = item.get("url") or fin.decode_google_url(item.get("link", ""))
         if url:
             out["url"] = url
-        text = fin.article_text(url) if url else ""
+        text, when = fin.article_fetch(url) if url else ("", None)
+        if fin.stale_article(when, datetime.strptime(item["ts"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=KST)):
+            print(f"  옛 기사(작성 {when:%Y-%m-%d}) 제외: {item['title'][:40]}")
+            return {"old": True}
         if len(text) >= 150:
             s = ai_summary(item["title"], text, api_key) if api_key else None
             if s:
@@ -172,6 +171,52 @@ def enrich(item: dict, api_key: str | None) -> dict:
     except Exception as exc:
         print(f"  요약 실패({item.get('title', '')[:24]}): {type(exc).__name__}: {str(exc)[:80]}")
     return out
+
+
+def rule_order(items: list[dict]) -> list[int]:
+    """Claude 없이 고르는 순서: 분류가 겹치지 않게 농업·축산 → 특보 → 전국 날씨 순으로 한 바퀴씩."""
+    left = sorted(range(len(items)), key=lambda i: TAG_ORDER.index(items[i]["tags"][0]) if items[i].get("tags") and items[i]["tags"][0] in TAG_ORDER else 99)
+    out: list[int] = []
+    while left:
+        used: set[str] = set()
+        for i in list(left):
+            t = (items[i].get("tags") or [""])[0]
+            if t not in used:
+                used.add(t)
+                out.append(i)
+                left.remove(i)
+    return out
+
+
+def pick_order(items: list[dict], api_key: str | None) -> list[int]:
+    """보여 줄 순서대로 후보 번호. 앞의 기사 본문을 못 읽으면 다음 것을 쓰도록 넉넉히(6건) 고르게 하고, 나머지는 규칙 순서로 잇는다."""
+    first: list[int] = []
+    if api_key and len(items) > SHOW:
+        lines = "\n".join(f"{n}. [{i.get('source', '')}] {i['title']} ({i['ts'][5:16]})" for n, i in enumerate(items))
+        prompt = (f"지금은 {datetime.now(KST):%Y-%m-%d %H:%M}(한국시간)입니다. 아래 날씨 기사 목록에서 전국의 닭 농가가 오늘 꼭 알아야 할 기사 6건을 중요한 순서대로 고르세요.\n"
+                  "- 앞의 3건은 주제가 서로 달라야 합니다: ① 오늘·내일 전국 날씨와 특보 1건, ② 가축·축사·농작물 피해나 대비 1건, ③ 며칠 뒤까지의 기온·눈비 전망 1건.\n"
+                  "- 오늘·내일 눈이나 추위를 전하는 기사는 여럿이어도 앞 3건에는 가장 최근 것 하나만 넣으세요. ②나 ③에 맞는 기사가 없을 때만 다른 날씨 기사로 채우세요.\n"
+                  "- 외국·북한 날씨, 커뮤니티 글, 한 시군이나 공항만 다룬 기사, 시장·군수의 방문이나 취약계층 지원·지원금·의회·행사 기사, 지난 계절 이야기는 빼세요. 알맞은 것이 모자라면 적게 골라도 됩니다.\n\n"
+                  '출력은 JSON 배열만(예: [4,0,11]).\n\n' + lines)
+        m = re.search(r"\[[\d,\s]*\]", claude_api.ask(prompt, api_key, 200) or "")
+        first = [n for n in dict.fromkeys(json.loads(m.group(0)) if m else []) if 0 <= n < len(items)]
+        print(f"고른 순서(Claude): {first}")
+    return first + [n for n in rule_order(items) if n not in first]
+
+
+def choose(items: list[dict], api_key: str | None) -> list[dict]:
+    """순서대로 본문을 읽어 요약이 있는 기사 SHOW건을 채운다. 모자라면 요약 없는 기사로 메운다."""
+    good, spare = [], []
+    for n in pick_order(items, api_key)[:SHOW * 4]:
+        it = items[n]
+        if not it.get("summary"):
+            it.update(enrich(it, api_key))
+        if it.pop("old", False):
+            continue
+        (good if it.get("summary") else spare).append(it)
+        if len(good) == SHOW:
+            break
+    return (good + spare)[:SHOW]
 
 
 def main() -> int:
@@ -208,15 +253,9 @@ def main() -> int:
     cutoff = (datetime.now(KST) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d %H:%M")
     merged = {fin.key_of(i["title"]): i for i in (prev.get("items") or []) if i.get("ts", "") >= cutoff and relevant(i.get("title", ""), i.get("source", ""))}
     merged.update({k: {**merged.get(k, {}), **v} for k, v in found.items()})        # 이미 채운 요약·원문 주소는 새 검색 결과로 덮지 않는다
-    items = cap_items(sorted(merged.values(), key=lambda i: i["ts"], reverse=True))
-    todo = [i for i in items if "summary" not in i or not i.get("url")][:MAX_NEW_SUMMARIES]
-    if todo:
-        api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip() or None
-        print(f"원문·요약 처리 {len(todo)}건 ({'Claude 요약' if api_key else '본문 앞부분 요약(ANTHROPIC_API_KEY 없음)'})")
-        with ThreadPoolExecutor(max_workers=4) as ex:
-            for it, res in zip(todo, ex.map(lambda x: enrich(x, api_key), todo)):
-                it.update(res)
-        print(f"  요약 {sum(1 for i in todo if i.get('summary'))}건 · 원문주소 {sum(1 for i in todo if i.get('url'))}건")
+    cands = cap_items(sorted(merged.values(), key=lambda i: i["ts"], reverse=True))
+    items = choose(cands, os.environ.get("ANTHROPIC_API_KEY", "").strip() or None)
+    print(f"후보 {len(cands)}건 → {len(items)}건: " + " / ".join(i["title"][:30] for i in items))
     out = {"updated": datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"), "groups": [g for g, _ in GROUPS], "items": items}
 
     def core(d):

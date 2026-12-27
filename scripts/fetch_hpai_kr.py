@@ -40,6 +40,8 @@ from urllib.parse import quote, urljoin
 
 import requests
 
+import claude_api
+
 KST = timezone(timedelta(hours=9))
 OUT_PATH = Path("hpai_kr/latest.json")
 BASE = "https://www.mafra.go.kr"
@@ -383,8 +385,6 @@ def fetch_wild_news() -> list[dict]:
 # 중계 서버(farm-pro sms-relay) MAFRA_ALLOWED_PATH에 home\/792 와 FMD-AI2\/393 이 있어야 열린다.
 PRESS_BOARDS = ["home/792", "FMD-AI2/393"]
 PRESS_POST_RE = re.compile(r'href="(/bbs/(home/792|FMD-AI2/393)/(\d+)/artclView\.do[^"]*)"[^>]*>([\s\S]*?)</a>')
-AI_MODEL = "claude-haiku-4-5-20251001"
-ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 SIDO = {"서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"}
 SIDO_LONG = {"서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천", "광주광역시": "광주", "대전광역시": "대전",
              "울산광역시": "울산", "세종특별자치시": "세종", "경기도": "경기", "강원도": "강원", "강원특별자치도": "강원", "충청북도": "충북",
@@ -457,12 +457,9 @@ def same_farm(a: dict, b: dict, days: int = 2) -> bool:
 
 def ai_extract(title: str, text: str, kind: str, pub: datetime, api_key: str) -> dict | None:
     prompt = EXTRACT_PROMPT.format(kind=kind, pub=pub.strftime("%Y-%m-%d"), title=title, text=text[:6000])
-    resp = requests.post(ANTHROPIC_URL, headers={"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                         json={"model": AI_MODEL, "max_tokens": 800, "messages": [{"role": "user", "content": prompt}]}, timeout=60)
-    if not resp.ok:
-        print(f"  Anthropic 응답 {resp.status_code}: {resp.text[:160]}")
+    out = claude_api.ask(prompt, api_key, 800)
+    if out is None:
         return None                     # 다음 실행 때 다시 시도
-    out = "".join(b.get("text", "") for b in resp.json().get("content", []) if b.get("type") == "text")
     m = re.search(r"\{[\s\S]*\}|\[[\s\S]*\]", out)
     try:
         got = json.loads(m.group(0)) if m else {}

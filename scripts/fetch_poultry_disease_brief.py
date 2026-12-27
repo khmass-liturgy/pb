@@ -30,6 +30,7 @@ from urllib.parse import quote, urlparse
 
 import requests
 
+import claude_api
 from fetch_industry_news import HEADERS as NEWS_HEADERS, article_text, decode_google_url, key_of, split_source
 from translation_glossary import apply_glossary
 
@@ -43,7 +44,7 @@ MAX_PAPERS = 30
 MAX_OFFICIAL = 20
 
 ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
-MODELS = ("claude-sonnet-5", "claude-3-5-sonnet-20241022", "claude-haiku-4-5-20251001")   # 앞 모델이 거부되면 다음 모델
+MODEL = "claude-sonnet-5"        # 거부되거나 답 글이 없으면 Haiku(claude_api.ask)로 넘어간다
 PUBMED_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; pb-disease-brief/1.0)"}
 ESEARCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 EFETCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
@@ -182,25 +183,27 @@ def news_candidates() -> tuple[list[dict], int, int]:
 
 # ── Claude ────────────────────────────────────────────────────────────────────
 def claude(prompt: str, api_key: str, max_tokens: int) -> str:
-    """앞 모델부터 시도한다. 거부(400/404)되거나, 응답에 text 블록이 없으면(추론 블록만 오고 잘린 경우 등) 다음 모델로 넘어간다."""
+    """Sonnet에 먼저 묻는다. 거부(400/404)되거나, 응답에 text 블록이 없으면(추론 블록만 오고 잘린 경우 등) Haiku로 넘어간다."""
     headers = {"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
-    last = "응답 없음"
-    for model in MODELS:
-        resp = requests.post(ANTHROPIC_URL, headers=headers, timeout=180,
-                             json={"model": model, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]})
-        if not resp.ok:
-            print(f"  Anthropic 응답 {resp.status_code} (model={model}): {resp.text[:200]}")
-            last = f"HTTP {resp.status_code}"
-            if resp.status_code in (400, 404):
-                continue
-            resp.raise_for_status()
+    resp = requests.post(ANTHROPIC_URL, headers=headers, timeout=180,
+                         json={"model": MODEL, "max_tokens": max_tokens, "messages": [{"role": "user", "content": prompt}]})
+    if resp.ok:
         payload = resp.json()
+        claude_api.count(MODEL, payload.get("usage"))
         texts = [b.get("text", "") for b in payload.get("content", []) if b.get("type") == "text" and b.get("text", "").strip()]
         if texts:
             return texts[0].strip()
         last = f"text 블록 없음 (stop_reason={payload.get('stop_reason')}, blocks={[b.get('type') for b in payload.get('content', [])]})"
-        print(f"  {last} (model={model}) — 다음 모델로 시도")
-    raise ValueError(last)
+    else:
+        last = f"HTTP {resp.status_code}: {resp.text[:200]}"
+        if resp.status_code not in (400, 404):
+            print(f"  {MODEL} {last}")
+            resp.raise_for_status()
+    print(f"  {MODEL} {last} — 다음 모델로 시도")
+    text = claude_api.ask(prompt, api_key, max_tokens, timeout=180)
+    if not text:
+        raise ValueError(last)
+    return text
 
 
 def parse_json(text: str):

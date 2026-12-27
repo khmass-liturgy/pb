@@ -24,6 +24,7 @@ from urllib.parse import quote
 
 import requests
 
+import claude_api
 from collector_common import FetchError, mark_stale, request
 
 KST = timezone(timedelta(hours=9))
@@ -174,8 +175,6 @@ def key_of(title: str) -> str:
 # Google 뉴스 RSS 링크는 언론사로 넘겨 주는 중간 주소라 원문 주소를 따로 풀어야 한다(batchexecute 호출).
 # 원문 본문은 trafilatura 로 뽑고, 요약은 Claude(ANTHROPIC_API_KEY)로 만든다. 키가 없거나 호출이 실패하면
 # 본문 앞부분 2문장으로 대신한다(summary_ai=False). 요약은 기사 내용을 짧게 줄인 것이며 원문은 링크로 안내한다.
-SUMMARY_MODEL = "claude-haiku-4-5-20251001"
-ANTHROPIC_URL = "https://api.anthropic.com/v1/messages"
 MAX_NEW_SUMMARIES = 120      # 한 번에 처리할 기사 수(처음엔 밀린 기사를 나눠서 채운다)
 
 
@@ -225,14 +224,9 @@ def lead_summary(text: str, limit: int = 170, title: str = "") -> str:
 def ai_summary(title: str, text: str, api_key: str) -> str | None:
     prompt = ("다음은 양계(닭·계란·오리) 관련 국내 뉴스 기사입니다. 한국어로 2~3문장, 150자 안팎으로 요약하세요.\n"
               "- 누가·무엇을·언제·수치 같은 핵심 사실 위주로, 기사에 없는 내용은 절대 덧붙이지 마세요.\n"
-              "- 광고·기자 소개·관련기사 문구는 빼세요. 요약문만 출력하세요(머리말·따옴표·번호 없이).\n\n"
+              "- 광고·기자 소개·관련기사 문구는 빼세요. 문장은 「~했다」체로 쓰고, 요약문만 출력하세요(머리말·따옴표·번호 없이).\n\n"
               f"제목: {title}\n\n본문:\n{text[:5000]}")
-    resp = requests.post(ANTHROPIC_URL, headers={"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                         json={"model": SUMMARY_MODEL, "max_tokens": 400, "messages": [{"role": "user", "content": prompt}]}, timeout=60)
-    if not resp.ok:
-        print(f"  Anthropic 응답 {resp.status_code}: {resp.text[:160]}")
-        return None
-    s = "".join(b.get("text", "") for b in resp.json().get("content", []) if b.get("type") == "text").strip()
+    s = claude_api.ask(prompt, api_key, 400) or ""
     return s if 20 <= len(s) <= 600 else None
 
 
@@ -349,12 +343,7 @@ def ai_picks(reps: list[dict], api_key: str) -> dict[int, dict]:
               f"분류(cat)는 다음 중 하나: {', '.join(PICK_CATS)}\n"
               "why는 「왜 업계에 중요한가」를 한국어 한 문장(40자 안팎)으로, 기사에 없는 사실은 쓰지 마세요.\n\n"
               '출력은 JSON 배열만: [{"i":0,"keep":true,"cat":"수급·가격","why":"…","same":null}, …] — 모든 번호를 빠짐없이.\n\n' + lines)
-    resp = requests.post(ANTHROPIC_URL, headers={"x-api-key": api_key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-                         json={"model": SUMMARY_MODEL, "max_tokens": 4000, "messages": [{"role": "user", "content": prompt}]}, timeout=120)
-    if not resp.ok:
-        print(f"  선별 응답 {resp.status_code}: {resp.text[:160]}")
-        return {}
-    text = "".join(b.get("text", "") for b in resp.json().get("content", []) if b.get("type") == "text")
+    text = claude_api.ask(prompt, api_key, 4000, timeout=120) or ""
     m = re.search(r"\[.*\]", text, re.S)
     try:
         rows = json.loads(m.group(0)) if m else []
@@ -443,6 +432,12 @@ def run_searches(pairs, session, add, gap: float = None):
     return ok, errors
 
 
+def merge_found(saved: dict[str, dict], found: dict[str, dict], old_keys: list[str]) -> dict[str, dict]:
+    """저장된 기사에 새 검색 결과를 합친다. 검색은 이틀치를 훑어 어제 기사가 또 나오므로, 이미 채운
+    원문 주소·요약·선별 결과는 남긴다(통째로 바꾸면 같은 기사를 매일 다시 요약하게 된다)."""
+    return {**saved, **{k: {**saved.get(k, {}), **v} for k, v in found.items() if k not in old_keys}}
+
+
 def main() -> int:
     prev = {}
     if OUT_PATH.exists():
@@ -484,7 +479,7 @@ def main() -> int:
     cutoff = (datetime.now(KST) - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d %H:%M")
     merged = {key_of(i["title"]): i for i in (prev.get("items") or []) if i.get("ts", "") >= cutoff and relevant(i.get("title", "")) and not is_repost(i.get("source", ""))}   # 필터를 다듬은 뒤에도 옛 기사에 다시 적용
     old_keys = list(prev.get("old_keys") or [])            # 기사 작성일로 옛 기사로 판정된 것 — 다시 읽지 않는다
-    merged.update({k: v for k, v in found.items() if k not in old_keys})
+    merged = merge_found(merged, found, old_keys)
     items = sorted(merged.values(), key=lambda i: i["ts"], reverse=True)[:MAX_ITEMS]
     # 원문 주소·요약이 아직 없는 기사(새 기사 + 이전 실행에서 못 채운 기사)를 최신순으로 채운다
     todo = [i for i in items if "summary" not in i or not i.get("url")][:MAX_NEW_SUMMARIES]
