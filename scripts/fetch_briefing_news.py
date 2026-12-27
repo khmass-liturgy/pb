@@ -382,6 +382,7 @@ SOURCES = [
     # 농식품부 보도자료 공식 RSS. mafra.go.kr 은 검색엔진 크롤러를 막아두지만
     # (robots.txt), RSS는 애초에 기계가 읽도록 만든 공개 피드이므로
     # requests로 직접 요청하면 정상 수집된다 — 구글 뉴스 검색 대체.
+    # 뉴스 탭의 「농식품부 축산정책」 메뉴는 2026-12-27에 없앴고, 지금은 「뉴스 브리핑」 자동 문자의 「정책」 한 줄에만 쓴다.
     {"id": "policy", "name": "농식품부 축산정책", "icon": "🏛️", "color": "#1B5E20",
      "home": "https://www.mafra.go.kr/home/5109/subview.do",
      "kind": "rss",
