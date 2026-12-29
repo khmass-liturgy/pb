@@ -1,13 +1,21 @@
 {
-  "updated": "2026-12-28 13:05 KST",
+  "updated": "2026-12-29 14:27 KST",
   "stale": {},
   "egg": {
     "label": "계란 산지가격",
     "region": "전국",
     "grade": "특란 (XL)",
     "unit": "원/10개",
-    "latest": 1545,
+    "latest": 1537,
     "rows": [
+      {
+        "date": "2026-12-29",
+        "value": 1537
+      },
+      {
+        "date": "2026-12-28",
+        "value": 1484
+      },
       {
         "date": "2026-12-24",
         "value": 1545
@@ -91,8 +99,16 @@
     "region": "수도권",
     "grade": "특란 (XL)",
     "unit": "원/10개",
-    "latest": 1492,
+    "latest": 1487,
     "rows": [
+      {
+        "date": "2026-12-29",
+        "value": 1487
+      },
+      {
+        "date": "2026-12-28",
+        "value": 1458
+      },
       {
         "date": "2026-12-24",
         "value": 1492
@@ -174,8 +190,16 @@
   "chicken": {
     "label": "생계유통(대)",
     "unit": "원/kg",
-    "latest": 1300,
+    "latest": 1400,
     "rows": [
+      {
+        "date": "2026-12-29",
+        "value": 1400
+      },
+      {
+        "date": "2026-12-28",
+        "value": 1368
+      },
       {
         "date": "2026-12-24",
         "value": 1300
@@ -260,8 +284,8 @@
       "large": {
         "label": "대",
         "spec": "1.6kg 이상",
-        "value": 1300,
-        "date": "2026-12-24"
+        "value": 1400,
+        "date": "2026-12-29"
       },
       "medium": {
         "label": "중",
@@ -277,6 +301,18 @@
       }
     },
     "rows": [
+      {
+        "date": "2026-12-29",
+        "large": 1400,
+        "medium": null,
+        "small": null
+      },
+      {
+        "date": "2026-12-28",
+        "large": 1368,
+        "medium": null,
+        "small": null
+      },
       {
         "date": "2026-12-24",
         "large": 1300,
@@ -396,15 +432,15 @@
   "pig": {
     "label": "농가수취 평균",
     "unit": "원/kg",
-    "latest": 5389,
+    "latest": 5640,
     "rows": [
+      {
+        "date": "2026-12-28",
+        "value": 5640
+      },
       {
         "date": "2026-12-25",
         "value": 5389
-      },
-      {
-        "date": "2026-12-24",
-        "value": 5580
       }
     ]
   },
@@ -425,16 +461,22 @@
       "farm_receipt_600kg": {
         "label": "농가수취가격(600kg)",
         "unit": "천원/마리",
-        "value": 7972,
-        "date": "2026-12-24"
+        "value": 7063,
+        "date": "2026-12-28"
       }
     },
     "rows": [
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "female_calf": null,
         "male_calf": null,
         "farm_receipt_600kg": null
+      },
+      {
+        "date": "2026-12-28",
+        "female_calf": null,
+        "male_calf": null,
+        "farm_receipt_600kg": 7063
       },
       {
         "date": "2026-12-24",
@@ -576,8 +618,16 @@
     "label": "산란노계",
     "unit": "원/마리",
     "period": "주",
-    "latest": 307,
+    "latest": 409,
     "rows": [
+      {
+        "date": "2026-12-14",
+        "value": 409
+      },
+      {
+        "date": "2026-12-07",
+        "value": 355
+      },
       {
         "date": "2026-11-30",
         "value": 307
