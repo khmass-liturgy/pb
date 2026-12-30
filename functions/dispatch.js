@@ -9,9 +9,8 @@
 // h = KST 시, m = 분, dow = 요일(0=일), dom = 날짜, mon = 월. (축산시세 텔레그램 알림 telegram-price-daily는 2026-12-12 소유자 요청으로 삭제.)
 // 필요(소유자): 이 저장소의 Actions 「Read and write」 권한만 준 fine-grained 토큰을 Firebase 비밀값 GH_DISPATCH_TOKEN에 넣고
 //   firebase functions:secrets:set GH_DISPATCH_TOKEN --project chicken-dx
-//   firebase deploy --only functions:dispatchDataWorkflows,functions:runDataWorkflowNow --project chicken-dx
+//   firebase deploy --only functions:dispatchDataWorkflows --project chicken-dx
 const { onSchedule } = require("firebase-functions/v2/scheduler");
-const { onCall, HttpsError } = require("firebase-functions/v2/https");
 const { defineSecret } = require("firebase-functions/params");
 
 const GH_DISPATCH_TOKEN = defineSecret("GH_DISPATCH_TOKEN");
@@ -76,10 +75,8 @@ async function wfDispatch(wf, token) {
   });
   if (res.status !== 204) throw new Error(`HTTP ${res.status} ${(await res.text()).slice(0, 160)}`);
 }
-// 관리자가 화면에서 「🔄 지금 새로 가져오기」로 돌릴 수 있는 작업 — 수집 작업만(문자·AI 소식 등록은 제외)
-const WF_MANUAL_OK = new Set(WF_PLAN.map(e => e.wf).filter(wf => /^(fetch-|accumulate-)/.test(wf)));
 
-module.exports = function makeDispatchFunctions({ assertAdmin }) {
+module.exports = function makeDispatchFunctions() {
   return {
     dispatchDataWorkflows: onSchedule(
       { schedule: "*/10 * * * *", timeZone: "Asia/Seoul", secrets: [GH_DISPATCH_TOKEN], timeoutSeconds: 120, retryCount: 0 },
@@ -93,20 +90,6 @@ module.exports = function makeDispatchFunctions({ assertAdmin }) {
         }
       }
     ),
-    runDataWorkflowNow: onCall({ secrets: [GH_DISPATCH_TOKEN], timeoutSeconds: 30 }, async (request) => {
-      assertAdmin(request);
-      const wfs = [].concat((request.data && request.data.wf) || []).map(String);
-      if (!wfs.length || wfs.length > 4 || wfs.some(w => !WF_MANUAL_OK.has(w))) {
-        throw new HttpsError("invalid-argument", "실행할 수 없는 작업입니다.");
-      }
-      const token = GH_DISPATCH_TOKEN.value();
-      const started = [];
-      for (const wf of wfs) {
-        try { await wfDispatch(wf, token); started.push(wf); }
-        catch (e) { throw new HttpsError("unavailable", "GitHub 실행 요청 실패: " + e.message); }
-      }
-      return { ok: true, started };
-    }),
   };
 };
 module.exports.WF_PLAN = WF_PLAN;
