@@ -5248,7 +5248,8 @@ async function fetchNotices(force){
 
   // ── ① 서버 수집 JSON (프록시 불필요, 호출 1회) ──────────────────────────
   try {
-    const resp = await fetchWithTimeout(BRIEFING_NEWS_URL + "?t=" + Math.floor(Date.now()/600000), 8000);
+    if(force) delete _dataMemo[dataDatasetOf(BRIEFING_NEWS_URL)];   // 🔄 갱신은 1분 기억을 건너뛰고 서버에서 다시 읽는다
+    const resp = await fetchWithTimeout(BRIEFING_NEWS_URL + "?t=" + (force ? Date.now() : Math.floor(Date.now()/600000)), 8000);
     if(resp.ok){
       const d = await resp.json();
       const S = d.sources || {};
@@ -38516,7 +38517,6 @@ function renderNoticesSection(only){
     </div>
     <div style="display:flex;align-items:center;gap:8px">
       <span style="font-size:11px;color:#888">${timeLabel}</span>
-      ${isBoardAdmin() ? `<button id="btn-news-run-now" title="관리자: GitHub 수집 작업(브리핑 뉴스·뉴스·공지)을 지금 바로 실행" style="border:1px solid #1a2744;border-radius:8px;background:#fff;padding:6px 10px;font-size:12px;color:#1a2744;font-weight:700;cursor:pointer">⚡ 지금 수집</button>` : ""}
       <button id="btn-notices-refresh"
         style="border:none;border-radius:8px;background:#1a2744;padding:6px 14px;font-size:12px;color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0">
         🔄 갱신
@@ -41518,23 +41518,6 @@ function attachEvents(){
   // 공지 갱신 버튼
   const noticesRefreshBtn=document.getElementById("btn-notices-refresh");
   if(noticesRefreshBtn) noticesRefreshBtn.onclick=()=>{ noticesState.status="loading"; render(); fetchNotices(true); };
-  // 관리자: 서버 수집 작업을 지금 실행(Cloud Function runDataWorkflowNow → GitHub workflow_dispatch)
-  const newsRunBtn=document.getElementById("btn-news-run-now");
-  if(newsRunBtn) newsRunBtn.onclick=async()=>{
-    newsRunBtn.disabled=true; newsRunBtn.textContent="⏳ 요청 중...";
-    try {
-      await firebase.app().functions().httpsCallable("runDataWorkflowNow",{timeout:30000})({ wf:["fetch-briefing-news.yml","fetch-news.yml","fetch-notices.yml"] });
-      newsRunBtn.textContent="✅ 수집 시작됨";
-      alert("서버 수집을 시작했어요. 1~2분 뒤 🔄 갱신을 누르면 새 뉴스가 보입니다.");
-      setTimeout(()=>fetchNotices(true), 120000);
-    } catch(e){
-      const code=(e&&e.code)||"";
-      newsRunBtn.disabled=false; newsRunBtn.textContent="⚡ 지금 수집";
-      alert(/not-found|internal/.test(code) && !/GitHub/.test((e&&e.message)||"")
-        ? "서버 기능(runDataWorkflowNow)이 아직 배포되지 않았어요 — GH_DISPATCH_TOKEN 비밀값 등록 후 배포가 필요합니다."
-        : "수집을 시작하지 못했어요: " + ((e&&e.message)||e));
-    }
-  };
 
   // 환기가이드: 축종/계사구조/사육단계 선택
   document.querySelectorAll(".vent-species-btn").forEach(b=>b.onclick=()=>{
