@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-31 12:46 KST",
+  "updated": "2027-01-01 12:53 KST",
   "window_days": 180,
   "source": "WOAH WAHIS (세계동물보건기구 공식 신고)",
   "url": "https://wahis.woah.org/#/event-management",
   "level_rule": "최근 180일 신고를 기준으로 분류 — 진행중: WOAH에 '진행중(On-going)'으로 신고된 발생이 있음 · 최근신고: 진행중은 없으나 90일 내 신고가 있음 · 소강: 90일 넘게 신고 없음",
   "overall": {
-    "countries": 61,
-    "total": 192,
-    "poultry": 74,
-    "wild": 118,
-    "ongoing": 101
+    "countries": 62,
+    "total": 198,
+    "poultry": 77,
+    "wild": 121,
+    "ongoing": 105
   },
   "regions": [
     {
-      "countries": 27,
-      "total": 101,
-      "poultry": 37,
-      "wild": 64,
-      "ongoing": 50,
+      "countries": 29,
+      "total": 106,
+      "poultry": 40,
+      "wild": 66,
+      "ongoing": 53,
       "name": "Europe",
       "top": [
         "Germany",
@@ -40,10 +40,10 @@
     },
     {
       "countries": 10,
-      "total": 36,
+      "total": 38,
       "poultry": 23,
-      "wild": 13,
-      "ongoing": 16,
+      "wild": 15,
+      "ongoing": 18,
       "name": "Asia",
       "top": [
         "India",
@@ -75,27 +75,16 @@
         "New Zealand",
         "Australia"
       ]
-    },
-    {
-      "countries": 1,
-      "total": 1,
-      "poultry": 0,
-      "wild": 1,
-      "ongoing": 1,
-      "name": "Middle East",
-      "top": [
-        "Cyprus"
-      ]
     }
   ],
   "flyway": {
     "name": "동아시아-대양주 철새경로 (EAAF)",
     "note": "한반도가 속한 철새 이동경로. 경로상 국가의 발생은 국내 유입 위험을 살피는 선행 관찰 대상이다.",
     "countries": 11,
-    "total": 40,
+    "total": 42,
     "poultry": 25,
-    "wild": 15,
-    "ongoing": 20,
+    "wild": 17,
+    "ongoing": 22,
     "countries_list": [
       {
         "name": "India",
@@ -108,7 +97,7 @@
         "latest": "2026-12-23",
         "first": "2025-12-09",
         "total": 10,
-        "days_since": 8,
+        "days_since": 9,
         "level": "ongoing"
       },
       {
@@ -122,7 +111,7 @@
         "latest": "2026-11-27",
         "first": "2025-03-16",
         "total": 7,
-        "days_since": 34,
+        "days_since": 35,
         "level": "ongoing"
       },
       {
@@ -136,7 +125,7 @@
         "latest": "2026-12-21",
         "first": "2022-01-06",
         "total": 7,
-        "days_since": 10,
+        "days_since": 11,
         "level": "ongoing"
       },
       {
@@ -150,7 +139,21 @@
         "latest": "2026-12-23",
         "first": "2021-12-30",
         "total": 5,
-        "days_since": 8,
+        "days_since": 9,
+        "level": "ongoing"
+      },
+      {
+        "name": "Japan",
+        "iso": "JPN",
+        "region": "Asia",
+        "eaaf": true,
+        "poultry": 2,
+        "wild": 2,
+        "ongoing": 4,
+        "latest": "2026-12-28",
+        "first": "2026-11-02",
+        "total": 4,
+        "days_since": 4,
         "level": "ongoing"
       },
       {
@@ -164,7 +167,7 @@
         "latest": "2026-12-14",
         "first": "2026-10-28",
         "total": 2,
-        "days_since": 17,
+        "days_since": 18,
         "level": "recent"
       },
       {
@@ -178,21 +181,7 @@
         "latest": "2026-11-17",
         "first": "2025-07-10",
         "total": 2,
-        "days_since": 44,
-        "level": "ongoing"
-      },
-      {
-        "name": "Japan",
-        "iso": "JPN",
-        "region": "Asia",
-        "eaaf": true,
-        "poultry": 2,
-        "wild": 0,
-        "ongoing": 2,
-        "latest": "2026-12-23",
-        "first": "2026-11-11",
-        "total": 2,
-        "days_since": 8,
+        "days_since": 45,
         "level": "ongoing"
       },
       {
@@ -206,7 +195,7 @@
         "latest": "2026-12-24",
         "first": "2026-07-08",
         "total": 2,
-        "days_since": 7,
+        "days_since": 8,
         "level": "recent"
       },
       {
@@ -220,8 +209,8 @@
         "latest": "2026-10-02",
         "first": "2026-06-15",
         "total": 1,
-        "days_since": 90,
-        "level": "recent"
+        "days_since": 91,
+        "level": "quiet"
       },
       {
         "name": "Cambodia",
@@ -234,7 +223,7 @@
         "latest": "2026-10-06",
         "first": "2026-09-21",
         "total": 1,
-        "days_since": 86,
+        "days_since": 87,
         "level": "recent"
       },
       {
@@ -248,7 +237,7 @@
         "latest": "2026-11-11",
         "first": "2026-05-07",
         "total": 1,
-        "days_since": 50,
+        "days_since": 51,
         "level": "recent"
       }
     ]
@@ -264,7 +253,7 @@
     "latest": "2026-11-27",
     "first": "2025-03-16",
     "total": 7,
-    "days_since": 34,
+    "days_since": 35,
     "level": "ongoing"
   },
   "countries": [
@@ -279,7 +268,7 @@
       "latest": "2026-12-23",
       "first": "2024-11-29",
       "total": 24,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -293,7 +282,7 @@
       "latest": "2026-12-29",
       "first": "2025-09-16",
       "total": 21,
-      "days_since": 2,
+      "days_since": 3,
       "level": "ongoing"
     },
     {
@@ -307,7 +296,7 @@
       "latest": "2026-12-23",
       "first": "2026-03-04",
       "total": 12,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -321,6 +310,20 @@
       "latest": "2026-12-23",
       "first": "2025-12-09",
       "total": 10,
+      "days_since": 9,
+      "level": "ongoing"
+    },
+    {
+      "name": "United Kingdom",
+      "iso": "GBR",
+      "region": "Europe",
+      "eaaf": false,
+      "poultry": 4,
+      "wild": 5,
+      "ongoing": 1,
+      "latest": "2026-12-24",
+      "first": "2025-01-16",
+      "total": 9,
       "days_since": 8,
       "level": "ongoing"
     },
@@ -335,7 +338,7 @@
       "latest": "2026-11-27",
       "first": "2025-03-16",
       "total": 7,
-      "days_since": 34,
+      "days_since": 35,
       "level": "ongoing"
     },
     {
@@ -349,21 +352,7 @@
       "latest": "2026-12-21",
       "first": "2022-01-06",
       "total": 7,
-      "days_since": 10,
-      "level": "ongoing"
-    },
-    {
-      "name": "United Kingdom",
-      "iso": "GBR",
-      "region": "Europe",
-      "eaaf": false,
-      "poultry": 2,
-      "wild": 5,
-      "ongoing": 1,
-      "latest": "2026-12-17",
-      "first": "2025-01-16",
-      "total": 7,
-      "days_since": 14,
+      "days_since": 11,
       "level": "ongoing"
     },
     {
@@ -377,7 +366,7 @@
       "latest": "2026-12-09",
       "first": "2025-09-09",
       "total": 6,
-      "days_since": 22,
+      "days_since": 23,
       "level": "ongoing"
     },
     {
@@ -391,7 +380,7 @@
       "latest": "2026-12-23",
       "first": "2022-04-06",
       "total": 5,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -405,7 +394,7 @@
       "latest": "2026-12-23",
       "first": "2021-12-30",
       "total": 5,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -419,7 +408,7 @@
       "latest": "2026-12-23",
       "first": "2025-09-29",
       "total": 4,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -433,7 +422,7 @@
       "latest": "2026-12-18",
       "first": "2026-03-14",
       "total": 4,
-      "days_since": 13,
+      "days_since": 14,
       "level": "ongoing"
     },
     {
@@ -447,7 +436,21 @@
       "latest": "2026-12-22",
       "first": "2026-06-03",
       "total": 4,
-      "days_since": 9,
+      "days_since": 10,
+      "level": "ongoing"
+    },
+    {
+      "name": "Japan",
+      "iso": "JPN",
+      "region": "Asia",
+      "eaaf": true,
+      "poultry": 2,
+      "wild": 2,
+      "ongoing": 4,
+      "latest": "2026-12-28",
+      "first": "2026-11-02",
+      "total": 4,
+      "days_since": 4,
       "level": "ongoing"
     },
     {
@@ -461,7 +464,7 @@
       "latest": "2026-12-10",
       "first": "2023-03-07",
       "total": 4,
-      "days_since": 21,
+      "days_since": 22,
       "level": "ongoing"
     },
     {
@@ -475,7 +478,7 @@
       "latest": "2026-12-24",
       "first": "2025-02-26",
       "total": 3,
-      "days_since": 7,
+      "days_since": 8,
       "level": "ongoing"
     },
     {
@@ -489,7 +492,7 @@
       "latest": "2026-12-23",
       "first": "2025-05-08",
       "total": 3,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -503,7 +506,21 @@
       "latest": "2026-12-18",
       "first": "2025-09-29",
       "total": 3,
-      "days_since": 13,
+      "days_since": 14,
+      "level": "ongoing"
+    },
+    {
+      "name": "Netherlands",
+      "iso": "NLD",
+      "region": "Europe",
+      "eaaf": false,
+      "poultry": 2,
+      "wild": 1,
+      "ongoing": 2,
+      "latest": "2026-12-24",
+      "first": "2024-11-10",
+      "total": 3,
+      "days_since": 8,
       "level": "ongoing"
     },
     {
@@ -517,7 +534,7 @@
       "latest": "2026-12-28",
       "first": "2026-02-02",
       "total": 3,
-      "days_since": 3,
+      "days_since": 4,
       "level": "ongoing"
     },
     {
@@ -531,7 +548,7 @@
       "latest": "2026-12-23",
       "first": "2026-01-23",
       "total": 3,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -545,7 +562,7 @@
       "latest": "2026-12-23",
       "first": "2025-09-23",
       "total": 2,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -559,7 +576,7 @@
       "latest": "2026-12-14",
       "first": "2026-10-28",
       "total": 2,
-      "days_since": 17,
+      "days_since": 18,
       "level": "recent"
     },
     {
@@ -573,7 +590,7 @@
       "latest": "2026-11-17",
       "first": "2025-07-10",
       "total": 2,
-      "days_since": 44,
+      "days_since": 45,
       "level": "ongoing"
     },
     {
@@ -587,7 +604,7 @@
       "latest": "2026-12-18",
       "first": "2026-06-12",
       "total": 2,
-      "days_since": 13,
+      "days_since": 14,
       "level": "recent"
     },
     {
@@ -601,7 +618,7 @@
       "latest": "2026-11-26",
       "first": "2025-07-16",
       "total": 2,
-      "days_since": 35,
+      "days_since": 36,
       "level": "ongoing"
     },
     {
@@ -615,7 +632,7 @@
       "latest": "2026-12-23",
       "first": "2025-02-17",
       "total": 2,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -629,21 +646,7 @@
       "latest": "2026-12-07",
       "first": "2025-10-15",
       "total": 2,
-      "days_since": 24,
-      "level": "ongoing"
-    },
-    {
-      "name": "Japan",
-      "iso": "JPN",
-      "region": "Asia",
-      "eaaf": true,
-      "poultry": 2,
-      "wild": 0,
-      "ongoing": 2,
-      "latest": "2026-12-23",
-      "first": "2026-11-11",
-      "total": 2,
-      "days_since": 8,
+      "days_since": 25,
       "level": "ongoing"
     },
     {
@@ -657,22 +660,8 @@
       "latest": "2026-10-27",
       "first": "2026-03-02",
       "total": 2,
-      "days_since": 65,
+      "days_since": 66,
       "level": "recent"
-    },
-    {
-      "name": "Netherlands",
-      "iso": "NLD",
-      "region": "Europe",
-      "eaaf": false,
-      "poultry": 2,
-      "wild": 0,
-      "ongoing": 1,
-      "latest": "2026-12-20",
-      "first": "2025-10-06",
-      "total": 2,
-      "days_since": 11,
-      "level": "ongoing"
     },
     {
       "name": "New Zealand",
@@ -685,7 +674,7 @@
       "latest": "2026-12-24",
       "first": "2026-07-08",
       "total": 2,
-      "days_since": 7,
+      "days_since": 8,
       "level": "recent"
     },
     {
@@ -699,7 +688,7 @@
       "latest": "2026-12-16",
       "first": "2026-05-22",
       "total": 2,
-      "days_since": 15,
+      "days_since": 16,
       "level": "ongoing"
     },
     {
@@ -713,7 +702,7 @@
       "latest": "2026-10-29",
       "first": "2023-03-05",
       "total": 2,
-      "days_since": 63,
+      "days_since": 64,
       "level": "ongoing"
     },
     {
@@ -727,7 +716,7 @@
       "latest": "2026-11-26",
       "first": "2025-05-01",
       "total": 2,
-      "days_since": 35,
+      "days_since": 36,
       "level": "ongoing"
     },
     {
@@ -741,7 +730,7 @@
       "latest": "2026-10-01",
       "first": "2026-06-02",
       "total": 2,
-      "days_since": 91,
+      "days_since": 92,
       "level": "quiet"
     },
     {
@@ -755,7 +744,7 @@
       "latest": "2026-10-20",
       "first": "2026-10-09",
       "total": 1,
-      "days_since": 72,
+      "days_since": 73,
       "level": "ongoing"
     },
     {
@@ -769,7 +758,7 @@
       "latest": "2026-12-17",
       "first": "2026-09-14",
       "total": 1,
-      "days_since": 14,
+      "days_since": 15,
       "level": "recent"
     },
     {
@@ -783,8 +772,8 @@
       "latest": "2026-10-02",
       "first": "2026-06-15",
       "total": 1,
-      "days_since": 90,
-      "level": "recent"
+      "days_since": 91,
+      "level": "quiet"
     },
     {
       "name": "Brazil",
@@ -797,7 +786,7 @@
       "latest": "2026-12-04",
       "first": "2025-12-08",
       "total": 1,
-      "days_since": 27,
+      "days_since": 28,
       "level": "ongoing"
     },
     {
@@ -811,7 +800,7 @@
       "latest": "2026-11-19",
       "first": "2025-10-07",
       "total": 1,
-      "days_since": 42,
+      "days_since": 43,
       "level": "ongoing"
     },
     {
@@ -825,7 +814,7 @@
       "latest": "2026-10-06",
       "first": "2026-09-21",
       "total": 1,
-      "days_since": 86,
+      "days_since": 87,
       "level": "recent"
     },
     {
@@ -839,7 +828,7 @@
       "latest": "2026-11-11",
       "first": "2026-05-07",
       "total": 1,
-      "days_since": 50,
+      "days_since": 51,
       "level": "recent"
     },
     {
@@ -853,13 +842,27 @@
       "latest": "2026-08-11",
       "first": "2026-06-18",
       "total": 1,
-      "days_since": 142,
+      "days_since": 143,
       "level": "quiet"
+    },
+    {
+      "name": "Croatia",
+      "iso": "HRV",
+      "region": "Europe",
+      "eaaf": false,
+      "poultry": 1,
+      "wild": 0,
+      "ongoing": 1,
+      "latest": "2026-12-24",
+      "first": "2026-12-21",
+      "total": 1,
+      "days_since": 8,
+      "level": "ongoing"
     },
     {
       "name": "Cyprus",
       "iso": "CYP",
-      "region": "Middle East",
+      "region": "Europe",
       "eaaf": false,
       "poultry": 0,
       "wild": 1,
@@ -867,7 +870,7 @@
       "latest": "2026-10-06",
       "first": "2026-09-23",
       "total": 1,
-      "days_since": 86,
+      "days_since": 87,
       "level": "ongoing"
     },
     {
@@ -881,7 +884,7 @@
       "latest": "2026-07-23",
       "first": "2026-07-09",
       "total": 1,
-      "days_since": 161,
+      "days_since": 162,
       "level": "quiet"
     },
     {
@@ -895,7 +898,7 @@
       "latest": "2026-12-05",
       "first": "2025-12-02",
       "total": 1,
-      "days_since": 26,
+      "days_since": 27,
       "level": "ongoing"
     },
     {
@@ -909,7 +912,7 @@
       "latest": "2026-12-10",
       "first": "2024-10-24",
       "total": 1,
-      "days_since": 21,
+      "days_since": 22,
       "level": "ongoing"
     },
     {
@@ -923,7 +926,7 @@
       "latest": "2026-12-17",
       "first": "2026-12-14",
       "total": 1,
-      "days_since": 14,
+      "days_since": 15,
       "level": "ongoing"
     },
     {
@@ -937,7 +940,7 @@
       "latest": "2026-12-29",
       "first": "2025-09-20",
       "total": 1,
-      "days_since": 2,
+      "days_since": 3,
       "level": "ongoing"
     },
     {
@@ -951,7 +954,7 @@
       "latest": "2026-12-21",
       "first": "2025-12-31",
       "total": 1,
-      "days_since": 10,
+      "days_since": 11,
       "level": "ongoing"
     },
     {
@@ -965,7 +968,7 @@
       "latest": "2026-11-05",
       "first": "2026-01-14",
       "total": 1,
-      "days_since": 56,
+      "days_since": 57,
       "level": "ongoing"
     },
     {
@@ -979,7 +982,7 @@
       "latest": "2026-10-09",
       "first": "2025-12-10",
       "total": 1,
-      "days_since": 83,
+      "days_since": 84,
       "level": "ongoing"
     },
     {
@@ -993,7 +996,7 @@
       "latest": "2026-09-22",
       "first": "2020-12-17",
       "total": 1,
-      "days_since": 100,
+      "days_since": 101,
       "level": "ongoing"
     },
     {
@@ -1007,7 +1010,7 @@
       "latest": "2026-12-09",
       "first": "2026-11-30",
       "total": 1,
-      "days_since": 22,
+      "days_since": 23,
       "level": "ongoing"
     },
     {
@@ -1021,7 +1024,7 @@
       "latest": "2026-10-24",
       "first": "2026-10-03",
       "total": 1,
-      "days_since": 68,
+      "days_since": 69,
       "level": "ongoing"
     },
     {
@@ -1035,7 +1038,7 @@
       "latest": "2026-12-09",
       "first": "2026-10-08",
       "total": 1,
-      "days_since": 22,
+      "days_since": 23,
       "level": "recent"
     },
     {
@@ -1049,7 +1052,7 @@
       "latest": "2026-12-29",
       "first": "2026-01-27",
       "total": 1,
-      "days_since": 2,
+      "days_since": 3,
       "level": "recent"
     },
     {
@@ -1063,7 +1066,7 @@
       "latest": "2026-12-23",
       "first": "2026-11-23",
       "total": 1,
-      "days_since": 8,
+      "days_since": 9,
       "level": "ongoing"
     },
     {
@@ -1077,7 +1080,7 @@
       "latest": "2026-12-04",
       "first": "2023-10-07",
       "total": 1,
-      "days_since": 27,
+      "days_since": 28,
       "level": "ongoing"
     },
     {
@@ -1091,7 +1094,7 @@
       "latest": "2026-12-09",
       "first": "2026-09-09",
       "total": 1,
-      "days_since": 22,
+      "days_since": 23,
       "level": "ongoing"
     },
     {
@@ -1105,7 +1108,7 @@
       "latest": "2026-07-19",
       "first": "2026-07-01",
       "total": 1,
-      "days_since": 165,
+      "days_since": 166,
       "level": "ongoing"
     },
     {
@@ -1119,8 +1122,8 @@
       "latest": "2026-10-02",
       "first": "2026-09-04",
       "total": 1,
-      "days_since": 90,
-      "level": "recent"
+      "days_since": 91,
+      "level": "quiet"
     }
   ],
   "stale": false
